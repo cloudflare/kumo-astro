@@ -66,12 +66,13 @@ jobs:
         uses: ./.github/actions/install-dependencies
         with:
           filter: "@cloudflare/kumo-astro..."
+          cache: "false"
 
       - name: Build @cloudflare/kumo
-        run: pnpm --filter @cloudflare/kumo build
+        run: vp run build:kumo
 
       - name: Build @cloudflare/kumo-astro
-        run: pnpm --filter @cloudflare/kumo-astro build
+        run: vp run @cloudflare/kumo-astro#build
 
       - name: Publish preview package
         run: pnpm dlx pkg-pr-new publish --pnpm --compact --no-template ./packages/kumo ./packages/kumo-astro
@@ -95,13 +96,13 @@ jobs:
           filter: "@cloudflare/kumo-docs-astro..."
 
       - name: Build @cloudflare/kumo
-        run: pnpm --filter @cloudflare/kumo build
+        run: vp run build:kumo
 
       - name: Build docs
-        run: pnpm --filter @cloudflare/kumo-docs-astro build
+        run: vp run build:docs
 
       - name: Test docs
-        run: pnpm --filter @cloudflare/kumo-docs-astro test
+        run: vp run @cloudflare/kumo-docs-astro#test
 
       - name: Upload docs artifact
         uses: actions/upload-artifact@v4
@@ -259,8 +260,6 @@ jobs:
 
       - name: Install Dependencies
         uses: ./.github/actions/install-dependencies
-        with:
-          filter: "@cloudflare/kumo..."
 
       - name: Run Visual Regression
         env:
@@ -271,7 +270,7 @@ jobs:
           BEFORE_URL: "https://kumo-ui.com"
           AFTER_URL: ${{ needs.docs-deploy.outputs.preview_url }}
           SCREENSHOT_API_KEY: ${{ secrets.SCREENSHOT_API_KEY }}
-        run: pnpm tsx ci/visual-regression/run-visual-regression.ts
+        run: vp exec tsx ci/visual-regression/run-visual-regression.ts
 
       - name: Upload Screenshots
         uses: actions/upload-artifact@v4

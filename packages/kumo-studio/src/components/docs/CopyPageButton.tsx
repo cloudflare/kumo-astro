@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Button, DropdownMenu } from "@cloudflare/kumo";
+import { Button, DropdownMenu, cn } from "@cloudflare/kumo";
 import {
   CopySimpleIcon,
   LinkSimpleIcon,
@@ -7,11 +7,11 @@ import {
   CaretDownIcon,
   CheckIcon,
   SparkleIcon,
+  OpenAiLogo,
 } from "@phosphor-icons/react";
-import { OpenAiLogo } from "@phosphor-icons/react";
 import { ClaudeIcon } from "./icons/ClaudeIcon";
-import { cn } from "@cloudflare/kumo";
 
+// oxlint-disable-next-line kumo/no-tailwind-dark-variant -- prompt text, not class names
 const KUMO_DESIGN_RULES = `## Package Status (read this first)
 - @cloudflare/kumo — the React component library. Published to npm. Use this for React projects.
 - @cloudflare/kumo-astro — the Astro component library. NOT yet published to npm. If the user is in an Astro project, use @cloudflare/kumo React components as client islands instead.
@@ -181,7 +181,10 @@ interface CopyPageButtonProps {
   componentName?: string;
 }
 
-export function CopyPageButton({ align = "end", componentName }: CopyPageButtonProps) {
+export function CopyPageButton({
+  align = "end",
+  componentName,
+}: CopyPageButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const getMarkdownUrl = () => {

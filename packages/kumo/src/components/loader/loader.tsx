@@ -40,7 +40,11 @@ export function loaderVariants({
   size = KUMO_LOADER_DEFAULT_VARIANTS.size,
 }: KumoLoaderVariantsProps = {}): number {
   if (typeof size === "number") return size;
-  return resolveVariant(KUMO_LOADER_VARIANTS.size, size, KUMO_LOADER_DEFAULT_VARIANTS.size).value;
+  return resolveVariant(
+    KUMO_LOADER_VARIANTS.size,
+    size,
+    KUMO_LOADER_DEFAULT_VARIANTS.size,
+  ).value;
 }
 
 /**
@@ -95,6 +99,7 @@ export const Loader = ({
       stroke="currentColor"
       className={className}
       style={{ height: sizeValue, width: sizeValue }}
+      // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an `<svg>` has no equivalent tag
       role="status"
       aria-label={ariaLabel}
     >

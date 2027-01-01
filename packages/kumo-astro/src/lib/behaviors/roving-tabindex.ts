@@ -32,7 +32,10 @@ export interface RovingTabindex {
 export function createRovingTabindex(
   container: HTMLElement,
   itemSelector: string,
-  options?: { orientation?: "horizontal" | "vertical" | "both"; wrap?: boolean },
+  options?: {
+    orientation?: "horizontal" | "vertical" | "both";
+    wrap?: boolean;
+  },
 ): RovingTabindex {
   const orientation = options?.orientation ?? "vertical";
   const wrap = options?.wrap ?? true;
@@ -44,7 +47,9 @@ export function createRovingTabindex(
   }
 
   function isDisabled(el: HTMLElement): boolean {
-    return el.hasAttribute("disabled") || el.getAttribute("aria-disabled") === "true";
+    return (
+      el.hasAttribute("disabled") || el.getAttribute("aria-disabled") === "true"
+    );
   }
 
   function findInitialItem(items: HTMLElement[]): HTMLElement | null {
@@ -61,7 +66,11 @@ export function createRovingTabindex(
     return items.find((el) => !isDisabled(el)) ?? null;
   }
 
-  function moveFocus(items: HTMLElement[], currentIndex: number, delta: number): void {
+  function moveFocus(
+    items: HTMLElement[],
+    currentIndex: number,
+    delta: number,
+  ): void {
     const len = items.length;
     if (len === 0) return;
 
@@ -98,16 +107,20 @@ export function createRovingTabindex(
     if (currentIndex === -1) return;
 
     const handlesForward =
-      (orientation === "horizontal" || orientation === "both") && e.key === "ArrowRight"
+      (orientation === "horizontal" || orientation === "both") &&
+      e.key === "ArrowRight"
         ? true
-        : (orientation === "vertical" || orientation === "both") && e.key === "ArrowDown"
+        : (orientation === "vertical" || orientation === "both") &&
+            e.key === "ArrowDown"
           ? true
           : false;
 
     const handlesBackward =
-      (orientation === "horizontal" || orientation === "both") && e.key === "ArrowLeft"
+      (orientation === "horizontal" || orientation === "both") &&
+      e.key === "ArrowLeft"
         ? true
-        : (orientation === "vertical" || orientation === "both") && e.key === "ArrowUp"
+        : (orientation === "vertical" || orientation === "both") &&
+            e.key === "ArrowUp"
           ? true
           : false;
 

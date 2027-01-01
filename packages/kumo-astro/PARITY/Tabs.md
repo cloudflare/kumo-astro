@@ -36,14 +36,14 @@
 
 ## Divergences
 
-| Prop | React | Astro |
-|---|---|---|
-| `tabs` | optional | **required** |
-| `selectedValue` | ✓ alias | 🔴 Missing alias (only `value` and `defaultValue`) |
-| `activateOnFocus` | ✓ | 🔴 Missing — controls whether focus alone selects vs needing Enter/Space |
-| `indicatorClassName` | ✓ | 🔴 Missing (renamed `indicatorClass`?) — verify |
-| `onValueChange` | ✓ | — markup-only |
-| `defaultValue` | — | ➕ Astro addition (replaces uncontrolled default) |
+| Prop                 | React    | Astro                                                                    |
+| -------------------- | -------- | ------------------------------------------------------------------------ |
+| `tabs`               | optional | **required**                                                             |
+| `selectedValue`      | ✓ alias  | 🔴 Missing alias (only `value` and `defaultValue`)                       |
+| `activateOnFocus`    | ✓        | 🔴 Missing — controls whether focus alone selects vs needing Enter/Space |
+| `indicatorClassName` | ✓        | 🔴 Missing (renamed `indicatorClass`?) — verify                          |
+| `onValueChange`      | ✓        | — markup-only                                                            |
+| `defaultValue`       | —        | ➕ Astro addition (replaces uncontrolled default)                        |
 
 ## Behavior
 

@@ -1,3 +1,4 @@
+import { execSync } from "child_process";
 import fs from "fs";
 
 export default function (plop) {
@@ -8,7 +9,7 @@ export default function (plop) {
     const modifiedJson = config.transform(packageJson);
     fs.writeFileSync(
       filePath,
-      JSON.stringify(modifiedJson, null, "\t") + "\n",
+      JSON.stringify(modifiedJson, null, 2) + "\n",
       "utf8",
     );
     return `Modified ${filePath}`;
@@ -75,8 +76,8 @@ export default function (plop) {
       actions.push({
         type: "modify",
         path: "vite.config.ts",
-        pattern: /(        \/\/ PLOP_INJECT_COMPONENT_ENTRY)/,
-        template: `        'components/${kebabName}': resolve(__dirname, 'src/components/${kebabName}/index.ts'),\n$1`,
+        pattern: /(  \/\/ PLOP_INJECT_COMPONENT_ENTRY)/,
+        template: `  "components/${kebabName}": resolve(__dirname, "src/components/${kebabName}/index.ts"),\n$1`,
       });
 
       // 7. Update package.json exports using proper JSON manipulation
@@ -85,7 +86,7 @@ export default function (plop) {
         path: "package.json",
         transform: (packageJson) => {
           // Create the new export entry
-          // Note: With preserveModules: true in vite.config.ts:
+          // Note: `vp pack` writes:
           // - JS files are flat: dist/components/[name].js
           // - Type files are nested: dist/src/components/[name]/index.d.ts
           const newExport = {
@@ -113,7 +114,22 @@ export default function (plop) {
         },
       });
 
-      // 8. Success message
+      // 8. Format the new and changed files. Line breaks depend on the name.
+      actions.push(() => {
+        const files = [
+          `src/components/${kebabName}`,
+          "src/index.ts",
+          "vite.config.ts",
+          "package.json",
+        ].map((file) => `packages/kumo/${file}`);
+        execSync(`vp fmt --write ${files.join(" ")}`, {
+          cwd: "../..",
+          stdio: ["ignore", "ignore", "inherit"],
+        });
+        return "Formatted the files";
+      });
+
+      // 9. Success message
       actions.push(() => {
         console.log("\n✅ Component scaffolded successfully!");
         console.log(`\n📁 Files created:`);
@@ -152,5 +168,4 @@ export default function (plop) {
       return actions;
     },
   });
-
 }

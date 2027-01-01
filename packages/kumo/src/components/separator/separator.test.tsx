@@ -1,6 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { render } from "@testing-library/react";
-import { Separator, KUMO_SEPARATOR_VARIANTS, KUMO_SEPARATOR_DEFAULT_VARIANTS } from "./separator";
+import {
+  Separator,
+  KUMO_SEPARATOR_VARIANTS,
+  KUMO_SEPARATOR_DEFAULT_VARIANTS,
+} from "./separator";
 
 describe("Separator", () => {
   it("renders a horizontal separator by default", () => {

@@ -46,7 +46,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FLUE_CONTEXT_PATH: .flue-runtime/context.json
-        run: pnpm tsx ci/flue/collect-context.ts
+        run: vp exec tsx ci/flue/collect-context.ts
 
       - name: Upload context
         if: steps.context.outputs.should_run == 'true'
@@ -82,20 +82,17 @@ jobs:
           persist-credentials: false
           fetch-depth: 1
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
-          package_json_file: control/package.json
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: control/package.json
-          cache: pnpm
-          cache-dependency-path: control/ci/flue/pnpm-lock.yaml
+          working-directory: control
+          node-version-file: package.json
+          cache: true
+          cache-dependency-path: ci/flue/pnpm-lock.yaml
+          run-install: false
 
       - name: Install trusted dependencies
-        run: pnpm --dir control/ci/flue install --frozen-lockfile
+        run: vp -C control/ci/flue install --frozen-lockfile
 
       - name: Download context
         uses: actions/download-artifact@v4
@@ -216,20 +213,15 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
-          package_json_file: control/package.json
-
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: control/package.json
-          cache: pnpm
-          cache-dependency-path: control/ci/flue/pnpm-lock.yaml
+          working-directory: control
+          node-version-file: package.json
+          run-install: false
 
       - name: Install trusted dependencies
-        run: pnpm --dir control/ci/flue install --frozen-lockfile
+        run: vp -C control/ci/flue install --frozen-lockfile
 
       - name: Download result
         continue-on-error: true

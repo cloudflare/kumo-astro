@@ -421,6 +421,7 @@ export function KumoPressDemo() {
         className="flex h-[720px] overflow-hidden rounded-xl border border-kumo-hairline bg-kumo-elevated font-sans shadow-lg"
       >
         {/* Sidebar */}
+        {/* oxlint-disable-next-line jsx-a11y/click-events-have-key-events -- mock admin page in a demo */}
         <div
           className="flex-none cursor-pointer"
           onClick={() => setSidebarCollapsed(!sidebarCollapsed)}

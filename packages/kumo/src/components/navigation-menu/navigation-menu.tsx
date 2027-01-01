@@ -52,7 +52,10 @@ const NavigationMenuRoot = React.forwardRef<HTMLElement, NavigationMenuProps>(
     }, []);
 
     return (
-      <NavMenuContext.Provider value={{ activeValue, setActiveValue: handleSetActive }}>
+      <NavMenuContext.Provider
+        value={{ activeValue, setActiveValue: handleSetActive }}
+      >
+        {/* oxlint-disable-next-line jsx-a11y-js/no-noninteractive-element-interactions -- closes the open item when the pointer leaves; the items handle keyboard use */}
         <nav
           ref={ref}
           aria-label="Main navigation"
@@ -76,17 +79,18 @@ export interface NavigationMenuListProps extends React.HTMLAttributes<HTMLUListE
   children?: React.ReactNode;
 }
 
-const NavigationMenuList = React.forwardRef<HTMLUListElement, NavigationMenuListProps>(
-  ({ className, children, ...props }, ref) => (
-    <ul
-      ref={ref}
-      className={cn("flex items-center gap-1 list-none m-0 p-0", className)}
-      {...props}
-    >
-      {children}
-    </ul>
-  ),
-);
+const NavigationMenuList = React.forwardRef<
+  HTMLUListElement,
+  NavigationMenuListProps
+>(({ className, children, ...props }, ref) => (
+  <ul
+    ref={ref}
+    className={cn("flex items-center gap-1 list-none m-0 p-0", className)}
+    {...props}
+  >
+    {children}
+  </ul>
+));
 
 NavigationMenuList.displayName = "NavigationMenu.List";
 
@@ -100,25 +104,25 @@ export interface NavigationMenuItemProps extends React.HTMLAttributes<HTMLLIElem
 }
 
 let itemCounter = 0;
-const NavigationMenuItem = React.forwardRef<HTMLLIElement, NavigationMenuItemProps>(
-  ({ value, className, children, ...props }, ref) => {
-    const id = React.useRef(value ?? `nav-item-${++itemCounter}`).current;
-    return (
-      <NavItemContext.Provider value={{ value: id }}>
-        <li ref={ref} className={cn("relative", className)} {...props}>
-          {children}
-        </li>
-      </NavItemContext.Provider>
-    );
-  },
-);
+const NavigationMenuItem = React.forwardRef<
+  HTMLLIElement,
+  NavigationMenuItemProps
+>(({ value, className, children, ...props }, ref) => {
+  const id = React.useRef(value ?? `nav-item-${++itemCounter}`).current;
+  return (
+    <NavItemContext.Provider value={{ value: id }}>
+      <li ref={ref} className={cn("relative", className)} {...props}>
+        {children}
+      </li>
+    </NavItemContext.Provider>
+  );
+});
 
 NavigationMenuItem.displayName = "NavigationMenu.Item";
 
 // ─── Trigger ──────────────────────────────────────────────────────────────────
 
-export interface NavigationMenuTriggerProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface NavigationMenuTriggerProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   className?: string;
   children?: React.ReactNode;
 }
@@ -186,105 +190,105 @@ export interface NavigationMenuContentProps extends React.HTMLAttributes<HTMLDiv
   children?: React.ReactNode;
 }
 
-const NavigationMenuContent = React.forwardRef<HTMLDivElement, NavigationMenuContentProps>(
-  ({ className, children, ...props }, ref) => {
-    const { activeValue } = useContext(NavMenuContext);
-    const { value } = useContext(NavItemContext);
-    const isOpen = activeValue === value;
+const NavigationMenuContent = React.forwardRef<
+  HTMLDivElement,
+  NavigationMenuContentProps
+>(({ className, children, ...props }, ref) => {
+  const { activeValue } = useContext(NavMenuContext);
+  const { value } = useContext(NavItemContext);
+  const isOpen = activeValue === value;
 
-    if (!isOpen) return null;
+  if (!isOpen) return null;
 
-    return (
+  return (
+    <div
+      ref={ref}
+      data-state="open"
+      className={cn("absolute top-full left-0 z-50 pt-1.5", className)}
+      {...props}
+    >
       <div
-        ref={ref}
-        data-state="open"
         className={cn(
-          "absolute top-full left-0 z-50 pt-1.5",
-          className,
+          "rounded-xl bg-kumo-elevated ring ring-kumo-hairline shadow-lg",
+          "animate-in fade-in-0 zoom-in-95 duration-100",
+          "p-2 min-w-[12rem]",
         )}
-        {...props}
       >
-        <div
-          className={cn(
-            "rounded-xl bg-kumo-elevated ring ring-kumo-hairline shadow-lg",
-            "animate-in fade-in-0 zoom-in-95 duration-100",
-            "p-2 min-w-[12rem]",
-          )}
-        >
-          {children}
-        </div>
+        {children}
       </div>
-    );
-  },
-);
+    </div>
+  );
+});
 
 NavigationMenuContent.displayName = "NavigationMenu.Content";
 
 // ─── Link ─────────────────────────────────────────────────────────────────────
 
-export interface NavigationMenuLinkProps
-  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+export interface NavigationMenuLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   /** Whether this link is the currently active page */
   active?: boolean;
   className?: string;
   children?: React.ReactNode;
 }
 
-const NavigationMenuLink = React.forwardRef<HTMLAnchorElement, NavigationMenuLinkProps>(
-  ({ active, className, children, ...props }, ref) => (
-    <a
-      ref={ref}
-      aria-current={active ? "page" : undefined}
-      className={cn(
-        "inline-flex items-center rounded-md px-3 py-2 text-sm font-medium no-underline",
-        "text-kumo-default hover:bg-kumo-tint",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand",
-        "transition-colors select-none",
-        active && "bg-kumo-tint font-semibold",
-        className,
-      )}
-      {...props}
-    >
-      {children}
-    </a>
-  ),
-);
+const NavigationMenuLink = React.forwardRef<
+  HTMLAnchorElement,
+  NavigationMenuLinkProps
+>(({ active, className, children, ...props }, ref) => (
+  <a
+    ref={ref}
+    aria-current={active ? "page" : undefined}
+    className={cn(
+      "inline-flex items-center rounded-md px-3 py-2 text-sm font-medium no-underline",
+      "text-kumo-default hover:bg-kumo-tint",
+      "focus:outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand",
+      "transition-colors select-none",
+      active && "bg-kumo-tint font-semibold",
+      className,
+    )}
+    {...props}
+  >
+    {children}
+  </a>
+));
 
 NavigationMenuLink.displayName = "NavigationMenu.Link";
 
 // ─── Sub-link (for use inside Content) ────────────────────────────────────────
 
-export interface NavigationMenuSubLinkProps
-  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+export interface NavigationMenuSubLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   title?: string;
   description?: string;
   className?: string;
   children?: React.ReactNode;
 }
 
-const NavigationMenuSubLink = React.forwardRef<HTMLAnchorElement, NavigationMenuSubLinkProps>(
-  ({ title, description, className, children, ...props }, ref) => (
-    <a
-      ref={ref}
-      className={cn(
-        "block rounded-lg px-3 py-2 no-underline",
-        "hover:bg-kumo-tint",
-        "focus:outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand",
-        "transition-colors",
-        className,
-      )}
-      {...props}
-    >
-      {title && (
-        <div className="text-sm font-medium text-kumo-default">{title}</div>
-      )}
-      {description && (
-        <div className="text-xs text-kumo-subtle mt-0.5 leading-snug">{description}</div>
-      )}
-      {children}
-    </a>
-  ),
-);
+const NavigationMenuSubLink = React.forwardRef<
+  HTMLAnchorElement,
+  NavigationMenuSubLinkProps
+>(({ title, description, className, children, ...props }, ref) => (
+  <a
+    ref={ref}
+    className={cn(
+      "block rounded-lg px-3 py-2 no-underline",
+      "hover:bg-kumo-tint",
+      "focus:outline-none focus-visible:ring-2 focus-visible:ring-kumo-brand",
+      "transition-colors",
+      className,
+    )}
+    {...props}
+  >
+    {title && (
+      <div className="text-sm font-medium text-kumo-default">{title}</div>
+    )}
+    {description && (
+      <div className="text-xs text-kumo-subtle mt-0.5 leading-snug">
+        {description}
+      </div>
+    )}
+    {children}
+  </a>
+));
 
 NavigationMenuSubLink.displayName = "NavigationMenu.SubLink";
 

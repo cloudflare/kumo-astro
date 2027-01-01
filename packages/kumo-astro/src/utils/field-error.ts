@@ -16,6 +16,4 @@ export type FieldErrorMatch =
   | "valid"
   | "valueMissing";
 
-export type FieldError =
-  | string
-  | { message: string; match?: FieldErrorMatch };
+export type FieldError = string | { message: string; match?: FieldErrorMatch };

@@ -1,11 +1,12 @@
 # Radio / RadioGroup
 
 **Status:** 🟡 Partial parity (improved structure)
-**Severity:** ✨ Improvement — Astro's split is *better* than React's conflated component. Minor: missing `controlPosition`
+**Severity:** ✨ Improvement — Astro's split is _better_ than React's conflated component. Minor: missing `controlPosition`
 
 ## React API
 
 Single `Radio` component conflates both group and item:
+
 ```ts
 {
   legend?: string;

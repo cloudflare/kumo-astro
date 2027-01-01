@@ -1,6 +1,10 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 import { render, screen, fireEvent } from "@testing-library/react";
-import { Toggle, KUMO_TOGGLE_VARIANTS, KUMO_TOGGLE_DEFAULT_VARIANTS } from "./toggle";
+import {
+  Toggle,
+  KUMO_TOGGLE_VARIANTS,
+  KUMO_TOGGLE_DEFAULT_VARIANTS,
+} from "./toggle";
 
 describe("Toggle", () => {
   it("renders children", () => {
@@ -25,7 +29,9 @@ describe("Toggle", () => {
   it("calls onPressedChange on click", () => {
     const onPressedChange = vi.fn();
     const { container } = render(
-      <Toggle pressed={false} onPressedChange={onPressedChange}>B</Toggle>,
+      <Toggle pressed={false} onPressedChange={onPressedChange}>
+        B
+      </Toggle>,
     );
     fireEvent.click(container.querySelector("button")!);
     expect(onPressedChange).toHaveBeenCalledWith(true);
@@ -34,7 +40,9 @@ describe("Toggle", () => {
   it("does not call onPressedChange when disabled", () => {
     const onPressedChange = vi.fn();
     const { container } = render(
-      <Toggle disabled onPressedChange={onPressedChange}>B</Toggle>,
+      <Toggle disabled onPressedChange={onPressedChange}>
+        B
+      </Toggle>,
     );
     fireEvent.click(container.querySelector("button")!);
     expect(onPressedChange).not.toHaveBeenCalled();

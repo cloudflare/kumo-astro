@@ -69,7 +69,8 @@ export interface CardFooterProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const CardRoot = React.forwardRef<HTMLDivElement, CardProps>(
   ({ variant = "default", className, children, ...props }, ref) => {
-    const variantConfig = KUMO_CARD_VARIANTS.variant[variant] ?? KUMO_CARD_VARIANTS.variant.default;
+    const variantConfig =
+      KUMO_CARD_VARIANTS.variant[variant] ?? KUMO_CARD_VARIANTS.variant.default;
     return (
       <div
         ref={ref}
@@ -102,7 +103,10 @@ const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
   ({ className, children, ...props }, ref) => (
     <h3
       ref={ref}
-      className={cn("text-lg font-semibold leading-none text-kumo-default", className)}
+      className={cn(
+        "text-lg font-semibold leading-none text-kumo-default",
+        className,
+      )}
       {...props}
     >
       {children}
@@ -112,27 +116,20 @@ const CardTitle = React.forwardRef<HTMLHeadingElement, CardTitleProps>(
 
 CardTitle.displayName = "Card.Title";
 
-const CardDescription = React.forwardRef<HTMLParagraphElement, CardDescriptionProps>(
-  ({ className, children, ...props }, ref) => (
-    <p
-      ref={ref}
-      className={cn("text-sm text-kumo-subtle", className)}
-      {...props}
-    >
-      {children}
-    </p>
-  ),
-);
+const CardDescription = React.forwardRef<
+  HTMLParagraphElement,
+  CardDescriptionProps
+>(({ className, children, ...props }, ref) => (
+  <p ref={ref} className={cn("text-sm text-kumo-subtle", className)} {...props}>
+    {children}
+  </p>
+));
 
 CardDescription.displayName = "Card.Description";
 
 const CardContent = React.forwardRef<HTMLDivElement, CardContentProps>(
   ({ className, children, ...props }, ref) => (
-    <div
-      ref={ref}
-      className={cn("px-6 pb-6 pt-0", className)}
-      {...props}
-    >
+    <div ref={ref} className={cn("px-6 pb-6 pt-0", className)} {...props}>
       {children}
     </div>
   ),

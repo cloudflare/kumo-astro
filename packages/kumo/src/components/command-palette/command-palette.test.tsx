@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vite-plus/test";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { CommandPalette } from "./command-palette";
@@ -48,25 +48,27 @@ const emptyGroups: TestGroup[] = [];
 const getSelectableItems = (groups: TestGroup[]) =>
   groups.flatMap((group) => group.items);
 
+type RootProps = React.ComponentProps<typeof CommandPalette.Root<TestItem>>;
+
 /**
  * Helper to render CommandPalette with common setup
  */
 const renderCommandPalette = ({
   open = true,
-  onOpenChange = vi.fn(),
+  onOpenChange = vi.fn<NonNullable<RootProps["onOpenChange"]>>(),
   items = mockGroups,
   value = "",
-  onValueChange = vi.fn(),
-  onSelect = vi.fn(),
+  onValueChange = vi.fn<NonNullable<RootProps["onValueChange"]>>(),
+  onSelect = vi.fn<NonNullable<RootProps["onSelect"]>>(),
   showLoading = false,
   showEmpty = false,
 }: {
   open?: boolean;
-  onOpenChange?: ReturnType<typeof vi.fn>;
+  onOpenChange?: RootProps["onOpenChange"];
   items?: TestGroup[];
   value?: string;
-  onValueChange?: ReturnType<typeof vi.fn>;
-  onSelect?: ReturnType<typeof vi.fn>;
+  onValueChange?: RootProps["onValueChange"];
+  onSelect?: RootProps["onSelect"];
   showLoading?: boolean;
   showEmpty?: boolean;
 } = {}) => {

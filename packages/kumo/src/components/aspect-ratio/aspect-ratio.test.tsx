@@ -1,6 +1,10 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { render } from "@testing-library/react";
-import { AspectRatio, KUMO_ASPECT_RATIO_VARIANTS, KUMO_ASPECT_RATIO_DEFAULT_VARIANTS } from "./aspect-ratio";
+import {
+  AspectRatio,
+  KUMO_ASPECT_RATIO_VARIANTS,
+  KUMO_ASPECT_RATIO_DEFAULT_VARIANTS,
+} from "./aspect-ratio";
 
 describe("AspectRatio", () => {
   it("renders children inside the ratio box", () => {

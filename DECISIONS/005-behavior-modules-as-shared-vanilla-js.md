@@ -18,21 +18,21 @@ installDialog()       → composes focus-trap + portal + escape-stack + transiti
 
 ## What each module replaces
 
-| Module | Replaces (Base UI) | Used by |
-|---|---|---|
-| `focus-trap.ts` | `FocusGuard` + focus management hooks | Dialog, Sidebar, CommandPalette |
-| `escape-stack.ts` | React context-driven nested dismissal | Dialog, Popover, Dropdown, Tooltip |
-| `portal.ts` | `FloatingPortal` | Dialog, Popover, Dropdown, Toast |
-| `popover-anchor.ts` | Floating UI React adapter | Tooltip, Popover, Dropdown, Select, Combobox, DatePicker |
-| `roving-tabindex.ts` | `CompositeRoot` keyboard nav | Tabs, RadioGroup, Menubar, Dropdown |
-| `controllable-state.ts` | controlled/uncontrolled prop coordination | Checkbox, Switch, Tabs, Collapsible, Dialog |
-| `transition.ts` | CSS animation lifecycle (`AnimatePresence`) | Dialog, Popover, Toast, Collapsible |
-| `typeahead.ts` | List type-ahead | Select, Combobox, Dropdown |
-| `descendant-collection.ts` | Descendant indexing context | Flow (if rewritten), CommandPalette |
+| Module                     | Replaces (Base UI)                          | Used by                                                  |
+| -------------------------- | ------------------------------------------- | -------------------------------------------------------- |
+| `focus-trap.ts`            | `FocusGuard` + focus management hooks       | Dialog, Sidebar, CommandPalette                          |
+| `escape-stack.ts`          | React context-driven nested dismissal       | Dialog, Popover, Dropdown, Tooltip                       |
+| `portal.ts`                | `FloatingPortal`                            | Dialog, Popover, Dropdown, Toast                         |
+| `popover-anchor.ts`        | Floating UI React adapter                   | Tooltip, Popover, Dropdown, Select, Combobox, DatePicker |
+| `roving-tabindex.ts`       | `CompositeRoot` keyboard nav                | Tabs, RadioGroup, Menubar, Dropdown                      |
+| `controllable-state.ts`    | controlled/uncontrolled prop coordination   | Checkbox, Switch, Tabs, Collapsible, Dialog              |
+| `transition.ts`            | CSS animation lifecycle (`AnimatePresence`) | Dialog, Popover, Toast, Collapsible                      |
+| `typeahead.ts`             | List type-ahead                             | Select, Combobox, Dropdown                               |
+| `descendant-collection.ts` | Descendant indexing context                 | Flow (if rewritten), CommandPalette                      |
 
 ## Why each module matters
 
-**`focus-trap.ts`** — When a Dialog opens, Tab must cycle only through elements *inside* it. When it closes, focus must return to the trigger element. Without this, keyboard users can navigate behind the modal.
+**`focus-trap.ts`** — When a Dialog opens, Tab must cycle only through elements _inside_ it. When it closes, focus must return to the trigger element. Without this, keyboard users can navigate behind the modal.
 
 **`escape-stack.ts`** — When a Dialog contains a Dropdown, pressing Escape should close the Dropdown first, then a second press closes the Dialog. This requires a shared module-level stack. If each component handled Escape independently, both would close simultaneously.
 
@@ -42,7 +42,7 @@ installDialog()       → composes focus-trap + portal + escape-stack + transiti
 
 **`roving-tabindex.ts`** — In a Tabs component, only one tab should be in the tab order at a time; arrow keys move between tabs. Without this, users Tab through every tab before reaching the panel content.
 
-**`transition.ts`** — Overlays must animate both open *and* closed. The closed animation is the hard part: toggling `display: none` immediately removes the element before the animation plays. This module listens for `transitionend`/`animationend` and defers DOM removal until the animation completes.
+**`transition.ts`** — Overlays must animate both open _and_ closed. The closed animation is the hard part: toggling `display: none` immediately removes the element before the animation plays. This module listens for `transitionend`/`animationend` and defers DOM removal until the animation completes.
 
 ## Why modules are shared, not inlined
 

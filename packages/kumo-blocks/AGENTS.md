@@ -32,6 +32,7 @@ pnpm preview
 The workspace uses **Node `^24.12.0`** and **pnpm `>=10.21.0`**. Do not use npm or yarn.
 
 Workspace packages used by this project:
+
 - `@cloudflare/kumo-astro` — `workspace:*` — the Astro component library
 - `@cloudflare/kumo` — `workspace:*` (transitive) — provides design tokens and CSS
 
@@ -39,14 +40,14 @@ Workspace packages used by this project:
 
 ## Tech Stack
 
-| Technology | Version | Notes |
-|---|---|---|
-| [Astro](https://astro.build) | 6.x | Static site framework |
-| [Tailwind CSS](https://tailwindcss.com) | ^4 | CSS-first config via catalog |
-| [`@cloudflare/kumo-astro`](../kumo-astro/) | workspace:* | Astro component library |
-| [`@cloudflare/kumo`](../kumo/) | workspace:* | CSS/tokens (no React used here) |
-| [`@phosphor-icons/web`](https://github.com/phosphor-icons/web) | ^2.1.2 | Icon font library |
-| TypeScript | strict | Extends `astro/tsconfigs/strict` |
+| Technology                                                     | Version     | Notes                            |
+| -------------------------------------------------------------- | ----------- | -------------------------------- |
+| [Astro](https://astro.build)                                   | 6.x         | Static site framework            |
+| [Tailwind CSS](https://tailwindcss.com)                        | ^4          | CSS-first config via catalog     |
+| [`@cloudflare/kumo-astro`](../kumo-astro/)                     | workspace:* | Astro component library          |
+| [`@cloudflare/kumo`](../kumo/)                                 | workspace:* | CSS/tokens (no React used here)  |
+| [`@phosphor-icons/web`](https://github.com/phosphor-icons/web) | ^2.1.2      | Icon font library                |
+| TypeScript                                                     | strict      | Extends `astro/tsconfigs/strict` |
 
 ---
 
@@ -76,6 +77,7 @@ Block category pages live at `/blocks/<category>` (e.g. `/blocks/auth`, `/blocks
 Tailwind v4 is configured entirely in CSS — there is **no `tailwind.config.js`**.
 
 All setup is in `src/styles/global.css`:
+
 - `@import "tailwindcss"` — loads Tailwind
 - `@plugin "@tailwindcss/typography"` — typography plugin
 - `@import "@cloudflare/kumo/styles"` — kumo design tokens + component styles
@@ -122,6 +124,7 @@ Use `cn()` from `@cloudflare/kumo-astro/utils`. Never use `clsx` directly or tem
 import { cn } from "@cloudflare/kumo-astro/utils";
 const { class: className } = Astro.props;
 ---
+
 <div class={cn("base-class", className)} />
 ```
 
@@ -155,12 +158,12 @@ import Icon from "../components/Icon.astro";
 
 **`Icon` props:**
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `name` | `string` | required | Phosphor icon name (e.g. `"house"`, `"arrow-right"`) |
-| `weight` | `"regular" \| "thin" \| "light" \| "bold" \| "fill" \| "duotone"` | `"regular"` | Icon weight variant |
-| `size` | `string \| number` | — | Font size (`number` → px, `string` → verbatim) |
-| `class` | `string` | — | Additional CSS classes |
+| Prop     | Type                                                              | Default     | Description                                          |
+| -------- | ----------------------------------------------------------------- | ----------- | ---------------------------------------------------- |
+| `name`   | `string`                                                          | required    | Phosphor icon name (e.g. `"house"`, `"arrow-right"`) |
+| `weight` | `"regular" \| "thin" \| "light" \| "bold" \| "fill" \| "duotone"` | `"regular"` | Icon weight variant                                  |
+| `size`   | `string \| number`                                                | —           | Font size (`number` → px, `string` → verbatim)       |
+| `class`  | `string`                                                          | —           | Additional CSS classes                               |
 
 The component lives at `src/components/Icon.astro`. It renders an `<i>` with the correct `.ph` / `.ph-{weight}` and `.ph-{name}` classes, and handles all weight CSS imports internally.
 

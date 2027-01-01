@@ -19,16 +19,19 @@ import NativeSelect from "@cloudflare/kumo-astro/components/native-select";
 import Switch from "@cloudflare/kumo-astro/components/switch";
 import Separator from "@cloudflare/kumo-astro/components/separator";
 
+// Oxlint ends the frontmatter at the first run of three dashes, even in a string.
+const fence = "-".repeat(3);
+
 const installCode = `npm install @cloudflare/kumo-astro`;
 
-const usageCode = `---
+const usageCode = `${fence}
 // src/pages/settings.astro
 import Card from "@cloudflare/kumo-astro/components/card";
 import Input from "@cloudflare/kumo-astro/components/input";
 import Button from "@cloudflare/kumo-astro/components/button";
 import Switch from "@cloudflare/kumo-astro/components/switch";
 // ... see full source below
----
+${fence}
 
 <div class="bg-kumo-canvas min-h-screen p-8">
   <div class="max-w-2xl mx-auto">
@@ -36,7 +39,7 @@ import Switch from "@cloudflare/kumo-astro/components/switch";
   </div>
 </div>`;
 
-const sourceCode = `---
+const sourceCode = `${fence}
 import Card from "@cloudflare/kumo-astro/components/card";
 import CardHeader from "@cloudflare/kumo-astro/components/card-header";
 import CardTitle from "@cloudflare/kumo-astro/components/card-title";
@@ -51,7 +54,7 @@ import Field from "@cloudflare/kumo-astro/components/field";
 import NativeSelect from "@cloudflare/kumo-astro/components/native-select";
 import Switch from "@cloudflare/kumo-astro/components/switch";
 import Separator from "@cloudflare/kumo-astro/components/separator";
----
+${fence}
 
 <div class="bg-kumo-canvas min-h-screen p-8">
   <div class="max-w-2xl mx-auto space-y-6">
@@ -179,7 +182,7 @@ import Separator from "@cloudflare/kumo-astro/components/separator";
   </div>
 </div>`;
 
-const contactFormCode = `---
+const contactFormCode = `${fence}
 import Card from "@cloudflare/kumo-astro/components/card";
 import CardHeader from "@cloudflare/kumo-astro/components/card-header";
 import CardTitle from "@cloudflare/kumo-astro/components/card-title";
@@ -192,7 +195,7 @@ import Button from "@cloudflare/kumo-astro/components/button";
 import Label from "@cloudflare/kumo-astro/components/label";
 import Field from "@cloudflare/kumo-astro/components/field";
 import NativeSelect from "@cloudflare/kumo-astro/components/native-select";
----
+${fence}
 
 <div class="flex items-center justify-center bg-kumo-canvas min-h-screen p-8">
   <div class="w-full max-w-lg">

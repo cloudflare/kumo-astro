@@ -18,9 +18,12 @@ import TableHead from "@cloudflare/kumo-astro/components/table-head";
 import TableCell from "@cloudflare/kumo-astro/components/table-cell";
 import { DashboardChart } from "../../components/DashboardChart";
 
+// Oxlint ends the frontmatter at the first run of three dashes, even in a string.
+const fence = "-".repeat(3);
+
 const installCode = `npm install @cloudflare/kumo-astro @cloudflare/kumo echarts`;
 
-const withoutChartCode = `---
+const withoutChartCode = `${fence}
 import Card from "@cloudflare/kumo-astro/components/card";
 import CardContent from "@cloudflare/kumo-astro/components/card-content";
 import CardHeader from "@cloudflare/kumo-astro/components/card-header";
@@ -34,7 +37,7 @@ import TableBody from "@cloudflare/kumo-astro/components/table-body";
 import TableRow from "@cloudflare/kumo-astro/components/table-row";
 import TableHead from "@cloudflare/kumo-astro/components/table-head";
 import TableCell from "@cloudflare/kumo-astro/components/table-cell";
----
+${fence}
 
 <div class="flex h-screen bg-kumo-canvas">
   <aside class="w-56 border-r border-kumo-hairline bg-kumo-base flex flex-col shrink-0">
@@ -78,19 +81,19 @@ import TableCell from "@cloudflare/kumo-astro/components/table-cell";
   </main>
 </div>`;
 
-const usageCode = `---
+const usageCode = `${fence}
 // src/pages/dashboard.astro
 import Card from "@cloudflare/kumo-astro/components/card";
 import Button from "@cloudflare/kumo-astro/components/button";
 import Badge from "@cloudflare/kumo-astro/components/badge";
 // ... see full source below
----
+${fence}
 
 <div class="flex h-screen bg-kumo-canvas">
   <!-- Sidebar + Main Content -->
 </div>`;
 
-const sourceCode = `---
+const sourceCode = `${fence}
 import Card from "@cloudflare/kumo-astro/components/card";
 import CardHeader from "@cloudflare/kumo-astro/components/card-header";
 import CardTitle from "@cloudflare/kumo-astro/components/card-title";
@@ -105,7 +108,7 @@ import TableRow from "@cloudflare/kumo-astro/components/table-row";
 import TableHead from "@cloudflare/kumo-astro/components/table-head";
 import TableCell from "@cloudflare/kumo-astro/components/table-cell";
 import { DashboardChart } from "../components/DashboardChart"; // React island
----
+${fence}
 
 <div class="flex h-screen bg-kumo-canvas">
 

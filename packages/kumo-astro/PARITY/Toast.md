@@ -7,7 +7,7 @@
 
 ```ts
 {
-  variant: "default" | "success" | "error" | "warning" | "info";  // default: "default"
+  variant: "default" | "success" | "error" | "warning" | "info"; // default: "default"
   className: string;
   children: ReactNode;
 }
@@ -28,13 +28,13 @@ The Astro component appears to be a **container/anchor** for toast positioning. 
 
 ## Divergences
 
-| Concern | React | Astro |
-|---|---|---|
-| Component name | `Toasty` (registry) | `Toast.astro` | **Mismatch.** Pick one canonical name |
-| Role | Individual toast item | Position-anchored container | Different responsibilities |
-| `variant` (success/error/warning/info) | ✓ | 🔴 Missing | Critical for semantic styling |
-| `position` | — | ➕ Astro addition |
-| Stacking/queueing | External | Inline `<script>` in `Toast.astro` | Astro likely manages queue itself |
+| Concern                                | React                 | Astro                              |
+| -------------------------------------- | --------------------- | ---------------------------------- |
+| Component name                         | `Toasty` (registry)   | `Toast.astro`                      | **Mismatch.** Pick one canonical name |
+| Role                                   | Individual toast item | Position-anchored container        | Different responsibilities            |
+| `variant` (success/error/warning/info) | ✓                     | 🔴 Missing                         | Critical for semantic styling         |
+| `position`                             | —                     | ➕ Astro addition                  |
+| Stacking/queueing                      | External              | Inline `<script>` in `Toast.astro` | Astro likely manages queue itself     |
 
 ## Recommendation
 

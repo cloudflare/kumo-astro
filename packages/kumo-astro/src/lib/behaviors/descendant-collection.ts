@@ -35,7 +35,9 @@ export interface DescendantCollection<T = unknown> {
 /**
  * Create a collection that tracks descendant elements in document order.
  */
-export function createDescendantCollection<T = unknown>(): DescendantCollection<T> {
+export function createDescendantCollection<
+  T = unknown,
+>(): DescendantCollection<T> {
   // TODO: Phase 3 — implement using MutationObserver or document.compareDocumentPosition
   const _entries: Array<DescendantEntry<T>> = [];
 

@@ -1,12 +1,10 @@
-import {
-  Toast,
-  ToastManagerAddOptions,
-  ToastObject,
-} from "@base-ui/react/toast";
+import type { ToastManagerAddOptions, ToastObject } from "@base-ui/react/toast";
+import { Toast } from "@base-ui/react/toast";
 import type React from "react";
 import { cn } from "../../utils/cn";
 import { resolveVariant } from "../../utils/resolve-variant";
-import { Button, ButtonProps } from "../../components/button";
+import type { ButtonProps } from "../../components/button";
+import { Button } from "../../components/button";
 import {
   usePortalContainer,
   type PortalContainer,
@@ -127,7 +125,11 @@ export function toastVariants({
     // Base styles for toast root
     "rounded-xl ring ring-kumo-line bg-clip-padding p-4 shadow-lg",
     // Apply variant styles from KUMO_TOAST_VARIANTS
-    resolveVariant(KUMO_TOAST_VARIANTS.variant, variant, KUMO_TOAST_DEFAULT_VARIANTS.variant).classes,
+    resolveVariant(
+      KUMO_TOAST_VARIANTS.variant,
+      variant,
+      KUMO_TOAST_DEFAULT_VARIANTS.variant,
+    ).classes,
   );
 }
 
@@ -404,14 +406,21 @@ function ToastBackground({ variant }: { variant?: KumoToastVariant }) {
   const background = variant && TOAST_BACKGROUND_CLASSES[variant];
   return (
     <div
-      className={cn("absolute inset-0 rounded-[11px] bg-kumo-base/90", background)}
+      className={cn(
+        "absolute inset-0 rounded-[11px] bg-kumo-base/90",
+        background,
+      )}
     />
   );
 }
 
 function ToastIcon({ variant }: { variant?: KumoToastVariant }) {
   if (!variant || variant === "default") return null;
-  const variantConfig = resolveVariant(KUMO_TOAST_VARIANTS.variant, variant, KUMO_TOAST_DEFAULT_VARIANTS.variant);
+  const variantConfig = resolveVariant(
+    KUMO_TOAST_VARIANTS.variant,
+    variant,
+    KUMO_TOAST_DEFAULT_VARIANTS.variant,
+  );
   if (!("icon" in variantConfig)) return null;
   const Icon = variantConfig.icon;
   return (

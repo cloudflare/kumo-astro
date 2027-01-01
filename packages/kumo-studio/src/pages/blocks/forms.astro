@@ -17,9 +17,12 @@ import Label from "@cloudflare/kumo-astro/components/label";
 import Field from "@cloudflare/kumo-astro/components/field";
 import NativeSelect from "@cloudflare/kumo-astro/components/native-select";
 
+// Oxlint ends the frontmatter at the first run of three dashes, even in a string.
+const fence = "-".repeat(3);
+
 const installCode = `npm install @cloudflare/kumo-astro`;
 
-const newsletterCode = `---
+const newsletterCode = `${fence}
 import Card from "@cloudflare/kumo-astro/components/card";
 import CardHeader from "@cloudflare/kumo-astro/components/card-header";
 import CardTitle from "@cloudflare/kumo-astro/components/card-title";
@@ -29,7 +32,7 @@ import Input from "@cloudflare/kumo-astro/components/input";
 import Button from "@cloudflare/kumo-astro/components/button";
 import Field from "@cloudflare/kumo-astro/components/field";
 import Label from "@cloudflare/kumo-astro/components/label";
----
+${fence}
 
 <div class="flex items-center justify-center bg-kumo-canvas min-h-screen p-8">
   <div class="w-full max-w-[480px]">
@@ -62,7 +65,7 @@ import Label from "@cloudflare/kumo-astro/components/label";
   </div>
 </div>`;
 
-const feedbackCode = `---
+const feedbackCode = `${fence}
 import Card from "@cloudflare/kumo-astro/components/card";
 import CardHeader from "@cloudflare/kumo-astro/components/card-header";
 import CardTitle from "@cloudflare/kumo-astro/components/card-title";
@@ -73,7 +76,7 @@ import InputArea from "@cloudflare/kumo-astro/components/input-area";
 import Button from "@cloudflare/kumo-astro/components/button";
 import Field from "@cloudflare/kumo-astro/components/field";
 import Label from "@cloudflare/kumo-astro/components/label";
----
+${fence}
 
 <div class="flex items-center justify-center bg-kumo-canvas min-h-screen p-8">
   <div class="w-full max-w-[480px]">
@@ -111,20 +114,20 @@ import Label from "@cloudflare/kumo-astro/components/label";
   </div>
 </div>`;
 
-const usageCode = `---
+const usageCode = `${fence}
 // src/pages/new-project.astro
 import Card from "@cloudflare/kumo-astro/components/card";
 import Button from "@cloudflare/kumo-astro/components/button";
 import Input from "@cloudflare/kumo-astro/components/input";
 import NativeSelect from "@cloudflare/kumo-astro/components/native-select";
 // ... see full source below
----
+${fence}
 
 <div class="flex items-center justify-center bg-kumo-canvas min-h-screen p-8">
   <!-- copy full source below into here -->
 </div>`;
 
-const sourceCode = `---
+const sourceCode = `${fence}
 import Card from "@cloudflare/kumo-astro/components/card";
 import CardHeader from "@cloudflare/kumo-astro/components/card-header";
 import CardTitle from "@cloudflare/kumo-astro/components/card-title";
@@ -137,7 +140,7 @@ import Button from "@cloudflare/kumo-astro/components/button";
 import Label from "@cloudflare/kumo-astro/components/label";
 import Field from "@cloudflare/kumo-astro/components/field";
 import NativeSelect from "@cloudflare/kumo-astro/components/native-select";
----
+${fence}
 
 <div class="flex items-center justify-center bg-kumo-canvas min-h-screen p-8">
   <div class="w-full max-w-[480px]">

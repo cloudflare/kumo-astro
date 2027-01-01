@@ -31,6 +31,7 @@ So the **specific thing I'm watching for** is: a component that looks broken, lo
 - Dark mode toggle (if there is one) makes things unreadable
 
 **What's NOT a problem:**
+
 - Components looking slightly different from each other — they're meant to
 - Animations being subtle or missing on hover — easy to overlook
 - Things you'd personally style differently — that's not the task
@@ -50,59 +51,59 @@ So the **specific thing I'm watching for** is: a component that looks broken, lo
 
 Check each at `http://localhost:PORT/components/<slug>`. Tick the box when you've looked at it.
 
-| ✅ | Component | URL slug | Notes |
-|---|---|---|---|
-| 🆕 | AspectRatio | `/components/aspect-ratio` | | (NO REACT VERSION)
-| ✅ | Autocomplete | `/components/autocomplete` | |
-| ✅ | Badge | `/components/badge` | |
-❇️| ❌ | Banner | `/components/banner` | | Missing icon functionality.
-| ✅ | Breadcrumbs | `/components/breadcrumbs` | |
-❇️| ❌ | Button | `/components/button` | | The icon prop is not being rendered. The React version shows a leading + icon on the first two buttons; the Astro version shows text-only.
-| 🆕 | Card | `/components/card` | |(NO REACT VERSION)
-❇️| ❌ | Checkbox | `/components/checkbox` | | Doesn't have a check toggle visual.
-❇️| ❌ | ClipboardText | `/components/clipboard-text` | | Copy area has icon and text (needs to be only icon) also no line between the text and copy button.
-| ✅ | CloudflareLogo | `/components/cloudflare-logo` | |
-| 🫥 | CodeHighlighted | `/components/code-highlighted` | | MISSING
-| ✅ | Collapsible | `/components/collapsible` | |
-| ✅ | Combobox | `/components/combobox` | |
-| ✅ | CommandPalette | `/components/command-palette` | |
-| ✅ | DatePicker | `/components/date-picker` | |
-| ✅ | Dialog | `/components/dialog` | |
-❇️| ⚠️ | Dropdown | `/components/dropdown` | Console: accessibility warning from React `Input` on this page ("Input must have an accessible name"). Demo issue, not Astro component issue. |
-| ✅ | Empty | `/components/empty` | |
-| ✅ | Flow | `/components/flow` | |
-| 🟡 | Grid | `/components/grid` | | Grid is not as spread out as React version.
-| 🆕 | HoverCard | `/components/hover-card` | | (NO REACT VERSION)
-| ✅ | Input | `/components/input` | |
-| 🟡 | InputValidation | `/components/input-validation` | | Please enter a valid email. Is persisten on Astro while on React is goes away after clearing the field.
-| ✅ | InputArea | `/components/input-area` | |
-| ✅ | InputGroup | `/components/input-group` | |
-| 🆕 | Kbd | `/components/kbd` | | (NO REACT VERSION)
-| ❌ | Label | `/components/label` | | Missing Icon for "With ToolTip"
-| ✅ | LayerCard | `/components/layer-card` | |
-| ✅ | Link | `/components/link` | |
-| ✅ | Loader | `/components/loader` | |
-| ✅ | MenuBar | `/components/menu-bar` | |
-| ✅ | Meter | `/components/meter` | |
-| 🆕 | NativeSelect | `/components/native-select` | |(NO REACT VERSION)
-| 🆕 | NavigationMenu | `/components/navigation-menu` | |(NO REACT VERSION)
-| ✅ | Pagination | `/components/pagination` | |
-| ✅ | Popover | `/components/popover` | |
-| ✅ | Radio | `/components/radio` | |
-| 🆕 | Resizable | `/components/resizable` | |(NO REACT VERSION)
-| 🆕 | ScrollArea | `/components/scroll-area` | |(NO REACT VERSION)
-| ✅ | Select | `/components/select` | |
-| 🫥 | SensitiveInput | `/components/sensitive-input` | | MISSING
-| 🆕 | Separator | `/components/separator` | |(NO REACT VERSION)
-| 🆕 | Sidebar | `/components/sidebar` | |(NO REACT VERSION)
-| ✅ | SkeletonLine | `/components/skeleton-line` | |
-| ❌ | Switch | `/components/switch` | | Button off state is white instead of gray, Button on state doesn't have the correct color on box.
-| ✅ | Table | `/components/table` | |
-| ✅ | TableOfContents | `/components/table-of-contents` | |
-| ❌ | Tabs | `/components/tabs` | | No sliding spotlight.
-| 🟡 | Text | `/components/text` | | "Small Text" seems to be wrong color/slightly transparent
-| ✅ | Toast | `/components/toast` | |
-| ❌ | Tooltip | `/components/tooltip` | | Right Button is not the same icon. Tool Tips are persistent on Astro while on React they disappear.
+| ✅  | Component       | URL slug                        | Notes                        |
+| --- | --------------- | ------------------------------- | ---------------------------- |
+| 🆕  | AspectRatio     | `/components/aspect-ratio`      |                              | (NO REACT VERSION)                                                                                                                            |
+| ✅  | Autocomplete    | `/components/autocomplete`      |                              |
+| ✅  | Badge           | `/components/badge`             |                              |
+| ❇️  | ❌              | Banner                          | `/components/banner`         |                                                                                                                                               | Missing icon functionality.                                                                                                                |
+| ✅  | Breadcrumbs     | `/components/breadcrumbs`       |                              |
+| ❇️  | ❌              | Button                          | `/components/button`         |                                                                                                                                               | The icon prop is not being rendered. The React version shows a leading + icon on the first two buttons; the Astro version shows text-only. |
+| 🆕  | Card            | `/components/card`              |                              | (NO REACT VERSION)                                                                                                                            |
+| ❇️  | ❌              | Checkbox                        | `/components/checkbox`       |                                                                                                                                               | Doesn't have a check toggle visual.                                                                                                        |
+| ❇️  | ❌              | ClipboardText                   | `/components/clipboard-text` |                                                                                                                                               | Copy area has icon and text (needs to be only icon) also no line between the text and copy button.                                         |
+| ✅  | CloudflareLogo  | `/components/cloudflare-logo`   |                              |
+| 🫥  | CodeHighlighted | `/components/code-highlighted`  |                              | MISSING                                                                                                                                       |
+| ✅  | Collapsible     | `/components/collapsible`       |                              |
+| ✅  | Combobox        | `/components/combobox`          |                              |
+| ✅  | CommandPalette  | `/components/command-palette`   |                              |
+| ✅  | DatePicker      | `/components/date-picker`       |                              |
+| ✅  | Dialog          | `/components/dialog`            |                              |
+| ❇️  | ⚠️              | Dropdown                        | `/components/dropdown`       | Console: accessibility warning from React `Input` on this page ("Input must have an accessible name"). Demo issue, not Astro component issue. |
+| ✅  | Empty           | `/components/empty`             |                              |
+| ✅  | Flow            | `/components/flow`              |                              |
+| 🟡  | Grid            | `/components/grid`              |                              | Grid is not as spread out as React version.                                                                                                   |
+| 🆕  | HoverCard       | `/components/hover-card`        |                              | (NO REACT VERSION)                                                                                                                            |
+| ✅  | Input           | `/components/input`             |                              |
+| 🟡  | InputValidation | `/components/input-validation`  |                              | Please enter a valid email. Is persisten on Astro while on React is goes away after clearing the field.                                       |
+| ✅  | InputArea       | `/components/input-area`        |                              |
+| ✅  | InputGroup      | `/components/input-group`       |                              |
+| 🆕  | Kbd             | `/components/kbd`               |                              | (NO REACT VERSION)                                                                                                                            |
+| ❌  | Label           | `/components/label`             |                              | Missing Icon for "With ToolTip"                                                                                                               |
+| ✅  | LayerCard       | `/components/layer-card`        |                              |
+| ✅  | Link            | `/components/link`              |                              |
+| ✅  | Loader          | `/components/loader`            |                              |
+| ✅  | MenuBar         | `/components/menu-bar`          |                              |
+| ✅  | Meter           | `/components/meter`             |                              |
+| 🆕  | NativeSelect    | `/components/native-select`     |                              | (NO REACT VERSION)                                                                                                                            |
+| 🆕  | NavigationMenu  | `/components/navigation-menu`   |                              | (NO REACT VERSION)                                                                                                                            |
+| ✅  | Pagination      | `/components/pagination`        |                              |
+| ✅  | Popover         | `/components/popover`           |                              |
+| ✅  | Radio           | `/components/radio`             |                              |
+| 🆕  | Resizable       | `/components/resizable`         |                              | (NO REACT VERSION)                                                                                                                            |
+| 🆕  | ScrollArea      | `/components/scroll-area`       |                              | (NO REACT VERSION)                                                                                                                            |
+| ✅  | Select          | `/components/select`            |                              |
+| 🫥  | SensitiveInput  | `/components/sensitive-input`   |                              | MISSING                                                                                                                                       |
+| 🆕  | Separator       | `/components/separator`         |                              | (NO REACT VERSION)                                                                                                                            |
+| 🆕  | Sidebar         | `/components/sidebar`           |                              | (NO REACT VERSION)                                                                                                                            |
+| ✅  | SkeletonLine    | `/components/skeleton-line`     |                              |
+| ❌  | Switch          | `/components/switch`            |                              | Button off state is white instead of gray, Button on state doesn't have the correct color on box.                                             |
+| ✅  | Table           | `/components/table`             |                              |
+| ✅  | TableOfContents | `/components/table-of-contents` |                              |
+| ❌  | Tabs            | `/components/tabs`              |                              | No sliding spotlight.                                                                                                                         |
+| 🟡  | Text            | `/components/text`              |                              | "Small Text" seems to be wrong color/slightly transparent                                                                                     |
+| ✅  | Toast           | `/components/toast`             |                              |
+| ❌  | Tooltip         | `/components/tooltip`           |                              | Right Button is not the same icon. Tool Tips are persistent on Astro while on React they disappear.                                           |
 
 ---
 
@@ -110,23 +111,23 @@ Check each at `http://localhost:PORT/components/<slug>`. Tick the box when you'v
 
 These are higher-level page layouts composed of multiple components.
 
-| ✅ | Block | URL slug | Notes |
-|---|---|---|---|
-| ✅ | DeleteResource | `/blocks/delete-resource` | |
-| ✅ | PageHeader | `/blocks/page-header` | |
-| ✅ | ResourceList | `/blocks/resource-list` | |
+| ✅  | Block          | URL slug                  | Notes |
+| --- | -------------- | ------------------------- | ----- |
+| ✅  | DeleteResource | `/blocks/delete-resource` |       |
+| ✅  | PageHeader     | `/blocks/page-header`     |       |
+| ✅  | ResourceList   | `/blocks/resource-list`   |       |
 
 ---
 
 ## Charts (4)
 
-| ✅ | Page | URL slug | Notes |
-|---|---|---|---|
-| ⚠️ | Charts overview | `/charts` | |Console: ECharts error — "toolbox is used but not imported." React component issue (EChart.tsx), not Astro-specific. Toolbox icons may not render.
-| ✅ | Colors | `/charts/colors` | |
-| ✅ | Custom | `/charts/custom` | |
-| ✅ | Sankey | `/charts/sankey` | |
-| ✅ | Timeseries | `/charts/timeseries` | |
+| ✅  | Page            | URL slug             | Notes |
+| --- | --------------- | -------------------- | ----- |
+| ⚠️  | Charts overview | `/charts`            |       | Console: ECharts error — "toolbox is used but not imported." React component issue (EChart.tsx), not Astro-specific. Toolbox icons may not render. |
+| ✅  | Colors          | `/charts/colors`     |       |
+| ✅  | Custom          | `/charts/custom`     |       |
+| ✅  | Sankey          | `/charts/sankey`     |       |
+| ✅  | Timeseries      | `/charts/timeseries` |       |
 
 ---
 

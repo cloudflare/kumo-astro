@@ -58,12 +58,16 @@ export const AspectRatio = React.forwardRef<HTMLDivElement, AspectRatioProps>(
     const numericRatio =
       typeof ratio === "number"
         ? ratio
-        : RATIO_MAP[ratio as KumoAspectRatio] ?? 16 / 9;
+        : (RATIO_MAP[ratio as KumoAspectRatio] ?? 16 / 9);
 
     return (
       <div
         ref={ref}
-        style={{ position: "relative", width: "100%", paddingBottom: `${(1 / numericRatio) * 100}%` }}
+        style={{
+          position: "relative",
+          width: "100%",
+          paddingBottom: `${(1 / numericRatio) * 100}%`,
+        }}
         className={cn("overflow-hidden", className)}
         {...props}
       >

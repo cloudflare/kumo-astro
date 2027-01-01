@@ -123,7 +123,7 @@ const SKIP_PATTERNS: RegExp[] = [
   /packages\/kumo\/src\/command-line\//,
   /packages\/kumo\/src\/catalog\//,
   /packages\/kumo\/src\/blocks\//,
-  /lefthook/,
+  /\.vite-hooks\//,
   /tsconfig/,
   /\.env/,
 ];

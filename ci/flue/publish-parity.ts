@@ -195,7 +195,13 @@ async function publish(): Promise<void> {
   git(["config", "user.email", "flue[bot]@users.noreply.github.com"]);
   if (paths.length > 0) git(["add", "--", ...paths]);
   if (git(["diff", "--cached", "--name-only"])) {
-    git(["commit", "-m", `fix(astro): restore parity with ${shortCommit}`]);
+    // The production merge can add upstream git hooks. Do not run them here.
+    git([
+      "commit",
+      "--no-verify",
+      "-m",
+      `fix(astro): restore parity with ${shortCommit}`,
+    ]);
   }
 
   const authenticatedRemote = `https://x-access-token:${encodeURIComponent(githubToken)}@github.com/${repository}.git`;

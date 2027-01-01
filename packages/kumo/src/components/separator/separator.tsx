@@ -23,7 +23,8 @@ export const KUMO_SEPARATOR_DEFAULT_VARIANTS = {
   decorative: true,
 } as const;
 
-export type KumoSeparatorOrientation = keyof typeof KUMO_SEPARATOR_VARIANTS.orientation;
+export type KumoSeparatorOrientation =
+  keyof typeof KUMO_SEPARATOR_VARIANTS.orientation;
 
 export interface SeparatorProps extends React.HTMLAttributes<HTMLDivElement> {
   /**
@@ -43,7 +44,10 @@ export interface SeparatorProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 export const Separator = React.forwardRef<HTMLDivElement, SeparatorProps>(
-  ({ orientation = "horizontal", decorative = true, className, ...props }, ref) => {
+  (
+    { orientation = "horizontal", decorative = true, className, ...props },
+    ref,
+  ) => {
     const ariaProps = decorative
       ? { "aria-hidden": true as const }
       : { role: "separator" as const, "aria-orientation": orientation };

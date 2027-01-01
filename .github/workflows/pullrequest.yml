@@ -29,8 +29,8 @@ jobs:
         with:
           fetch-depth: 0
       - uses: ./.github/actions/install-dependencies
-      - run: pnpm tsx ci/scripts/validate-kumo-changeset.ts
-      - run: VALIDATE_PACKAGE_NAME=@cloudflare/kumo-astro VALIDATE_PACKAGE_PATH=packages/kumo-astro pnpm tsx ci/scripts/validate-kumo-changeset.ts
+      - run: vp exec tsx ci/scripts/validate-kumo-changeset.ts
+      - run: VALIDATE_PACKAGE_NAME=@cloudflare/kumo-astro VALIDATE_PACKAGE_PATH=packages/kumo-astro vp exec tsx ci/scripts/validate-kumo-changeset.ts
 
   build:
     timeout-minutes: 5
@@ -40,7 +40,7 @@ jobs:
         with:
           fetch-depth: 1
       - uses: ./.github/actions/install-dependencies
-      - run: pnpm --filter @cloudflare/kumo build
+      - run: vp run build:kumo
       - uses: actions/upload-artifact@v4
         with:
           name: kumo-dist
@@ -69,7 +69,9 @@ jobs:
         with:
           name: kumo-ai
           path: packages/kumo/ai
-      - run: pnpm lint
+      # The job uses the downloaded build, so it skips the build step of `pnpm check`.
+      - run: vp run gen:figma-data
+      - run: vp check
 
   typecheck:
     needs: build
@@ -88,7 +90,7 @@ jobs:
         with:
           name: kumo-ai
           path: packages/kumo/ai
-      - run: pnpm typecheck
+      - run: vp run --filter './packages/*' typecheck
 
   test:
     needs: build
@@ -107,7 +109,7 @@ jobs:
         with:
           name: kumo-ai
           path: packages/kumo/ai
-      - run: pnpm --filter @cloudflare/kumo test
+      - run: vp run @cloudflare/kumo#test
 
   test-astro:
     needs: build
@@ -127,6 +129,6 @@ jobs:
           name: kumo-ai
           path: packages/kumo/ai
       - name: Install Playwright browsers
-        run: pnpm --filter @cloudflare/kumo-astro exec playwright install --with-deps chromium
-      - run: pnpm --filter @cloudflare/kumo-astro test:build
-      - run: pnpm --filter @cloudflare/kumo-astro test
+        run: vp exec --filter @cloudflare/kumo-astro -- playwright install --with-deps chromium
+      - run: vp run @cloudflare/kumo-astro#test:build
+      - run: vp run @cloudflare/kumo-astro#test

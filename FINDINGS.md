@@ -94,15 +94,15 @@ Open the URL (usually `http://localhost:4321`), open browser devtools, leave the
 
 The single biggest source of bugs. The Astro versions of several components don't render their icons the same way the React versions do — same underlying gap surfacing in multiple places.
 
-| Component        | Issue                                                                                                                                                                                                            |
-| ---------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Banner**       | The `alert` and `error` variants are missing their leading icons (yellow warning triangle and red alert-circle). The `default` variant has no icon in either, which is correct.                                  |
-| **Button**       | The `icon` prop isn't rendered. The "+ Create Worker" buttons render as text-only. **Fixed locally — see [§5](#5-case-study--button-icon-fix).**                                                                 |
-| **Checkbox**     | The checked state doesn't render the checkmark — both checked and unchecked states look like an empty box. This is a functional issue, not just cosmetic.                                                        |
-| **ClipboardText**| The copy button renders both an icon and the text "Copy" together. The React version is icon-only. The thin vertical divider between the code text and the copy button is also missing.                         |
-| **Dropdown**     | The trigger button is missing its leading `+` icon. Same root cause as Button.                                                                                                                                   |
-| **Label**        | The "With Tooltip" label is missing the (i) info-circle icon that appears in the React version.                                                                                                                  |
-| **Tooltip**      | The right-side trigger renders the letter "T" instead of the translation/language icon (文A) shown in the React version.                                                                                          |
+| Component         | Issue                                                                                                                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Banner**        | The `alert` and `error` variants are missing their leading icons (yellow warning triangle and red alert-circle). The `default` variant has no icon in either, which is correct.         |
+| **Button**        | The `icon` prop isn't rendered. The "+ Create Worker" buttons render as text-only. **Fixed locally — see [§5](#5-case-study--button-icon-fix).**                                        |
+| **Checkbox**      | The checked state doesn't render the checkmark — both checked and unchecked states look like an empty box. This is a functional issue, not just cosmetic.                               |
+| **ClipboardText** | The copy button renders both an icon and the text "Copy" together. The React version is icon-only. The thin vertical divider between the code text and the copy button is also missing. |
+| **Dropdown**      | The trigger button is missing its leading `+` icon. Same root cause as Button.                                                                                                          |
+| **Label**         | The "With Tooltip" label is missing the (i) info-circle icon that appears in the React version.                                                                                         |
+| **Tooltip**       | The right-side trigger renders the letter "T" instead of the translation/language icon (文A) shown in the React version.                                                                |
 
 **Root cause hypothesis (confirmed for Button, likely true for others):** The Astro components don't expose an obvious mechanism for passing an icon (no `icon` prop, no `<slot name="icon">`), so demo authors silently drop them. **The fix pattern is documented in [§5](#5-case-study--button-icon-fix).**
 
@@ -110,10 +110,10 @@ The single biggest source of bugs. The Astro versions of several components don'
 
 The Switch renders with the wrong colors in both states:
 
-| State   | Astro                                                            | React (expected)                                              |
-| ------- | ---------------------------------------------------------------- | ------------------------------------------------------------- |
-| **Off** | White track with dark thumb (high contrast — looks "on")         | Dark-grey track with slightly-darker thumb (low contrast)     |
-| **On**  | Blue track with **black** thumb; dark outline/glow around entire | Blue track with light-blue/white thumb; clean edges, no glow  |
+| State   | Astro                                                            | React (expected)                                             |
+| ------- | ---------------------------------------------------------------- | ------------------------------------------------------------ |
+| **Off** | White track with dark thumb (high contrast — looks "on")         | Dark-grey track with slightly-darker thumb (low contrast)    |
+| **On**  | Blue track with **black** thumb; dark outline/glow around entire | Blue track with light-blue/white thumb; clean edges, no glow |
 
 The off state looks brighter and more attention-grabbing than the on state — opposite of intended hierarchy.
 
@@ -128,12 +128,12 @@ Multiple issues that go beyond styling:
 
 ### Other smaller findings
 
-| Component           | Issue                                                                                                                  |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **Grid**            | Layout has smaller gaps than the React version.                                                                        |
-| **InputValidation** | "Please enter a valid email" error persists after the input is cleared. React clears the error message when emptied.   |
-| **Tabs**            | Active tab indicated only by bolder/whiter text. React draws a rounded pill outline around the active tab.             |
-| **Text**            | "Small Text" example appears slightly transparent or in the wrong color.                                               |
+| Component           | Issue                                                                                                                |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **Grid**            | Layout has smaller gaps than the React version.                                                                      |
+| **InputValidation** | "Please enter a valid email" error persists after the input is cleared. React clears the error message when emptied. |
+| **Tabs**            | Active tab indicated only by bolder/whiter text. React draws a rounded pill outline around the active tab.           |
+| **Text**            | "Small Text" example appears slightly transparent or in the wrong color.                                             |
 
 ---
 
@@ -185,7 +185,7 @@ The visual showcase silently lost a feature that exists in the React version.
 - The component **looked** correct in isolation (variants, sizes, loading spinner all worked)
 - The JSDoc on `Button.astro` even mentioned icon support
 - The bug only showed up in side-by-side comparison with the React version
-- Other docs pages (`button.mdx`) imported a Phosphor `Icon.astro` wrapper — so the *capability* existed in the codebase, just wasn't wired into the Button API or used in the homepage demo
+- Other docs pages (`button.mdx`) imported a Phosphor `Icon.astro` wrapper — so the _capability_ existed in the codebase, just wasn't wired into the Button API or used in the homepage demo
 
 ### The fix
 
@@ -261,11 +261,13 @@ Notes for the rollout:
 Two console errors appear on Astro pages but come from **React components** embedded in the docs site. Worth fixing because they pollute the console (making real Astro errors harder to spot), but they are not bugs in the Astro components themselves.
 
 - **Dropdown page** — Accessibility warning from React `Input` (`input.tsx:164`):
+
   > "Input must have an accessible name. Provide either: label prop, aria-label, or aria-labelledby."
 
   Easy one-line fix in the demo file.
 
 - **Charts overview page** — ECharts error from `EChart.tsx:255`:
+
   > "Component toolbox is used but not imported."
 
   Two-line fix to import `ToolboxComponent`.
@@ -282,7 +284,7 @@ All three blocks (DeleteResource, PageHeader, ResourceList) and four of the five
 
 ### Caveat noted by Amy
 
-Several items in the list above (**Autocomplete, Combobox, DatePicker, CommandPalette**) are not pure Astro implementations — they're rendered as **React islands** inside the Astro docs site. They look perfect because they *are* the React components. That's an intentional architecture decision documented in `packages/kumo-astro/AGENTS.md` (e.g., CommandPalette is explicitly deferred as a React island because of its 865-line surface area).
+Several items in the list above (**Autocomplete, Combobox, DatePicker, CommandPalette**) are not pure Astro implementations — they're rendered as **React islands** inside the Astro docs site. They look perfect because they _are_ the React components. That's an intentional architecture decision documented in `packages/kumo-astro/AGENTS.md` (e.g., CommandPalette is explicitly deferred as a React island because of its 865-line surface area).
 
 So "looks correct" for those items is expected and doesn't validate the Astro porting effort. The Astro-port verdict only applies to the ones that are genuinely ported to vanilla Astro.
 
@@ -316,18 +318,18 @@ Amy shared a Google Sheet comparing Kumo against shadcn/ui, daisyUI, Base UI, an
 
 Strong candidates for new Kumo components, especially for content sites:
 
-| Component       | shadcn | daisyUI | Base UI | Ark UI | Kumo |
-| --------------- | :----: | :-----: | :-----: | :----: | :--: |
-| Accordion       |   ✅   |   ✅    |   ✅    |   ✅   |  ❌  |
-| Avatar          |   ✅   |   ✅    |   ✅    |   ✅   |  ❌  |
-| Progress        |   ✅   |   ✅    |   ✅    |   ✅   |  ❌  |
-| Slider          |   ✅   |   —     |   ✅    |   ✅   |  ❌  |
-| Carousel        |   ✅   |   ✅    |   —     |   —    |  ❌  |
-| Calendar        |   ✅   |   ✅    |   —     |   —    |  ❌  |
-| Drawer          |   ✅   |   ✅    |   —     |   —    |  ❌  |
-| Number Field    |   —    |   —     |   ✅    |   ✅   |  ❌  |
-| OTP             |   —    |   —     |   ✅    |   ✅   |  ❌  |
-| Form            |   —    |   —     |   ✅    |   ✅   |  ❌  |
+| Component    | shadcn | daisyUI | Base UI | Ark UI | Kumo |
+| ------------ | :----: | :-----: | :-----: | :----: | :--: |
+| Accordion    |   ✅   |   ✅    |   ✅    |   ✅   |  ❌  |
+| Avatar       |   ✅   |   ✅    |   ✅    |   ✅   |  ❌  |
+| Progress     |   ✅   |   ✅    |   ✅    |   ✅   |  ❌  |
+| Slider       |   ✅   |    —    |   ✅    |   ✅   |  ❌  |
+| Carousel     |   ✅   |   ✅    |    —    |   —    |  ❌  |
+| Calendar     |   ✅   |   ✅    |    —    |   —    |  ❌  |
+| Drawer       |   ✅   |   ✅    |    —    |   —    |  ❌  |
+| Number Field |   —    |    —    |   ✅    |   ✅   |  ❌  |
+| OTP          |   —    |    —    |   ✅    |   ✅   |  ❌  |
+| Form         |   —    |    —    |   ✅    |   ✅   |  ❌  |
 
 Highest-value adds for **content sites specifically**:
 
@@ -437,4 +439,4 @@ To bring to tomorrow's meeting:
 
 ---
 
-*End of report. Happy to walk through any section in the meeting.*
+_End of report. Happy to walk through any section in the meeting._

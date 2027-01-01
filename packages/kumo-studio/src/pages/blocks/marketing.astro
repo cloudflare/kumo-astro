@@ -13,9 +13,12 @@ import Badge from "@cloudflare/kumo-astro/components/badge";
 import Button from "@cloudflare/kumo-astro/components/button";
 import Link from "@cloudflare/kumo-astro/components/link";
 
+// Oxlint ends the frontmatter at the first run of three dashes, even in a string.
+const fence = "-".repeat(3);
+
 const installCode = `npm install @cloudflare/kumo-astro`;
 
-const usageCode = `---
+const usageCode = `${fence}
 // src/pages/features.astro
 import Card from "@cloudflare/kumo-astro/components/card";
 import CardHeader from "@cloudflare/kumo-astro/components/card-header";
@@ -23,19 +26,19 @@ import CardTitle from "@cloudflare/kumo-astro/components/card-title";
 import CardDescription from "@cloudflare/kumo-astro/components/card-description";
 import CardContent from "@cloudflare/kumo-astro/components/card-content";
 // ... see full source below
----
+${fence}
 
 <section class="bg-kumo-canvas py-24 px-8">
   <!-- features grid content here -->
 </section>`;
 
-const sourceCode = `---
+const sourceCode = `${fence}
 import Card from "@cloudflare/kumo-astro/components/card";
 import CardHeader from "@cloudflare/kumo-astro/components/card-header";
 import CardTitle from "@cloudflare/kumo-astro/components/card-title";
 import CardDescription from "@cloudflare/kumo-astro/components/card-description";
 import CardContent from "@cloudflare/kumo-astro/components/card-content";
----
+${fence}
 
 <section class="bg-kumo-canvas py-24 px-8">
   <div class="max-w-5xl mx-auto space-y-16">
@@ -167,9 +170,9 @@ import CardContent from "@cloudflare/kumo-astro/components/card-content";
   </div>
 </section>`;
 
-const ctaBannerCode = `---
+const ctaBannerCode = `${fence}
 import Button from "@cloudflare/kumo-astro/components/button";
----
+${fence}
 
 <section class="bg-kumo-contrast py-20 px-8">
   <div class="max-w-3xl mx-auto text-center space-y-6">

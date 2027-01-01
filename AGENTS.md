@@ -20,27 +20,28 @@ kumo/
 │   ├── kumo-figma/               # Figma plugin → see packages/kumo-figma/AGENTS.md
 │   └── kumo-screenshot-worker/   # Visual regression Worker → see packages/kumo-screenshot-worker/AGENTS.md
 ├── ci/                           # CI/CD scripts → see ci/AGENTS.md
-├── lint/                         # Custom oxlint rules (5 rules in package, 4 at root)
+├── lint/                         # Color check for `.astro` files
+├── vite.config.ts                # Lint and format config for the whole workspace
 ├── .changeset/                   # Changeset files
 ├── .github/workflows/            # 6 workflow YAMLs (release, pullrequest, preview, etc.)
-└── lefthook.yml                  # Pre-push changeset validation
+└── .vite-hooks/pre-push          # Pre-push changeset validation
 ```
 
 ## WHERE TO LOOK
 
-| Task                        | Location                                           | Notes                                                    |
-| --------------------------- | -------------------------------------------------- | -------------------------------------------------------- |
-| Component API               | `packages/kumo/ai/component-registry.{json,md}`    | Source of truth. Query with `jq` or CLI                  |
-| React component source      | `packages/kumo/src/components/{name}/{name}.tsx`   | Standard pattern                                         |
-| Astro component source      | `packages/kumo-astro/src/components/{Name}.astro`  | 90 `.astro` files; no React                              |
-| Astro behavior modules      | `packages/kumo-astro/src/lib/behaviors/`           | Vanilla-JS interactivity (focus-trap, popover, etc.)     |
-| Blocks (installable via CLI)| `packages/kumo/src/blocks/`                        | NOT library exports; installed via `kumo add`            |
-| Blocks showcase pages       | `packages/kumo-blocks/src/pages/blocks/`           | Full-page layout examples (private site)                 |
-| Semantic tokens             | `packages/kumo/src/styles/theme-kumo.css`          | AUTO-GENERATED; edit `scripts/theme-generator/config.ts` |
-| Custom lint rules           | `lint/` (4 rules) + `packages/kumo/lint/` (+1)     | Package copy adds `no-deprecated-props`                  |
-| Demo examples               | `packages/kumo-docs-astro/src/components/demos/`   | Feed into registry codegen                               |
-| CI scripts                  | `ci/`                                              | Reporter system, versioning, deployment                  |
-| Figma generators            | `packages/kumo-figma/src/generators/`              | 37 component generators                                  |
+| Task                         | Location                                          | Notes                                                    |
+| ---------------------------- | ------------------------------------------------- | -------------------------------------------------------- |
+| Component API                | `packages/kumo/ai/component-registry.{json,md}`   | Source of truth. Query with `jq` or CLI                  |
+| React component source       | `packages/kumo/src/components/{name}/{name}.tsx`  | Standard pattern                                         |
+| Astro component source       | `packages/kumo-astro/src/components/{Name}.astro` | 90 `.astro` files; no React                              |
+| Astro behavior modules       | `packages/kumo-astro/src/lib/behaviors/`          | Vanilla-JS interactivity (focus-trap, popover, etc.)     |
+| Blocks (installable via CLI) | `packages/kumo/src/blocks/`                       | NOT library exports; installed via `kumo add`            |
+| Blocks showcase pages        | `packages/kumo-blocks/src/pages/blocks/`          | Full-page layout examples (private site)                 |
+| Semantic tokens              | `packages/kumo/src/styles/theme-kumo.css`         | AUTO-GENERATED; edit `scripts/theme-generator/config.ts` |
+| Custom lint rules            | `packages/kumo/lint/`                             | Loaded by the root `vite.config.ts`                      |
+| Demo examples                | `packages/kumo-docs-astro/src/components/demos/`  | Feed into registry codegen                               |
+| CI scripts                   | `ci/`                                             | Reporter system, versioning, deployment                  |
+| Figma generators             | `packages/kumo-figma/src/generators/`             | 37 component generators                                  |
 
 ## CONVENTIONS
 
@@ -71,7 +72,7 @@ kumo/
 - **Optional for `kumo-docs-astro`**: Version appears in `/api/version` endpoint (debugging) but nothing depends on it
 - **Not needed for `kumo-figma`**: Figma plugin, not published to npm
 - **Not needed for `kumo-blocks`**: Private showcase site, not published
-- **Pre-push hook**: Lefthook validates before push. Bypass: `git push --no-verify`
+- **Pre-push hook**: `.vite-hooks/pre-push` (Vite+) validates before push. Bypass: `git push --no-verify`
 - **AI agents NEVER**: `pnpm version`, `pnpm release`, `pnpm publish:beta`, `pnpm release:production`
 
 ### Pull Request Descriptions
@@ -106,8 +107,11 @@ Astro components import **variant functions and types only** from `@cloudflare/k
 ```astro
 ---
 import { cn } from "../utils/cn";
-import { badgeVariants, type KumoBadgeVariant, KUMO_BADGE_DEFAULT_VARIANTS }
-  from "@cloudflare/kumo/components/badge";
+import {
+  badgeVariants,
+  type KumoBadgeVariant,
+  KUMO_BADGE_DEFAULT_VARIANTS,
+} from "@cloudflare/kumo/components/badge";
 
 interface Props {
   variant?: KumoBadgeVariant;
@@ -115,18 +119,24 @@ interface Props {
   [key: string]: unknown;
 }
 
-const { variant = KUMO_BADGE_DEFAULT_VARIANTS.variant, class: className, ...rest } = Astro.props;
+const {
+  variant = KUMO_BADGE_DEFAULT_VARIANTS.variant,
+  class: className,
+  ...rest
+} = Astro.props;
 ---
 
-<span class={cn(badgeVariants({ variant }), className)} {...rest}><slot /></span>
+<span class={cn(badgeVariants({ variant }), className)} {...rest}>
+  <slot />
+</span>
 ```
 
-| React convention   | Astro equivalent                                    |
-| ------------------ | --------------------------------------------------- |
-| `children`         | `<slot />`                                          |
-| `className` prop   | `class` prop (renamed via `class: className`)       |
-| `forwardRef`       | Not needed — static HTML                            |
-| Client interactivity | Inline `<script>` + vanilla-JS behavior modules  |
+| React convention     | Astro equivalent                                |
+| -------------------- | ----------------------------------------------- |
+| `children`           | `<slot />`                                      |
+| `className` prop     | `class` prop (renamed via `class: className`)   |
+| `forwardRef`         | Not needed — static HTML                        |
+| Client interactivity | Inline `<script>` + vanilla-JS behavior modules |
 
 ### Behavior Modules
 
@@ -205,8 +215,11 @@ pnpm --filter @cloudflare/kumo-blocks typecheck    # astro check
 ```bash
 # Cross-cutting
 pnpm dev                                          # Docs dev server (localhost:4321)
-pnpm lint                                         # oxlint + custom rules
-pnpm typecheck                                    # TypeScript check all packages
+pnpm check                                        # Format, lint and types (vp check); builds kumo first
+pnpm check:fix                                    # Same, and fixes what it can
+pnpm lint                                         # vp lint (Oxlint) + custom rules
+pnpm format                                       # vp fmt (Oxfmt)
+pnpm typecheck                                    # tsc and astro check in every package
 pnpm changeset                                    # Create changeset (required for kumo changes)
 
 # Package-specific (see child AGENTS.md for full lists)
@@ -225,24 +238,25 @@ kumo-docs-astro demos → dist/demo-metadata.json
                               ↓
 kumo codegen:registry → ai/component-registry.{json,md} + ai/schemas.ts
                               ↓
-kumo-figma build:data → generated/*.json → esbuild → code.js (IIFE, ES2017)
+kumo-figma build:data → generated/*.json → vp pack → code.js (IIFE, ES2017)
 ```
 
-Cross-package dependency: registry codegen requires docs demo metadata. Run `codegen:demos` in docs before `codegen:registry` in kumo.
+Cross-package dependency: registry codegen requires docs demo metadata. The tasks in the root `vite.config.ts` run these steps in order and cache them: `vp run build:kumo`.
 
 ## TOOLCHAIN
 
-| Tool       | Version   | Notes                                  |
-| ---------- | --------- | -------------------------------------- |
-| Node       | ^24.12.0  | Engine constraint                      |
-| pnpm       | >=10.21.0 | Workspace manager                      |
-| TypeScript | 5.9.2     | Via pnpm catalog                       |
-| Vite       | 7.1.7     | Library mode (kumo), dev server (docs) |
-| Tailwind   | 4.1.17    | v4 with `light-dark()` tokens          |
-| oxlint     | 1.42.0    | Primary linter + 5 custom JS rules     |
-| Vitest     | 3.2.4     | happy-dom env, v8 coverage             |
-| Changesets | latest    | Version management                     |
-| Astro      | latest    | Docs framework                         |
+| Tool       | Version   | Notes                                                                                                  |
+| ---------- | --------- | ------------------------------------------------------------------------------------------------------ |
+| Node       | ^24.12.0  | Engine constraint                                                                                      |
+| pnpm       | >=10.21.0 | Workspace manager                                                                                      |
+| TypeScript | 5.9.2     | Via pnpm catalog                                                                                       |
+| Vite+      | 1.12.0    | `vp pack`, `vp test`, `vp lint` and `vp fmt`. The Astro sites use the Vite version that Astro installs |
+| Tailwind   | 4.1.17    | v4 with `light-dark()` tokens                                                                          |
+| Oxlint     | Vite+     | `@cloudflare/oxlint-config` + 5 custom JS rules, configured in the root `vite.config.ts`               |
+| Oxfmt      | Vite+     | Configured in the root `vite.config.ts`                                                                |
+| Vitest     | Vite+     | happy-dom env, v8 coverage                                                                             |
+| Changesets | latest    | Version management                                                                                     |
+| Astro      | latest    | Docs framework                                                                                         |
 
 ## SECURITY
 
@@ -256,6 +270,6 @@ Cross-package dependency: registry codegen requires docs demo metadata. Run `cod
 - `src/primitives/` (40 files) are auto-generated Base UI re-exports
 - Blocks in `src/blocks/` are NOT exported from package index; installed via CLI `kumo add`
 - `src/catalog/` is a runtime JSON-UI rendering module (separate concern from component library)
-- Dual linter: oxlint (fast, custom rules) + ESLint (7 jsx-a11y rules only via oxlint JS plugin)
+- Lint config lives only in the root `vite.config.ts`. Use `overrides` there for package-specific rules
 - `PLOP_INJECT_EXPORT` and `PLOP_INJECT_COMPONENT_ENTRY` markers in source for scaffolding
 - 6 GitHub Actions workflows exist in `.github/workflows/` (release, pullrequest, preview, preview-deploy, bonk, reviewer)

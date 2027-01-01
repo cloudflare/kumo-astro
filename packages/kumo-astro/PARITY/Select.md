@@ -51,15 +51,15 @@
 
 ## Divergences
 
-| Feature | React | Astro |
-|---|---|---|
-| Generic over `T` | ✓ | 🔴 string-only |
-| `renderValue` custom display | ✓ | 🔴 Missing |
-| `isItemEqualToValue` | ✓ | 🔴 Missing (string compare is fine for strings) |
-| `onValueChange` callback | ✓ | 🔴 Missing (markup-only library limitation) |
-| `loading` state | ✓ | 🔴 Missing |
-| `labelTooltip` | ✓ | 🔴 Missing (Phase 4) |
-| `hideLabel` | ✓ | 🔴 Missing |
+| Feature                      | React | Astro                                           |
+| ---------------------------- | ----- | ----------------------------------------------- |
+| Generic over `T`             | ✓     | 🔴 string-only                                  |
+| `renderValue` custom display | ✓     | 🔴 Missing                                      |
+| `isItemEqualToValue`         | ✓     | 🔴 Missing (string compare is fine for strings) |
+| `onValueChange` callback     | ✓     | 🔴 Missing (markup-only library limitation)     |
+| `loading` state              | ✓     | 🔴 Missing                                      |
+| `labelTooltip`               | ✓     | 🔴 Missing (Phase 4)                            |
+| `hideLabel`                  | ✓     | 🔴 Missing                                      |
 
 ## Behavior parity
 

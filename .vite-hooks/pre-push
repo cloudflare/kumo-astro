@@ -1,0 +1,53 @@
+# Validates that changes to the published packages have a changeset.
+#
+# Skip all hooks: VP_GIT_HOOKS=0 git push (LEFTHOOK=0 still works)
+# Skip one check: LEFTHOOK_EXCLUDE=validate-changeset git push
+# Git native skip: git push --no-verify
+
+# CI jobs that push run their own checks.
+if [ -n "${CI:-}" ]; then
+  exit 0
+fi
+
+case "${LEFTHOOK:-}" in
+  0 | false) exit 0 ;;
+esac
+
+if [ "$(git symbolic-ref --quiet --short HEAD || true)" = "main" ]; then
+  exit 0
+fi
+
+# Skip during a merge or rebase.
+if [ -e "$(git rev-parse --git-path MERGE_HEAD)" ] ||
+  [ -d "$(git rev-parse --git-path rebase-merge)" ] ||
+  [ -d "$(git rev-parse --git-path rebase-apply)" ]; then
+  exit 0
+fi
+
+# Skip when this branch has nothing new to push.
+if git rev-parse --quiet --verify "@{push}" >/dev/null 2>&1 &&
+  git diff --quiet "@{push}" HEAD; then
+  exit 0
+fi
+
+excluded() {
+  case ",${LEFTHOOK_EXCLUDE:-}," in
+    *",$1,"*) return 0 ;;
+    *) return 1 ;;
+  esac
+}
+
+# Run both checks, so that one push reports every missing changeset.
+status=0
+
+if ! excluded validate-changeset; then
+  pnpm tsx ci/scripts/validate-kumo-changeset.ts || status=1
+fi
+
+if ! excluded validate-changeset-astro; then
+  VALIDATE_PACKAGE_NAME=@cloudflare/kumo-astro \
+    VALIDATE_PACKAGE_PATH=packages/kumo-astro \
+    pnpm tsx ci/scripts/validate-kumo-changeset.ts || status=1
+fi
+
+exit $status

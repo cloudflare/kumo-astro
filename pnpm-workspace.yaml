@@ -7,6 +7,7 @@ packages:
 minimumReleaseAge: 4320
 
 catalog:
+  "@cloudflare/oxlint-config": 0.4.0
   "@cloudflare/vite-plugin": ^1.15.3
   "@cloudflare/workers-types": ^4.20240909.0
   "@phosphor-icons/react": ^2.1.10
@@ -17,7 +18,10 @@ catalog:
   "@types/node": ^22.10.2
   "@types/react": 19.2.4
   "@types/react-dom": 19.2.3
-  "@vitest/ui": ^4.0.18
+  # Vite+ and the Vitest packages move together. Vite is not overridden for the
+  # whole workspace because the Astro 5 and 6 sites need their own Vite 6 and 7.
+  "@vitest/browser-playwright": 5.1.2
+  "@vitest/ui": 5.1.2
   chokidar: ^4.0.3
   clsx: ^2.1.1
   eslint-plugin-jsx-a11y: ^6.10.2
@@ -32,17 +36,14 @@ catalog:
   tailwindcss: ^4.1.17
   tsx: ^4.19.2
   typescript: ^5.9.2
-  vite: ^7.1.7
-  vite-plugin-dts: ^4.3.0
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000
+  vite-plus: 1.12.0
   vite-tsconfig-paths: ^5.1.4
-  vitest: ^4.0.18
-  oxlint: 1.42.0
-  oxlint-tsgolint: 0.11.3
+  vitest: 5.1.2
   wrangler: 4.87.0
 
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
-  lefthook: true
   sharp: true
   workerd: true

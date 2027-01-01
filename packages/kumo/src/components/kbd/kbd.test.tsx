@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { render, screen } from "@testing-library/react";
 import { Kbd, KUMO_KBD_VARIANTS, KUMO_KBD_DEFAULT_VARIANTS } from "./kbd";
 
@@ -33,7 +33,9 @@ describe("Kbd", () => {
 
   it("merges custom className", () => {
     const { container } = render(<Kbd className="my-custom">K</Kbd>);
-    expect((container.querySelector("kbd") as HTMLElement).className).toContain("my-custom");
+    expect((container.querySelector("kbd") as HTMLElement).className).toContain(
+      "my-custom",
+    );
   });
 
   it("exports KUMO_KBD_VARIANTS with size axis", () => {

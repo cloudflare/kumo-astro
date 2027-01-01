@@ -308,7 +308,10 @@ export {
   type KumoTableOfContentsState,
 } from "./components/table-of-contents";
 export { ScrollArea, type ScrollAreaProps } from "./components/scroll-area";
-export { NativeSelect, type NativeSelectProps } from "./components/native-select";
+export {
+  NativeSelect,
+  type NativeSelectProps,
+} from "./components/native-select";
 export { Kbd, type KbdProps } from "./components/kbd";
 export { Separator, type SeparatorProps } from "./components/separator";
 export {
@@ -332,8 +335,18 @@ export {
   type ToggleGroupProps,
   type ToggleGroupItemProps,
 } from "./components/toggle-group";
-export { HoverCard, type HoverCardProps, type HoverCardTriggerProps, type HoverCardContentProps } from "./components/hover-card";
-export { Resizable, type ResizableProps, type ResizablePanelProps, type ResizableHandleProps } from "./components/resizable";
+export {
+  HoverCard,
+  type HoverCardProps,
+  type HoverCardTriggerProps,
+  type HoverCardContentProps,
+} from "./components/hover-card";
+export {
+  Resizable,
+  type ResizableProps,
+  type ResizablePanelProps,
+  type ResizableHandleProps,
+} from "./components/resizable";
 // PLOP_INJECT_EXPORT
 
 // Utils

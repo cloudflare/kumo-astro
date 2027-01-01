@@ -62,8 +62,16 @@ export function radioVariants({
   appearance = KUMO_RADIO_DEFAULT_VARIANTS.appearance,
 }: KumoRadioVariantsProps = {}) {
   return cn(
-    resolveVariant(KUMO_RADIO_VARIANTS.variant, variant, KUMO_RADIO_DEFAULT_VARIANTS.variant).classes,
-    resolveVariant(KUMO_RADIO_VARIANTS.appearance, appearance, KUMO_RADIO_DEFAULT_VARIANTS.appearance).classes,
+    resolveVariant(
+      KUMO_RADIO_VARIANTS.variant,
+      variant,
+      KUMO_RADIO_DEFAULT_VARIANTS.variant,
+    ).classes,
+    resolveVariant(
+      KUMO_RADIO_VARIANTS.appearance,
+      appearance,
+      KUMO_RADIO_DEFAULT_VARIANTS.appearance,
+    ).classes,
   );
 }
 

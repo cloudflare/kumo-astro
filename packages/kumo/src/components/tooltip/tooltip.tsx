@@ -60,7 +60,11 @@ export function tooltipVariants({
     "data-[ending-style]:scale-90 data-[ending-style]:opacity-0",
     "data-[instant]:duration-0",
     // Apply side-specific styles (currently none, but extensible)
-    resolveVariant(KUMO_TOOLTIP_VARIANTS.side, side, KUMO_TOOLTIP_DEFAULT_VARIANTS.side).classes,
+    resolveVariant(
+      KUMO_TOOLTIP_VARIANTS.side,
+      side,
+      KUMO_TOOLTIP_DEFAULT_VARIANTS.side,
+    ).classes,
   );
 }
 

@@ -12,13 +12,13 @@
 
 ## Component Tiers
 
-| Tier | Components | Conversion difficulty |
-|---|---|---|
-| Pure presentation (no state, no Base UI) | Badge, Surface, Text, Label, Loader, CloudflareLogo, Empty, Grid, LayerCard, Code (server Shiki) | Trivial 1:1 to `.astro` |
-| Stateless w/ small JS need | Button, Link, LinkButton, Banner, Meter, Breadcrumbs, TableOfContents, Table | Easy — `.astro` + optional inline `<script>` |
-| Interactive, needs vanilla JS rewrite | Tabs, Collapsible, Tooltip, Popover, Dropdown, Dialog, Switch, Checkbox, Radio, Pagination, ClipboardText, SensitiveInput, Sidebar | Significant — must reimplement Base UI behavior |
-| Complex interactive | Combobox, Autocomplete, Select, DatePicker, CommandPalette, Toast, InputGroup | Major rewrite (a11y is the hard part) |
-| Effectively can't be vanilla | Flow (descendants/measurement), Chart (ECharts), DateRangePicker (deprecated) | Keep as React islands |
+| Tier                                     | Components                                                                                                                         | Conversion difficulty                           |
+| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| Pure presentation (no state, no Base UI) | Badge, Surface, Text, Label, Loader, CloudflareLogo, Empty, Grid, LayerCard, Code (server Shiki)                                   | Trivial 1:1 to `.astro`                         |
+| Stateless w/ small JS need               | Button, Link, LinkButton, Banner, Meter, Breadcrumbs, TableOfContents, Table                                                       | Easy — `.astro` + optional inline `<script>`    |
+| Interactive, needs vanilla JS rewrite    | Tabs, Collapsible, Tooltip, Popover, Dropdown, Dialog, Switch, Checkbox, Radio, Pagination, ClipboardText, SensitiveInput, Sidebar | Significant — must reimplement Base UI behavior |
+| Complex interactive                      | Combobox, Autocomplete, Select, DatePicker, CommandPalette, Toast, InputGroup                                                      | Major rewrite (a11y is the hard part)           |
+| Effectively can't be vanilla             | Flow (descendants/measurement), Chart (ECharts), DateRangePicker (deprecated)                                                      | Keep as React islands                           |
 
 ---
 
@@ -49,11 +49,15 @@ Zero-interactivity, pure-template components. Conversion is mechanical.
 **Components:** `Badge`, `Surface`, `Text`, `Label`, `Loader`, `Empty`, `Grid`, `LayerCard`, `CloudflareLogo`, `Code` (server-side Shiki only).
 
 **Pattern for each:**
+
 ```astro
 ---
 // Badge.astro
 import { cn } from "../utils/cn";
-import { badgeVariants, type KumoBadgeVariant } from "@cloudflare/kumo-styles/badge";
+import {
+  badgeVariants,
+  type KumoBadgeVariant,
+} from "@cloudflare/kumo-styles/badge";
 
 interface Props {
   variant?: KumoBadgeVariant;
@@ -61,12 +65,14 @@ interface Props {
 }
 const { variant = "primary", class: className, ...rest } = Astro.props;
 ---
+
 <span class={cn(badgeVariants({ variant }), className)} {...rest}>
   <slot />
 </span>
 ```
 
 **Notes:**
+
 - `children` → `<slot />`; named slots replace render-prop / element-prop patterns.
 - `className` becomes `class` (Astro convention) — document the consumer-facing change.
 - `Code` keeps Shiki but runs server-side in Astro frontmatter (no `client:*` needed). Lazy-loaded highlighter becomes a build-time helper.
@@ -83,6 +89,7 @@ Components that need a tiny amount of JS but no Base UI behaviors.
 **Components:** `Button`, `LinkButton`, `RefreshButton`, `Link`, `Banner`, `Meter`, `Breadcrumbs`, `TableOfContents`, `Table`.
 
 **Conversion notes:**
+
 - `Button` is mostly static — discriminated union (`shape="square"` requires `aria-label`) becomes a runtime dev-mode warning in a `<script>` block plus TS type narrowing in `Props`.
 - `Button` with `title` prop currently wraps in `Tooltip` — defer until Tooltip ships in Phase 3 (temporarily render plain button).
 - `TableOfContents` needs scroll-spy: implement as a single `<script>` using `IntersectionObserver`.
@@ -101,17 +108,17 @@ Build the shared behavior toolkit that interactive components will compose. **Th
 
 **Behavior modules in `kumo-astro/src/lib/behaviors/`:**
 
-| Module | Status | Replaces Base UI feature | Used by |
-|---|---|---|---|
-| `focus-trap.ts` | ✅ Done | `FocusGuard`, focus management | Dialog, CommandPalette, Sidebar |
-| `escape-stack.ts` | ✅ Done | Nested dismissal coordination | Dialog, Popover, Dropdown, Tooltip |
-| `popover-anchor.ts` (wraps `@floating-ui/dom`) | ✅ Done | Floating positioning | Popover, Tooltip, Dropdown, Select, Combobox, DatePicker |
-| `portal.ts` | ✅ Done | `FloatingPortal` | Dialog, Popover, Dropdown, Toast |
-| `roving-tabindex.ts` | ✅ Done | `CompositeRoot` keyboard nav | Tabs, RadioGroup, Menubar, Dropdown |
-| `controllable-state.ts` | ✅ Done | controlled/uncontrolled prop coordination | Checkbox, Switch, Tabs, Collapsible, Dialog |
-| `transition.ts` | ✅ Done | CSS animation lifecycle | Dialog, Popover, Toast, Collapsible |
-| `typeahead.ts` | ⏳ Not yet | List type-ahead | Select, Combobox, Dropdown |
-| `descendant-collection.ts` | ⏳ Stub | descendant indexing | Flow (if rewritten), CommandPalette |
+| Module                                         | Status     | Replaces Base UI feature                  | Used by                                                  |
+| ---------------------------------------------- | ---------- | ----------------------------------------- | -------------------------------------------------------- |
+| `focus-trap.ts`                                | ✅ Done    | `FocusGuard`, focus management            | Dialog, CommandPalette, Sidebar                          |
+| `escape-stack.ts`                              | ✅ Done    | Nested dismissal coordination             | Dialog, Popover, Dropdown, Tooltip                       |
+| `popover-anchor.ts` (wraps `@floating-ui/dom`) | ✅ Done    | Floating positioning                      | Popover, Tooltip, Dropdown, Select, Combobox, DatePicker |
+| `portal.ts`                                    | ✅ Done    | `FloatingPortal`                          | Dialog, Popover, Dropdown, Toast                         |
+| `roving-tabindex.ts`                           | ✅ Done    | `CompositeRoot` keyboard nav              | Tabs, RadioGroup, Menubar, Dropdown                      |
+| `controllable-state.ts`                        | ✅ Done    | controlled/uncontrolled prop coordination | Checkbox, Switch, Tabs, Collapsible, Dialog              |
+| `transition.ts`                                | ✅ Done    | CSS animation lifecycle                   | Dialog, Popover, Toast, Collapsible                      |
+| `typeahead.ts`                                 | ⏳ Not yet | List type-ahead                           | Select, Combobox, Dropdown                               |
+| `descendant-collection.ts`                     | ⏳ Stub    | descendant indexing                       | Flow (if rewritten), CommandPalette                      |
 
 Each module is plain TS, framework-free, tree-shakeable. Components import only what they need via `<script>` blocks. Astro's bundler handles dedup.
 
@@ -123,21 +130,22 @@ Each module is plain TS, framework-free, tree-shakeable. Components import only 
 
 **Components:**
 
-| Component | Status | Notes |
-|---|---|---|
-| `Tabs` | ✅ Done | roving-tabindex for arrow keys, aria-selected, named slots per panel |
-| `Collapsible` | ✅ Done | transition module, data-open toggle, CollapsibleTrigger + CollapsiblePanel sub-components |
-| `Dialog` | ✅ Done | focus-trap + portal + escape-stack + transition; DialogRoot, Dialog, DialogBackdrop, DialogTrigger, DialogClose, DialogTitle, DialogDescription |
-| `Tooltip` | ✅ Done | popover-anchor + transition, hover/focus with configurable delay |
-| `Popover` | ✅ Done | popover-anchor + portal + escape-stack + transition; PopoverRoot, PopoverTrigger, PopoverContent, PopoverClose |
-| `Dropdown` | ✅ Done | popover-anchor + portal + escape-stack + transition + roving-tabindex; DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuLabel |
-| `Toast` | ⏳ Not yet | Needs portal + transition + escape-stack |
-| `ClipboardText` | ⏳ Not yet | Simple — clipboard API + transition for feedback state |
-| `Sidebar` | ⏳ Not yet | Needs focus-trap + portal + escape-stack (same pattern as Dialog) |
-| `Menubar` | ⏳ Not yet | Needs roving-tabindex across top-level items + Dropdown per item |
-| `Pagination` | ⏳ Not yet | Mostly static with roving-tabindex |
+| Component       | Status     | Notes                                                                                                                                                                                     |
+| --------------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Tabs`          | ✅ Done    | roving-tabindex for arrow keys, aria-selected, named slots per panel                                                                                                                      |
+| `Collapsible`   | ✅ Done    | transition module, data-open toggle, CollapsibleTrigger + CollapsiblePanel sub-components                                                                                                 |
+| `Dialog`        | ✅ Done    | focus-trap + portal + escape-stack + transition; DialogRoot, Dialog, DialogBackdrop, DialogTrigger, DialogClose, DialogTitle, DialogDescription                                           |
+| `Tooltip`       | ✅ Done    | popover-anchor + transition, hover/focus with configurable delay                                                                                                                          |
+| `Popover`       | ✅ Done    | popover-anchor + portal + escape-stack + transition; PopoverRoot, PopoverTrigger, PopoverContent, PopoverClose                                                                            |
+| `Dropdown`      | ✅ Done    | popover-anchor + portal + escape-stack + transition + roving-tabindex; DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuLabel |
+| `Toast`         | ⏳ Not yet | Needs portal + transition + escape-stack                                                                                                                                                  |
+| `ClipboardText` | ⏳ Not yet | Simple — clipboard API + transition for feedback state                                                                                                                                    |
+| `Sidebar`       | ⏳ Not yet | Needs focus-trap + portal + escape-stack (same pattern as Dialog)                                                                                                                         |
+| `Menubar`       | ⏳ Not yet | Needs roving-tabindex across top-level items + Dropdown per item                                                                                                                          |
+| `Pagination`    | ⏳ Not yet | Mostly static with roving-tabindex                                                                                                                                                        |
 
 **Notes:**
+
 - Compound API: each component uses `data-kumo-*` attributes; install scripts query by selector.
 - Dialog validated the full behavior module composition before generalizing to other overlays.
 - A11y parity must be tested. Add automated a11y assertions (axe-core in Playwright) per component.
@@ -152,22 +160,23 @@ Each module is plain TS, framework-free, tree-shakeable. Components import only 
 
 **Components:**
 
-| Component | Status |
-|---|---|
-| `Switch` | ✅ Done — toggle button + hidden checkbox, JS handles aria-checked/thumb |
-| `Checkbox` | ✅ Done — native input with appearance-none + inline SVG indicator |
-| `Radio` + `RadioGroup` | ✅ Done — standard and card appearance, fieldset wrapper |
-| `Field` | ⏳ Not yet |
-| `Input` | ⏳ Not yet |
-| `InputGroup` | ⏳ Not yet |
-| `SensitiveInput` | ⏳ Not yet |
-| `Select` | ⏳ Not yet — full Listbox keyboard implementation |
-| `Combobox` | ⏳ Not yet — async filtering, type-ahead, controlled state |
-| `Autocomplete` | ⏳ Not yet |
-| `Pagination` | ⏳ Not yet |
-| `DatePicker` | ⏳ Not yet — calendar widget with focus management |
+| Component              | Status                                                                   |
+| ---------------------- | ------------------------------------------------------------------------ |
+| `Switch`               | ✅ Done — toggle button + hidden checkbox, JS handles aria-checked/thumb |
+| `Checkbox`             | ✅ Done — native input with appearance-none + inline SVG indicator       |
+| `Radio` + `RadioGroup` | ✅ Done — standard and card appearance, fieldset wrapper                 |
+| `Field`                | ⏳ Not yet                                                               |
+| `Input`                | ⏳ Not yet                                                               |
+| `InputGroup`           | ⏳ Not yet                                                               |
+| `SensitiveInput`       | ⏳ Not yet                                                               |
+| `Select`               | ⏳ Not yet — full Listbox keyboard implementation                        |
+| `Combobox`             | ⏳ Not yet — async filtering, type-ahead, controlled state               |
+| `Autocomplete`         | ⏳ Not yet                                                               |
+| `Pagination`           | ⏳ Not yet                                                               |
+| `DatePicker`           | ⏳ Not yet — calendar widget with focus management                       |
 
 **Notes:**
+
 - `Combobox`/`Autocomplete` need async filtering, type-ahead, controlled state.
 - `Select` is a full Listbox keyboard implementation.
 - `DatePicker` is a calendar widget with focus management.

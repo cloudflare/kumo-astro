@@ -31,9 +31,9 @@ const FOCUSABLE_SELECTOR = [
   .join(", ");
 
 function getFocusableElements(container: HTMLElement): HTMLElement[] {
-  return Array.from(container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR)).filter(
-    (el) => !el.closest("[hidden]") && el.tabIndex !== -1,
-  );
+  return Array.from(
+    container.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+  ).filter((el) => !el.closest("[hidden]") && el.tabIndex !== -1);
 }
 
 export interface FocusTrap {

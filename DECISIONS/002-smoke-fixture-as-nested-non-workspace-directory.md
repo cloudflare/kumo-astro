@@ -80,8 +80,8 @@ The `--root` flag tells `astro check` which directory to treat as the project ro
 `global.css` uses relative `@import` and `@source` paths. Because Tailwind v4 resolves these relative to the CSS file itself (not the project root), all paths are relative to `tests/smoke/src/styles/global.css`:
 
 ```css
-@import "../../../../src/styles/theme-kumo.css";  /* → packages/kumo-astro/src/styles/ */
-@source "../../../../src/**/*.astro";              /* → packages/kumo-astro/src/ */
+@import "../../../../src/styles/theme-kumo.css"; /* → packages/kumo-astro/src/styles/ */
+@source "../../../../src/**/*.astro"; /* → packages/kumo-astro/src/ */
 ```
 
 ---

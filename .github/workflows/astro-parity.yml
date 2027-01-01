@@ -41,12 +41,12 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v6
+      - uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
-          node-version-file: .node-version
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
+          node-version-file: .nvmrc
+          cache: true
+          run-install: false
+      - run: vp install --frozen-lockfile
       - name: Fetch upstream history
         run: |
           git remote add upstream https://github.com/cloudflare/kumo.git
@@ -54,7 +54,7 @@ jobs:
       - id: resolve
         env:
           REQUESTED_PRODUCTION_COMMIT: ${{ inputs.production_commit }}
-        run: pnpm exec tsx ci/flue/resolve-production.ts
+        run: vp exec tsx ci/flue/resolve-production.ts
 
   prepare:
     needs: resolve
@@ -72,13 +72,13 @@ jobs:
           ref: ${{ needs.resolve.outputs.base_commit }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v6
+      - uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
-          node-version-file: .node-version
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-      - run: pnpm --dir ci/flue install --frozen-lockfile
+          node-version-file: .nvmrc
+          cache: true
+          run-install: false
+      - run: vp install --frozen-lockfile
+      - run: vp -C ci/flue install --frozen-lockfile
       - name: Merge exact production commit
         id: merge
         env:
@@ -125,15 +125,14 @@ jobs:
           path: workspace
           fetch-depth: 0
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
+      - uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
-          package_json_file: control/package.json
-      - uses: actions/setup-node@v6
-        with:
-          node-version-file: control/.node-version
-          cache: pnpm
-          cache-dependency-path: control/ci/flue/pnpm-lock.yaml
-      - run: pnpm --dir control/ci/flue install --frozen-lockfile
+          working-directory: control
+          node-version-file: .nvmrc
+          cache: true
+          cache-dependency-path: ci/flue/pnpm-lock.yaml
+          run-install: false
+      - run: vp -C control/ci/flue install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
           name: parity-context
@@ -152,7 +151,7 @@ jobs:
           git remote add upstream https://github.com/cloudflare/kumo.git
           git fetch upstream main
           ../control/ci/flue/node_modules/.bin/tsx ../control/ci/flue/restore-production.ts
-      - run: pnpm install --frozen-lockfile
+      - run: vp install --frozen-lockfile
         working-directory: workspace
       - name: Capture initial visual findings
         if: needs.prepare.outputs.visual_relevant == 'true'
@@ -232,12 +231,12 @@ jobs:
           ref: ${{ needs.resolve.outputs.base_commit }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v6
+      - uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
-          node-version-file: .node-version
-          cache: pnpm
-      - run: pnpm --dir ci/flue install --frozen-lockfile
+          node-version-file: .nvmrc
+          cache: true
+          run-install: false
+      - run: vp -C ci/flue install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
           name: parity-context
@@ -251,7 +250,7 @@ jobs:
           git remote add upstream https://github.com/cloudflare/kumo.git
           git fetch upstream main
           ci/flue/node_modules/.bin/tsx ci/flue/restore-production.ts
-      - run: pnpm install --frozen-lockfile
+      - run: vp install --frozen-lockfile
       - uses: actions/download-artifact@v4
         with:
           name: parity-agent-result
@@ -263,8 +262,8 @@ jobs:
         run: ci/flue/node_modules/.bin/tsx ci/flue/apply-parity-patch.ts
       - name: Verify Astro packages
         run: |
-          pnpm --filter @cloudflare/kumo-astro typecheck
-          pnpm --filter @cloudflare/kumo-docs-astro typecheck
+          vp run @cloudflare/kumo-astro#typecheck
+          vp run @cloudflare/kumo-docs-astro#typecheck
       - name: Verify visual parity from scratch
         if: needs.prepare.outputs.visual_relevant == 'true'
         env:
@@ -309,12 +308,11 @@ jobs:
           ref: ${{ needs.resolve.outputs.base_commit }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v6
+      - uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
-          node-version-file: .node-version
-          cache: pnpm
-      - run: pnpm --dir ci/flue install --frozen-lockfile
+          node-version-file: .nvmrc
+          run-install: false
+      - run: vp -C ci/flue install --frozen-lockfile
       - name: Download immutable context
         uses: actions/download-artifact@v4
         with:
@@ -332,7 +330,7 @@ jobs:
           git fetch upstream main
           ci/flue/node_modules/.bin/tsx ci/flue/restore-production.ts
       - if: steps.merge.outcome == 'success'
-        run: pnpm install --frozen-lockfile
+        run: vp install --frozen-lockfile
       - name: Download agent evidence
         continue-on-error: true
         uses: actions/download-artifact@v4

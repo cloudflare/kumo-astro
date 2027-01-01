@@ -11,7 +11,10 @@ const NOTIFICATIONS = Array.from({ length: 8 }, (_, i) => ({
 /** Vertical scroll area with a long list */
 export function ScrollAreaVerticalDemo() {
   return (
-    <ScrollArea maxHeight={240} className="w-48 rounded-md border border-kumo-line p-3">
+    <ScrollArea
+      maxHeight={240}
+      className="w-48 rounded-md border border-kumo-line p-3"
+    >
       <div className="flex flex-col gap-1">
         {TAGS.map((tag) => (
           <p key={tag} className="text-sm text-kumo-default py-0.5">
@@ -48,19 +51,28 @@ export function ScrollAreaHorizontalDemo() {
 /** Notification list with dividers */
 export function ScrollAreaNotificationsDemo() {
   return (
-    <ScrollArea maxHeight={320} className="w-80 rounded-xl border border-kumo-line">
+    <ScrollArea
+      maxHeight={320}
+      className="w-80 rounded-xl border border-kumo-line"
+    >
       <div className="p-4">
-        <h4 className="mb-3 text-sm font-semibold text-kumo-default">Notifications</h4>
+        <h4 className="mb-3 text-sm font-semibold text-kumo-default">
+          Notifications
+        </h4>
         {NOTIFICATIONS.map((n, i) => (
           <div key={n.id}>
             <div className="py-3">
               <div className="flex justify-between">
-                <p className="text-sm font-medium text-kumo-default">{n.title}</p>
+                <p className="text-sm font-medium text-kumo-default">
+                  {n.title}
+                </p>
                 <span className="text-xs text-kumo-subtle">{n.time}</span>
               </div>
               <p className="text-xs text-kumo-subtle mt-0.5">{n.body}</p>
             </div>
-            {i < NOTIFICATIONS.length - 1 && <div className="h-px bg-kumo-line" />}
+            {i < NOTIFICATIONS.length - 1 && (
+              <div className="h-px bg-kumo-line" />
+            )}
           </div>
         ))}
       </div>

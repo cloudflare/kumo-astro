@@ -6,6 +6,7 @@
 ## React API
 
 10 props including:
+
 - `items: unknown[]` (required)
 - `value: string | number | string[]`
 - `open: boolean`
@@ -19,6 +20,7 @@ No Astro equivalent exists. This is a popover-based text input that filters a li
 ## Recommendation
 
 Build using existing behavior modules:
+
 - `popover-anchor` for the listbox positioning
 - `escape-stack` for dismiss
 - `controllable-state` (currently unused) for value coordination

@@ -19,61 +19,61 @@ It is intended to be included in AI prompts so that generated code always uses t
 
 Use these to layer content. Think of them as a stack from outermost to innermost.
 
-| Token | Use it for |
-|-------|------------|
-| `bg-kumo-canvas` | The outermost page background — sits behind everything |
-| `bg-kumo-base` | Default component/card background |
-| `bg-kumo-elevated` | A surface that sits slightly above base, e.g. a secondary card |
-| `bg-kumo-recessed` | A surface that sits slightly below base, e.g. a segmented tabs background |
-| `bg-kumo-tint` | Subtle tinted background for table rows or hover states |
-| `bg-kumo-contrast` | High-contrast inverted background |
-| `bg-kumo-overlay` | Overlay panels, popovers |
-| `bg-kumo-control` | Form control backgrounds (inputs, selects) |
-| `bg-kumo-fill` | Filled backgrounds for inactive elements |
-| `bg-kumo-fill-hover` | Filled background on hover |
+| Token                | Use it for                                                                |
+| -------------------- | ------------------------------------------------------------------------- |
+| `bg-kumo-canvas`     | The outermost page background — sits behind everything                    |
+| `bg-kumo-base`       | Default component/card background                                         |
+| `bg-kumo-elevated`   | A surface that sits slightly above base, e.g. a secondary card            |
+| `bg-kumo-recessed`   | A surface that sits slightly below base, e.g. a segmented tabs background |
+| `bg-kumo-tint`       | Subtle tinted background for table rows or hover states                   |
+| `bg-kumo-contrast`   | High-contrast inverted background                                         |
+| `bg-kumo-overlay`    | Overlay panels, popovers                                                  |
+| `bg-kumo-control`    | Form control backgrounds (inputs, selects)                                |
+| `bg-kumo-fill`       | Filled backgrounds for inactive elements                                  |
+| `bg-kumo-fill-hover` | Filled background on hover                                                |
 
 ---
 
 ## Brand
 
-| Token | Use it for |
-|-------|------------|
-| `bg-kumo-brand` | Primary brand color (Cloudflare blue) |
-| `bg-kumo-brand-hover` | Brand color on hover |
-| `text-kumo-brand` | Brand-colored text (Cloudflare orange) |
+| Token                 | Use it for                             |
+| --------------------- | -------------------------------------- |
+| `bg-kumo-brand`       | Primary brand color (Cloudflare blue)  |
+| `bg-kumo-brand-hover` | Brand color on hover                   |
+| `text-kumo-brand`     | Brand-colored text (Cloudflare orange) |
 
 ---
 
 ## Text Colors
 
-| Token | Use it for |
-|-------|------------|
-| `text-kumo-default` | Primary body text — use this most of the time |
-| `text-kumo-strong` | Slightly more emphasis than default |
-| `text-kumo-subtle` | Muted text — descriptions, captions, secondary labels |
-| `text-kumo-inactive` | Disabled or inactive text |
-| `text-kumo-placeholder` | Placeholder text inside inputs |
-| `text-kumo-inverse` | Text on high-contrast or inverted backgrounds |
-| `text-kumo-link` | Link text |
+| Token                   | Use it for                                            |
+| ----------------------- | ----------------------------------------------------- |
+| `text-kumo-default`     | Primary body text — use this most of the time         |
+| `text-kumo-strong`      | Slightly more emphasis than default                   |
+| `text-kumo-subtle`      | Muted text — descriptions, captions, secondary labels |
+| `text-kumo-inactive`    | Disabled or inactive text                             |
+| `text-kumo-placeholder` | Placeholder text inside inputs                        |
+| `text-kumo-inverse`     | Text on high-contrast or inverted backgrounds         |
+| `text-kumo-link`        | Link text                                             |
 
 ### Status Text
 
-| Token | Use it for |
-|-------|------------|
-| `text-kumo-info` | Informational text |
-| `text-kumo-success` | Success text |
-| `text-kumo-warning` | Warning text |
-| `text-kumo-danger` | Error or destructive text |
+| Token               | Use it for                |
+| ------------------- | ------------------------- |
+| `text-kumo-info`    | Informational text        |
+| `text-kumo-success` | Success text              |
+| `text-kumo-warning` | Warning text              |
+| `text-kumo-danger`  | Error or destructive text |
 
 ---
 
 ## Borders & Rings
 
-| Token | Use it for |
-|-------|------------|
+| Token                                          | Use it for                                                      |
+| ---------------------------------------------- | --------------------------------------------------------------- |
 | `border-kumo-hairline` or `ring-kumo-hairline` | Subtle border between flat surfaces (e.g. cards with no shadow) |
-| `border-kumo-line` or `ring-kumo-line` | Stronger border on elevated surfaces that have a shadow |
-| `border-kumo-interact` | Border on interactive elements like inputs |
+| `border-kumo-line` or `ring-kumo-line`         | Stronger border on elevated surfaces that have a shadow         |
+| `border-kumo-interact`                         | Border on interactive elements like inputs                      |
 
 ---
 
@@ -81,16 +81,16 @@ Use these to layer content. Think of them as a stack from outermost to innermost
 
 Use these for banners, badges, status indicators, and alerts.
 
-| Token | Use it for |
-|-------|------------|
-| `bg-kumo-info` | Info indicator fill |
-| `bg-kumo-info-tint` | Soft info background (banner, badge) |
-| `bg-kumo-success` | Success indicator fill |
-| `bg-kumo-success-tint` | Soft success background |
-| `bg-kumo-warning` | Warning indicator fill |
-| `bg-kumo-warning-tint` | Soft warning background |
-| `bg-kumo-danger` | Error/destructive indicator fill |
-| `bg-kumo-danger-tint` | Soft error background |
+| Token                  | Use it for                           |
+| ---------------------- | ------------------------------------ |
+| `bg-kumo-info`         | Info indicator fill                  |
+| `bg-kumo-info-tint`    | Soft info background (banner, badge) |
+| `bg-kumo-success`      | Success indicator fill               |
+| `bg-kumo-success-tint` | Soft success background              |
+| `bg-kumo-warning`      | Warning indicator fill               |
+| `bg-kumo-warning-tint` | Soft warning background              |
+| `bg-kumo-danger`       | Error/destructive indicator fill     |
+| `bg-kumo-danger-tint`  | Soft error background                |
 
 ---
 
@@ -98,12 +98,12 @@ Use these for banners, badges, status indicators, and alerts.
 
 Kumo uses a compact type scale optimized for dense UIs.
 
-| Class | Size | Use it for |
-|-------|------|------------|
-| `text-xs` | 12px | Labels, badges, captions |
-| `text-sm` | 13px | Secondary text, table content |
-| `text-base` | 14px | Default body text |
-| `text-lg` | 16px | Subheadings, emphasized content |
+| Class       | Size | Use it for                      |
+| ----------- | ---- | ------------------------------- |
+| `text-xs`   | 12px | Labels, badges, captions        |
+| `text-sm`   | 13px | Secondary text, table content   |
+| `text-base` | 14px | Default body text               |
+| `text-lg`   | 16px | Subheadings, emphasized content |
 
 ---
 
@@ -113,8 +113,8 @@ Kumo uses **Phosphor Icons** via `@phosphor-icons/react` (React) or `@phosphor-i
 
 ```tsx
 // React
-import { PlusIcon, TrashIcon } from "@phosphor-icons/react"
-<Button icon={PlusIcon}>Add</Button>
+import { PlusIcon, TrashIcon } from "@phosphor-icons/react";
+<Button icon={PlusIcon}>Add</Button>;
 
 // Astro / HTML
 // Use ph-* class names from @phosphor-icons/web
@@ -139,9 +139,14 @@ Order matters — `@cloudflare/kumo/styles` must come before `@import "tailwindc
 Dark mode is fully automatic. Never write `dark:` classes.
 
 To control the mode, set `data-mode` on a parent element:
+
 ```html
-<html data-mode="light">...</html>
-<html data-mode="dark">...</html>
+<html data-mode="light">
+  ...
+</html>
+<html data-mode="dark">
+  ...
+</html>
 ```
 
 All Kumo tokens automatically switch between their light and dark values.
@@ -150,11 +155,11 @@ All Kumo tokens automatically switch between their light and dark values.
 
 ## Do's and Don'ts
 
-| Do | Don't |
-|----|-------|
-| `bg-kumo-base` | `bg-white` (unless truly needed) |
-| `text-kumo-default` | `text-gray-900` |
-| `border-kumo-hairline` | `border-gray-200` |
-| `text-kumo-danger` | `text-red-600` |
-| `bg-kumo-brand` | `bg-blue-600` |
-| Let tokens handle dark mode | Add `dark:` prefixes |
+| Do                          | Don't                            |
+| --------------------------- | -------------------------------- |
+| `bg-kumo-base`              | `bg-white` (unless truly needed) |
+| `text-kumo-default`         | `text-gray-900`                  |
+| `border-kumo-hairline`      | `border-gray-200`                |
+| `text-kumo-danger`          | `text-red-600`                   |
+| `bg-kumo-brand`             | `bg-blue-600`                    |
+| Let tokens handle dark mode | Add `dark:` prefixes             |

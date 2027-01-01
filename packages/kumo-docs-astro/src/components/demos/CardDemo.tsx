@@ -25,10 +25,14 @@ export function CardElevatedDemo() {
     <Card variant="elevated" className="w-80">
       <Card.Header>
         <Card.Title>Elevated Card</Card.Title>
-        <Card.Description>Raised surface for highlighting content</Card.Description>
+        <Card.Description>
+          Raised surface for highlighting content
+        </Card.Description>
       </Card.Header>
       <Card.Content>
-        <p className="text-sm text-kumo-default">This card uses the elevated surface variant.</p>
+        <p className="text-sm text-kumo-default">
+          This card uses the elevated surface variant.
+        </p>
       </Card.Content>
     </Card>
   );
@@ -42,7 +46,9 @@ export function CardVariantsDemo() {
         <Card key={variant} variant={variant}>
           <Card.Header>
             <div className="flex items-center justify-between">
-              <Card.Title>{variant.charAt(0).toUpperCase() + variant.slice(1)}</Card.Title>
+              <Card.Title>
+                {variant.charAt(0).toUpperCase() + variant.slice(1)}
+              </Card.Title>
               <Badge variant="secondary">{variant}</Badge>
             </div>
             <Card.Description>Surface variant: {variant}</Card.Description>

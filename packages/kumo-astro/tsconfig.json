@@ -13,7 +13,6 @@
     "declaration": true,
     "declarationMap": true,
     "noEmit": true,
-    "baseUrl": ".",
     "paths": {
       "@cloudflare/kumo": ["../kumo/src/index.ts"],
       "@cloudflare/kumo/*": ["../kumo/src/*"]

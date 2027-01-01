@@ -7,7 +7,10 @@ export function HoverCardUserDemo() {
       <div className="relative inline-block">
         <HoverCard openDelay={300} closeDelay={200}>
           <HoverCard.Trigger>
-            <a href="#" className="text-kumo-link underline underline-offset-2 text-sm">
+            <a
+              href="#"
+              className="text-kumo-link underline underline-offset-2 text-sm"
+            >
               @cloudflare
             </a>
           </HoverCard.Trigger>
@@ -18,12 +21,15 @@ export function HoverCardUserDemo() {
                   CF
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-kumo-default">Cloudflare</p>
+                  <p className="text-sm font-semibold text-kumo-default">
+                    Cloudflare
+                  </p>
                   <p className="text-xs text-kumo-subtle">@cloudflare</p>
                 </div>
               </div>
               <p className="text-xs text-kumo-subtle leading-relaxed">
-                Helping build a better Internet. Network services, security, and performance.
+                Helping build a better Internet. Network services, security, and
+                performance.
               </p>
               <div className="flex items-center gap-2">
                 <Badge variant="secondary">2.5M followers</Badge>
@@ -44,17 +50,25 @@ export function HoverCardLinkPreviewDemo() {
       <div className="relative inline-block">
         <HoverCard openDelay={300} closeDelay={200}>
           <HoverCard.Trigger>
-            <a href="#" className="text-kumo-link underline underline-offset-2 text-sm">
+            <a
+              href="#"
+              className="text-kumo-link underline underline-offset-2 text-sm"
+            >
               Cloudflare Workers Docs
             </a>
           </HoverCard.Trigger>
           <HoverCard.Content side="top" align="center">
             <div className="flex flex-col gap-1.5">
-              <p className="text-sm font-semibold text-kumo-default">Cloudflare Workers</p>
-              <p className="text-xs text-kumo-subtle leading-relaxed">
-                Deploy serverless code instantly across the globe with Cloudflare Workers.
+              <p className="text-sm font-semibold text-kumo-default">
+                Cloudflare Workers
               </p>
-              <p className="text-xs text-kumo-subtle">developers.cloudflare.com</p>
+              <p className="text-xs text-kumo-subtle leading-relaxed">
+                Deploy serverless code instantly across the globe with
+                Cloudflare Workers.
+              </p>
+              <p className="text-xs text-kumo-subtle">
+                developers.cloudflare.com
+              </p>
             </div>
           </HoverCard.Content>
         </HoverCard>

@@ -23,7 +23,9 @@ const section = (page: Page, testId: string) =>
 test.describe("Tabs", () => {
   test.beforeEach(({ page }) => page.goto("/"));
 
-  test("renders a tablist with 3 tabs for the segmented variant", async ({ page }) => {
+  test("renders a tablist with 3 tabs for the segmented variant", async ({
+    page,
+  }) => {
     const tabsSection = section(page, "tabs");
     // First Tabs instance is segmented (3 tabs)
     const tablist = tabsSection.locator("[role='tablist']").first();
@@ -35,25 +37,37 @@ test.describe("Tabs", () => {
   test("first tab (Overview) is initially selected", async ({ page }) => {
     const tabsSection = section(page, "tabs");
     const tablist = tabsSection.locator("[role='tablist']").first();
-    const overviewTab = tablist.locator("[role='tab']", { hasText: "Overview" });
+    const overviewTab = tablist.locator("[role='tab']", {
+      hasText: "Overview",
+    });
     await expect(overviewTab).toHaveAttribute("aria-selected", "true");
   });
 
-  test("Settings and Logs tabs are not selected initially", async ({ page }) => {
+  test("Settings and Logs tabs are not selected initially", async ({
+    page,
+  }) => {
     const tabsSection = section(page, "tabs");
     const tablist = tabsSection.locator("[role='tablist']").first();
-    const settingsTab = tablist.locator("[role='tab']", { hasText: "Settings" });
+    const settingsTab = tablist.locator("[role='tab']", {
+      hasText: "Settings",
+    });
     const logsTab = tablist.locator("[role='tab']", { hasText: "Logs" });
     await expect(settingsTab).toHaveAttribute("aria-selected", "false");
     await expect(logsTab).toHaveAttribute("aria-selected", "false");
   });
 
-  test("Overview panel is visible; Settings and Logs panels are hidden initially", async ({ page }) => {
+  test("Overview panel is visible; Settings and Logs panels are hidden initially", async ({
+    page,
+  }) => {
     const tabsSection = section(page, "tabs");
     const tabsRoot = tabsSection.locator("[data-kumo-tabs]").first();
 
-    const overviewPanel = tabsRoot.locator("[role='tabpanel'][data-value='overview']");
-    const settingsPanel = tabsRoot.locator("[role='tabpanel'][data-value='settings']");
+    const overviewPanel = tabsRoot.locator(
+      "[role='tabpanel'][data-value='overview']",
+    );
+    const settingsPanel = tabsRoot.locator(
+      "[role='tabpanel'][data-value='settings']",
+    );
     const logsPanel = tabsRoot.locator("[role='tabpanel'][data-value='logs']");
 
     await expect(overviewPanel).toBeVisible();
@@ -61,18 +75,28 @@ test.describe("Tabs", () => {
     await expect(logsPanel).toBeHidden();
   });
 
-  test("clicking Settings tab selects it and shows its panel", async ({ page }) => {
+  test("clicking Settings tab selects it and shows its panel", async ({
+    page,
+  }) => {
     const tabsSection = section(page, "tabs");
     const tabsRoot = tabsSection.locator("[data-kumo-tabs]").first();
     const tablist = tabsRoot.locator("[role='tablist']");
 
     await tablist.locator("[role='tab']", { hasText: "Settings" }).click();
 
-    await expect(tablist.locator("[role='tab']", { hasText: "Settings" })).toHaveAttribute("aria-selected", "true");
-    await expect(tablist.locator("[role='tab']", { hasText: "Overview" })).toHaveAttribute("aria-selected", "false");
+    await expect(
+      tablist.locator("[role='tab']", { hasText: "Settings" }),
+    ).toHaveAttribute("aria-selected", "true");
+    await expect(
+      tablist.locator("[role='tab']", { hasText: "Overview" }),
+    ).toHaveAttribute("aria-selected", "false");
 
-    const settingsPanel = tabsRoot.locator("[role='tabpanel'][data-value='settings']");
-    const overviewPanel = tabsRoot.locator("[role='tabpanel'][data-value='overview']");
+    const settingsPanel = tabsRoot.locator(
+      "[role='tabpanel'][data-value='settings']",
+    );
+    const overviewPanel = tabsRoot.locator(
+      "[role='tabpanel'][data-value='overview']",
+    );
     await expect(settingsPanel).toBeVisible();
     await expect(overviewPanel).toBeHidden();
   });
@@ -84,16 +108,24 @@ test.describe("Tabs", () => {
 
     await tablist.locator("[role='tab']", { hasText: "Logs" }).click();
 
-    await expect(tablist.locator("[role='tab']", { hasText: "Logs" })).toHaveAttribute("aria-selected", "true");
+    await expect(
+      tablist.locator("[role='tab']", { hasText: "Logs" }),
+    ).toHaveAttribute("aria-selected", "true");
     const logsPanel = tabsRoot.locator("[role='tabpanel'][data-value='logs']");
     await expect(logsPanel).toBeVisible();
   });
 
-  test("initially selected tab has tabindex=0; others have tabindex=-1", async ({ page }) => {
+  test("initially selected tab has tabindex=0; others have tabindex=-1", async ({
+    page,
+  }) => {
     const tabsSection = section(page, "tabs");
     const tablist = tabsSection.locator("[role='tablist']").first();
-    const overviewTab = tablist.locator("[role='tab']", { hasText: "Overview" });
-    const settingsTab = tablist.locator("[role='tab']", { hasText: "Settings" });
+    const overviewTab = tablist.locator("[role='tab']", {
+      hasText: "Overview",
+    });
+    const settingsTab = tablist.locator("[role='tab']", {
+      hasText: "Settings",
+    });
     await expect(overviewTab).toHaveAttribute("tabindex", "0");
     await expect(settingsTab).toHaveAttribute("tabindex", "-1");
   });
@@ -101,8 +133,12 @@ test.describe("Tabs", () => {
   test("arrow key moves roving tabindex to the next tab", async ({ page }) => {
     const tabsSection = section(page, "tabs");
     const tablist = tabsSection.locator("[role='tablist']").first();
-    const overviewTab = tablist.locator("[role='tab']", { hasText: "Overview" });
-    const settingsTab = tablist.locator("[role='tab']", { hasText: "Settings" });
+    const overviewTab = tablist.locator("[role='tab']", {
+      hasText: "Overview",
+    });
+    const settingsTab = tablist.locator("[role='tab']", {
+      hasText: "Settings",
+    });
 
     await overviewTab.focus();
     await page.keyboard.press("ArrowRight");
@@ -135,8 +171,12 @@ test.describe("Tabs", () => {
 
     await tablist.locator("[role='tab']", { hasText: "Active" }).click();
 
-    await expect(tablist.locator("[role='tab']", { hasText: "Active" })).toHaveAttribute("aria-selected", "true");
-    const activePanel = tabsRoot.locator("[role='tabpanel'][data-value='active']");
+    await expect(
+      tablist.locator("[role='tab']", { hasText: "Active" }),
+    ).toHaveAttribute("aria-selected", "true");
+    const activePanel = tabsRoot.locator(
+      "[role='tabpanel'][data-value='active']",
+    );
     await expect(activePanel).toBeVisible();
     await expect(activePanel).toContainText("Active items only");
   });
@@ -213,7 +253,9 @@ test.describe("Dialog", () => {
     await expect(dialog).toBeHidden();
   });
 
-  test("trigger has aria-expanded=true when dialog is open", async ({ page }) => {
+  test("trigger has aria-expanded=true when dialog is open", async ({
+    page,
+  }) => {
     const dialogSection = section(page, "dialog");
     const trigger = dialogSection.locator("[data-kumo-dialog-trigger]");
 
@@ -264,7 +306,9 @@ test.describe("Popover", () => {
     await expect(content).not.toHaveAttribute("hidden");
   });
 
-  test("trigger has aria-expanded=true when popover is open", async ({ page }) => {
+  test("trigger has aria-expanded=true when popover is open", async ({
+    page,
+  }) => {
     const trigger = page.locator("[data-kumo-popover-trigger]");
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -276,7 +320,9 @@ test.describe("Popover", () => {
 
     const content = page.locator("[data-kumo-popover-content]");
     await expect(content).toContainText("Popover heading");
-    await expect(content).toContainText("This is a popover with some content inside.");
+    await expect(content).toContainText(
+      "This is a popover with some content inside.",
+    );
   });
 
   test("clicking the Close button hides the popover", async ({ page }) => {
@@ -362,13 +408,17 @@ test.describe("DropdownMenu", () => {
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
   });
 
-  test("menu items Edit, Duplicate, Delete are visible when open", async ({ page }) => {
+  test("menu items Edit, Duplicate, Delete are visible when open", async ({
+    page,
+  }) => {
     const trigger = page.locator("[data-kumo-dropdown-trigger]");
     await trigger.click();
 
     const menu = page.locator("[data-kumo-dropdown-content]");
     await expect(menu.getByRole("menuitem", { name: "Edit" })).toBeVisible();
-    await expect(menu.getByRole("menuitem", { name: "Duplicate" })).toBeVisible();
+    await expect(
+      menu.getByRole("menuitem", { name: "Duplicate" }),
+    ).toBeVisible();
     await expect(menu.getByRole("menuitem", { name: "Delete" })).toBeVisible();
   });
 
@@ -411,7 +461,9 @@ test.describe("DropdownMenu", () => {
     await expect(menu).toBeHidden();
   });
 
-  test("trigger has aria-expanded=false after Escape closes menu", async ({ page }) => {
+  test("trigger has aria-expanded=false after Escape closes menu", async ({
+    page,
+  }) => {
     const trigger = page.locator("[data-kumo-dropdown-trigger]");
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -457,50 +509,74 @@ test.describe("Tooltip", () => {
     await expect(tooltip).toHaveAttribute("role", "tooltip");
   });
 
-  test("hovering Save button shows 'Save your changes' tooltip", async ({ page }) => {
+  test("hovering Save button shows 'Save your changes' tooltip", async ({
+    page,
+  }) => {
     const tooltipSection = section(page, "tooltip");
     const saveButton = tooltipSection.getByRole("button", { name: "Save" });
 
     await saveButton.hover();
 
     // Wait for the 600ms open delay + transition
-    await page.waitForSelector("[data-kumo-tooltip-popup]:not([hidden])", { timeout: 2000 });
+    await page.waitForSelector("[data-kumo-tooltip-popup]:not([hidden])", {
+      timeout: 2000,
+    });
 
-    const visibleTooltip = page.locator("[data-kumo-tooltip-popup]:not([hidden])");
+    const visibleTooltip = page.locator(
+      "[data-kumo-tooltip-popup]:not([hidden])",
+    );
     await expect(visibleTooltip).toBeVisible();
     await expect(visibleTooltip).toContainText("Save your changes");
   });
 
-  test("hovering Delete button shows 'Remove this item' tooltip", async ({ page }) => {
+  test("hovering Delete button shows 'Remove this item' tooltip", async ({
+    page,
+  }) => {
     const tooltipSection = section(page, "tooltip");
     const deleteButton = tooltipSection.getByRole("button", { name: "Delete" });
 
     await deleteButton.hover();
-    await page.waitForSelector("[data-kumo-tooltip-popup]:not([hidden])", { timeout: 2000 });
+    await page.waitForSelector("[data-kumo-tooltip-popup]:not([hidden])", {
+      timeout: 2000,
+    });
 
-    const visibleTooltip = page.locator("[data-kumo-tooltip-popup]:not([hidden])");
+    const visibleTooltip = page.locator(
+      "[data-kumo-tooltip-popup]:not([hidden])",
+    );
     await expect(visibleTooltip).toContainText("Remove this item");
   });
 
-  test("hovering Docs button shows 'View documentation' tooltip", async ({ page }) => {
+  test("hovering Docs button shows 'View documentation' tooltip", async ({
+    page,
+  }) => {
     const tooltipSection = section(page, "tooltip");
     const docsButton = tooltipSection.getByRole("button", { name: "Docs" });
 
     await docsButton.hover();
-    await page.waitForSelector("[data-kumo-tooltip-popup]:not([hidden])", { timeout: 2000 });
+    await page.waitForSelector("[data-kumo-tooltip-popup]:not([hidden])", {
+      timeout: 2000,
+    });
 
-    const visibleTooltip = page.locator("[data-kumo-tooltip-popup]:not([hidden])");
+    const visibleTooltip = page.locator(
+      "[data-kumo-tooltip-popup]:not([hidden])",
+    );
     await expect(visibleTooltip).toContainText("View documentation");
   });
 
-  test("moving mouse away from Save button hides the tooltip", async ({ page }) => {
+  test("moving mouse away from Save button hides the tooltip", async ({
+    page,
+  }) => {
     const tooltipSection = section(page, "tooltip");
     const saveButton = tooltipSection.getByRole("button", { name: "Save" });
 
     await saveButton.hover();
-    await page.waitForSelector("[data-kumo-tooltip-popup]:not([hidden])", { timeout: 2000 });
+    await page.waitForSelector("[data-kumo-tooltip-popup]:not([hidden])", {
+      timeout: 2000,
+    });
 
-    const visibleTooltip = page.locator("[data-kumo-tooltip-popup]:not([hidden])");
+    const visibleTooltip = page.locator(
+      "[data-kumo-tooltip-popup]:not([hidden])",
+    );
     await expect(visibleTooltip).toBeVisible();
 
     // Move mouse to a neutral area to trigger mouseleave
@@ -509,9 +585,13 @@ test.describe("Tooltip", () => {
     await expect(visibleTooltip).toBeHidden();
   });
 
-  test("tooltip trigger has aria-describedby pointing to the tooltip popup", async ({ page }) => {
+  test("tooltip trigger has aria-describedby pointing to the tooltip popup", async ({
+    page,
+  }) => {
     const tooltipSection = section(page, "tooltip");
-    const firstRoot = tooltipSection.locator("[data-kumo-tooltip-root]").first();
+    const firstRoot = tooltipSection
+      .locator("[data-kumo-tooltip-root]")
+      .first();
     const trigger = firstRoot.locator("[data-kumo-tooltip-trigger]");
     const popup = firstRoot.locator("[data-kumo-tooltip-popup]");
 

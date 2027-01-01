@@ -48,7 +48,9 @@ export interface KbdProps extends React.HTMLAttributes<HTMLElement> {
  */
 export const Kbd = React.forwardRef<HTMLElement, KbdProps>(
   ({ size = "base", className, children, ...props }, ref) => {
-    const sizeConfig = KUMO_KBD_VARIANTS.size[size] ?? KUMO_KBD_VARIANTS.size[KUMO_KBD_DEFAULT_VARIANTS.size];
+    const sizeConfig =
+      KUMO_KBD_VARIANTS.size[size] ??
+      KUMO_KBD_VARIANTS.size[KUMO_KBD_DEFAULT_VARIANTS.size];
     return (
       <kbd
         ref={ref}

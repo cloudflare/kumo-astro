@@ -4,12 +4,19 @@ import { resolveVariant } from "../../utils/resolve-variant";
 
 export const KUMO_TOGGLE_GROUP_VARIANTS = {
   type: {
-    single: { classes: "", description: "Only one item can be active at a time" },
-    multiple: { classes: "", description: "Multiple items can be active simultaneously" },
+    single: {
+      classes: "",
+      description: "Only one item can be active at a time",
+    },
+    multiple: {
+      classes: "",
+      description: "Multiple items can be active simultaneously",
+    },
   },
   variant: {
     default: {
-      classes: "border border-kumo-line rounded-lg overflow-hidden divide-x divide-kumo-line",
+      classes:
+        "border border-kumo-line rounded-lg overflow-hidden divide-x divide-kumo-line",
       description: "Default grouped toggle style",
     },
     outline: {
@@ -31,7 +38,8 @@ export const KUMO_TOGGLE_GROUP_DEFAULT_VARIANTS = {
 } as const;
 
 export type KumoToggleGroupType = keyof typeof KUMO_TOGGLE_GROUP_VARIANTS.type;
-export type KumoToggleGroupVariant = keyof typeof KUMO_TOGGLE_GROUP_VARIANTS.variant;
+export type KumoToggleGroupVariant =
+  keyof typeof KUMO_TOGGLE_GROUP_VARIANTS.variant;
 export type KumoToggleGroupSize = keyof typeof KUMO_TOGGLE_GROUP_VARIANTS.size;
 
 interface ToggleGroupContextValue {
@@ -145,11 +153,23 @@ function ToggleGroupRoot({
 
   return (
     <ToggleGroupContext.Provider
-      value={{ value, onValueChange: handleValueChange, type, size, variant, disabled }}
+      value={{
+        value,
+        onValueChange: handleValueChange,
+        type,
+        size,
+        variant,
+        disabled,
+      }}
     >
       <div
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- another tag would change the DOM that consumers style
         role="group"
-        className={cn("inline-flex items-center", variantConfig.classes, className)}
+        className={cn(
+          "inline-flex items-center",
+          variantConfig.classes,
+          className,
+        )}
       >
         {children}
       </div>
@@ -166,7 +186,13 @@ function ToggleGroupItem({
   disabled: itemDisabled,
   ...props
 }: ToggleGroupItemProps) {
-  const { value, onValueChange, size, variant, disabled: groupDisabled } = useContext(ToggleGroupContext);
+  const {
+    value,
+    onValueChange,
+    size,
+    variant,
+    disabled: groupDisabled,
+  } = useContext(ToggleGroupContext);
 
   const isDisabled = itemDisabled || groupDisabled;
 
@@ -177,7 +203,6 @@ function ToggleGroupItem({
   return (
     <button
       type="button"
-      role="button"
       aria-pressed={isPressed}
       data-state={isPressed ? "on" : "off"}
       disabled={isDisabled}

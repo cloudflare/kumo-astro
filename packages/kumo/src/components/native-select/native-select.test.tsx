@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { render, screen } from "@testing-library/react";
 import {
   NativeSelect,
@@ -43,7 +43,9 @@ describe("NativeSelect", () => {
         <option>A</option>
       </NativeSelect>,
     );
-    expect((container.querySelector("select") as HTMLElement).className).toContain("h-7");
+    expect(
+      (container.querySelector("select") as HTMLElement).className,
+    ).toContain("h-7");
   });
 
   it("respects disabled prop", () => {
@@ -52,7 +54,9 @@ describe("NativeSelect", () => {
         <option>A</option>
       </NativeSelect>,
     );
-    expect((container.querySelector("select") as HTMLSelectElement).disabled).toBe(true);
+    expect(
+      (container.querySelector("select") as HTMLSelectElement).disabled,
+    ).toBe(true);
   });
 
   it("exports KUMO_NATIVE_SELECT_VARIANTS", () => {

@@ -777,14 +777,22 @@ export function HomeGrid() {
         <div className="relative inline-block">
           <HoverCard openDelay={0} closeDelay={0}>
             <HoverCard.Trigger>
-              <a href="#" className="text-kumo-link underline underline-offset-2 text-sm">
+              {/* oxlint-disable-next-line jsx-a11y/anchor-is-valid -- placeholder link in a demo */}
+              <a
+                href="#"
+                className="text-kumo-link underline underline-offset-2 text-sm"
+              >
                 @cloudflare
               </a>
             </HoverCard.Trigger>
             <HoverCard.Content>
               <div className="flex flex-col gap-1.5">
-                <p className="text-sm font-semibold text-kumo-default">Cloudflare</p>
-                <p className="text-xs text-kumo-subtle">Building a better Internet.</p>
+                <p className="text-sm font-semibold text-kumo-default">
+                  Cloudflare
+                </p>
+                <p className="text-xs text-kumo-subtle">
+                  Building a better Internet.
+                </p>
               </div>
             </HoverCard.Content>
           </HoverCard>
@@ -820,13 +828,23 @@ export function HomeGrid() {
         <NavigationMenu>
           <NavigationMenu.List>
             <NavigationMenu.Item>
-              <NavigationMenu.Link href="#" active>Home</NavigationMenu.Link>
+              <NavigationMenu.Link href="#" active>
+                Home
+              </NavigationMenu.Link>
             </NavigationMenu.Item>
             <NavigationMenu.Item value="products">
               <NavigationMenu.Trigger>Products</NavigationMenu.Trigger>
               <NavigationMenu.Content className="w-48">
-                <NavigationMenu.SubLink href="#" title="Workers" description="Edge functions" />
-                <NavigationMenu.SubLink href="#" title="Pages" description="JAMstack sites" />
+                <NavigationMenu.SubLink
+                  href="#"
+                  title="Workers"
+                  description="Edge functions"
+                />
+                <NavigationMenu.SubLink
+                  href="#"
+                  title="Pages"
+                  description="JAMstack sites"
+                />
               </NavigationMenu.Content>
             </NavigationMenu.Item>
           </NavigationMenu.List>
@@ -838,11 +856,17 @@ export function HomeGrid() {
       id: "resizable",
       Component: (
         <Resizable className="h-24 w-52 rounded-lg border border-kumo-line">
-          <Resizable.Panel defaultSize={50} className="flex items-center justify-center">
+          <Resizable.Panel
+            defaultSize={50}
+            className="flex items-center justify-center"
+          >
             <span className="text-xs text-kumo-subtle">Left</span>
           </Resizable.Panel>
           <Resizable.Handle />
-          <Resizable.Panel defaultSize={50} className="flex items-center justify-center">
+          <Resizable.Panel
+            defaultSize={50}
+            className="flex items-center justify-center"
+          >
             <span className="text-xs text-kumo-subtle">Right</span>
           </Resizable.Panel>
         </Resizable>
@@ -852,9 +876,14 @@ export function HomeGrid() {
       name: "ScrollArea",
       id: "scroll-area",
       Component: (
-        <ScrollArea maxHeight={96} className="w-40 rounded-md border border-kumo-line p-2">
+        <ScrollArea
+          maxHeight={96}
+          className="w-40 rounded-md border border-kumo-line p-2"
+        >
           {Array.from({ length: 12 }, (_, i) => (
-            <p key={i} className="py-0.5 text-xs text-kumo-default">Item {i + 1}</p>
+            <p key={i} className="py-0.5 text-xs text-kumo-default">
+              Item {i + 1}
+            </p>
           ))}
         </ScrollArea>
       ),
@@ -882,7 +911,9 @@ export function HomeGrid() {
       id: "toggle",
       Component: (
         <div className="flex gap-1.5">
-          <Toggle aria-label="Bold" pressed>B</Toggle>
+          <Toggle aria-label="Bold" pressed>
+            B
+          </Toggle>
           <Toggle aria-label="Italic">I</Toggle>
           <Toggle aria-label="Underline">U</Toggle>
         </div>

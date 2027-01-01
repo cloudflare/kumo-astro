@@ -36,14 +36,14 @@
 
 ## Divergences
 
-| Prop | React | Astro |
-|---|---|---|
-| `label` | optional `ReactNode` | **required** `string` |
-| `description` | `ReactNode` | `string` |
-| `error` | `object` (structured) | `string` |
-| `labelTooltip` | ✓ | 🔴 Missing (Tooltip deferred to Phase 4) |
-| `for` | implicit via Base UI | explicit prop |
-| `id` | implicit | explicit prop |
+| Prop           | React                 | Astro                                    |
+| -------------- | --------------------- | ---------------------------------------- |
+| `label`        | optional `ReactNode`  | **required** `string`                    |
+| `description`  | `ReactNode`           | `string`                                 |
+| `error`        | `object` (structured) | `string`                                 |
+| `labelTooltip` | ✓                     | 🔴 Missing (Tooltip deferred to Phase 4) |
+| `for`          | implicit via Base UI  | explicit prop                            |
+| `id`           | implicit              | explicit prop                            |
 
 ## Notes
 

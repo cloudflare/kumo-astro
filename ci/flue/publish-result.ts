@@ -121,13 +121,18 @@ function validatePatch(patch: string): void {
   if (patch && paths.length === 0)
     throw new Error("Patch has no valid file paths");
 
-  const protectedPrefixes = [".git/", ".github/", "ci/flue/", ".flue-runtime/"];
+  const protectedPrefixes = [
+    ".git/",
+    ".github/",
+    ".vite-hooks/",
+    "ci/flue/",
+    ".flue-runtime/",
+  ];
   const protectedPaths = new Set([
     ".dockerignore",
     ".gitattributes",
     ".gitmodules",
     ".npmrc",
-    "lefthook.yml",
     "package.json",
     "pnpm-lock.yaml",
     "pnpm-workspace.yaml",

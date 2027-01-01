@@ -48,13 +48,13 @@
 
 ## Divergences
 
-| Prop | React | Astro |
-|---|---|---|
-| `transitioning` | ✓ | 🔴 Missing — shows intermediate loading state during async toggle |
-| `labelTooltip` | ✓ | 🔴 Missing (Phase 4) |
-| `required` | ✓ | 🔴 Missing |
-| `defaultChecked` | — | ➕ Astro addition |
-| `onClick` | ✓ | — markup-only (use form submission or CustomEvent) |
+| Prop             | React | Astro                                                             |
+| ---------------- | ----- | ----------------------------------------------------------------- |
+| `transitioning`  | ✓     | 🔴 Missing — shows intermediate loading state during async toggle |
+| `labelTooltip`   | ✓     | 🔴 Missing (Phase 4)                                              |
+| `required`       | ✓     | 🔴 Missing                                                        |
+| `defaultChecked` | —     | ➕ Astro addition                                                 |
+| `onClick`        | ✓     | — markup-only (use form submission or CustomEvent)                |
 
 ## Test coverage
 

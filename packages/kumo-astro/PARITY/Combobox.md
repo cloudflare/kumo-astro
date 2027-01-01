@@ -6,6 +6,7 @@
 ## React API (14 props)
 
 Generic over `T`:
+
 - `items: T[]`
 - `value: T | T[]`
 - `multiple: boolean`
@@ -21,6 +22,7 @@ Not implemented. This is one of the more complex inputs — combines `Input` + p
 ## Recommendation
 
 Treat as a follow-up to `Autocomplete` — share the behavior pattern. The Astro version will likely need to:
+
 - Drop the generic — only support string values (consistent with `Select.astro`'s simplification)
 - Use the same behavior modules: `popover-anchor`, `escape-stack`, `roving-tabindex`, `controllable-state`
 - Multi-select via `<input type="hidden">` arrays for form submission

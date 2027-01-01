@@ -27,7 +27,10 @@ export interface Portal {
  * @param element   The element to portal.
  * @param container Target container; defaults to `document.body`.
  */
-export function createPortal(element: HTMLElement, container?: HTMLElement): Portal {
+export function createPortal(
+  element: HTMLElement,
+  container?: HTMLElement,
+): Portal {
   let originalParent: ParentNode | null = null;
   let originalNextSibling: ChildNode | null = null;
   let mounted = false;

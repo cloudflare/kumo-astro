@@ -15,7 +15,7 @@ import {
 } from "./shared";
 
 // Icon data is generated at build time by build-phosphor-icons.ts
-// esbuild will inline this JSON into the bundle
+// The bundler will inline this JSON into the bundle
 import phosphorIcons from "../generated/phosphor-icons.json";
 
 /**

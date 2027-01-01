@@ -2,7 +2,8 @@ import type * as echarts from "echarts/core";
 import type { LineSeriesOption, BarSeriesOption } from "echarts/charts";
 import type { EChartsOption, SeriesOption } from "echarts";
 import { useEffect, useMemo, useRef } from "react";
-import { Chart, ChartEvents, KumoChartOption } from "./EChart";
+import type { ChartEvents, KumoChartOption } from "./EChart";
+import { Chart } from "./EChart";
 
 /** A single data series rendered on a `TimeseriesChart` */
 export interface TimeseriesData {

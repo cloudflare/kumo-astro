@@ -117,7 +117,7 @@ While each workspace has its own dependencies, you install the dependencies usin
 
 The code in the repository is checked for type checking, formatting, linting and testing errors when you push a commit.
 
-When doing normal development, you may want to run these checks individually.
+When doing normal development, you may want to run these checks individually. `pnpm check` builds `@cloudflare/kumo` and then checks formatting, lint and types together, and `pnpm check:fix` fixes what it can.
 
 ### Type Checking
 
@@ -151,7 +151,7 @@ Remember that this change is specific to the current project and will not affect
 
 ### Linting
 
-The code is checked for linting errors by [ESLint](https://eslint.org/).
+The code is checked for linting errors by [Oxlint](https://oxc.rs/docs/guide/usage/linter.html), through [Vite+](https://viteplus.dev/).
 
 - Run the linting checks
 
@@ -159,13 +159,13 @@ The code is checked for linting errors by [ESLint](https://eslint.org/).
   pnpm run lint
   ```
 
-- The repository has a recommended VS Code plugin to run ESLint checks while editing source code, providing immediate feedback.
+- The repository has a recommended VS Code plugin to run Oxlint checks while editing source code, providing immediate feedback.
 
 ### Formatting
 
-The code is checked for formatting errors by [Prettier](https://prettier.io/).
+The code is checked for formatting errors by [Oxfmt](https://oxc.rs/docs/guide/usage/formatter.html), through [Vite+](https://viteplus.dev/).
 
-- Use the following command to run prettier on the codebase
+- Use the following command to format the codebase
 
   ```sh
   pnpm run format

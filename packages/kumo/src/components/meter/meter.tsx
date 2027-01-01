@@ -1,5 +1,5 @@
 import { Meter as BaseMeter } from "@base-ui/react/meter";
-import { type ComponentPropsWithoutRef } from "react";
+import type { ComponentPropsWithoutRef } from "react";
 import { cn } from "../../utils/cn";
 
 /** Meter variant definitions (currently empty, reserved for future additions). */

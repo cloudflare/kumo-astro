@@ -8,7 +8,9 @@ const toHex = (n: number) => n.toString(16).padStart(2, "0");
  */
 export function safeRandomId(prefix = "id"): string {
   const g: Record<string, unknown> =
-    typeof globalThis !== "undefined" ? (globalThis as Record<string, unknown>) : {};
+    typeof globalThis !== "undefined"
+      ? (globalThis as Record<string, unknown>)
+      : {};
   const c = g["crypto"] as Crypto | undefined;
   if (c && typeof c.randomUUID === "function") {
     return `${prefix}-${c.randomUUID()}`;

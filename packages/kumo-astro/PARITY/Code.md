@@ -27,11 +27,11 @@
 
 ## Divergences
 
-| Prop | React | Astro |
-|---|---|---|
-| `values` | ✓ — placeholder-substitution support with optional highlight | **🔴 Missing** |
-| `showCopyButton` | — | ➕ Astro addition |
-| `lang` | optional with default "ts" | required (no default) |
+| Prop             | React                                                        | Astro                 |
+| ---------------- | ------------------------------------------------------------ | --------------------- |
+| `values`         | ✓ — placeholder-substitution support with optional highlight | **🔴 Missing**        |
+| `showCopyButton` | —                                                            | ➕ Astro addition     |
+| `lang`           | optional with default "ts"                                   | required (no default) |
 
 ## Recommendation
 

@@ -49,7 +49,13 @@ export interface KumoDropdownVariantsProps {
 export function dropdownVariants({
   variant = KUMO_DROPDOWN_DEFAULT_VARIANTS.variant,
 }: KumoDropdownVariantsProps = {}) {
-  return cn(resolveVariant(KUMO_DROPDOWN_VARIANTS.variant, variant, KUMO_DROPDOWN_DEFAULT_VARIANTS.variant).classes);
+  return cn(
+    resolveVariant(
+      KUMO_DROPDOWN_VARIANTS.variant,
+      variant,
+      KUMO_DROPDOWN_DEFAULT_VARIANTS.variant,
+    ).classes,
+  );
 }
 
 const DropdownMenuSubTrigger = React.forwardRef<

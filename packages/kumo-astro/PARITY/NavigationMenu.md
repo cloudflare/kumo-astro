@@ -20,6 +20,7 @@
 ## Astro API
 
 7 files:
+
 - `NavigationMenu.astro` — root nav landmark with `aria-label`
 - `NavigationMenuList`, `NavigationMenuItem`, `NavigationMenuLink` (`{ href, active }`)
 - `NavigationMenuSubLink` (`{ href, title, description }`)
@@ -33,6 +34,7 @@
 ## Behavior
 
 `NavigationMenu.astro` and `NavigationMenuTrigger.astro` both have inline `<script>` blocks (no behavior-module imports). Should be reviewed to confirm:
+
 - Submenu open/close on hover and click
 - Escape dismisses
 - Keyboard nav between top-level items

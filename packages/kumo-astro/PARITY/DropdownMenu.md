@@ -21,11 +21,11 @@ Compound parts (typical Base UI): `Trigger`, `Content`, `Item`, `Label`, `Separa
 
 ## Divergences
 
-| Concern | React | Astro | Notes |
-|---|---|---|---|
-| `variant` (danger styling) | On root | On item only | Astro per-item `variant` is more flexible but doesn't mass-apply danger to all items |
-| `side` (placement) | Not in root props | On root | ➕ Astro addition. Likely React handles via Content prop — verify |
-| Submenus | Likely supported via Base UI | Not visible in file list | Verify — may need `DropdownMenuSubTrigger`/`SubContent` if React has them |
+| Concern                    | React                        | Astro                    | Notes                                                                                |
+| -------------------------- | ---------------------------- | ------------------------ | ------------------------------------------------------------------------------------ |
+| `variant` (danger styling) | On root                      | On item only             | Astro per-item `variant` is more flexible but doesn't mass-apply danger to all items |
+| `side` (placement)         | Not in root props            | On root                  | ➕ Astro addition. Likely React handles via Content prop — verify                    |
+| Submenus                   | Likely supported via Base UI | Not visible in file list | Verify — may need `DropdownMenuSubTrigger`/`SubContent` if React has them            |
 
 ## Behavior parity
 

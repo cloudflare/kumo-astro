@@ -6,15 +6,15 @@ How `@cloudflare/kumo` and `@cloudflare/kumo-astro` are versioned and published 
 
 ## Overview
 
-Versioning is managed by [Changesets](https://github.com/changesets/changesets). Every PR that modifies `packages/kumo/` or `packages/kumo-astro/` must include a changeset file — enforced by the pre-push hook (`lefthook`) and the `changeset` job in `pullrequest.yml`.
+Versioning is managed by [Changesets](https://github.com/changesets/changesets). Every PR that modifies `packages/kumo/` or `packages/kumo-astro/` must include a changeset file — enforced by the pre-push hook (`.vite-hooks/pre-push`) and the `changeset` job in `pullrequest.yml`.
 
 There are three publish paths:
 
-| Path | When | Who triggers it |
-|---|---|---|
+| Path                                                  | When                                   | Who triggers it                 |
+| ----------------------------------------------------- | -------------------------------------- | ------------------------------- |
 | [Automatic production](#automatic-production-release) | "Version Packages" PR merges to `main` | Automated (`changesets/action`) |
-| [Beta](#beta-release) | Any branch, any time | Developer or CI |
-| [Manual production](#manual-production-release) | On demand | Developer only |
+| [Beta](#beta-release)                                 | Any branch, any time                   | Developer or CI                 |
+| [Manual production](#manual-production-release)       | On demand                              | Developer only                  |
 
 ---
 
@@ -70,13 +70,12 @@ changeset version
 pnpm run release
   └─► pnpm build:all && changeset publish
 
-pnpm build:all  →  pnpm -r build (every package):
+pnpm build:all  →  build script of every package:
   packages/kumo:
     1. codegen:registry  →  pnpm --filter kumo-docs-astro codegen:demos
                              then tsx scripts/component-registry/index.ts
-    2. vite build --mode production  →  dist/
+    2. vp pack  →  dist/ (library, declarations and CLI)
     3. tsx scripts/css-build.ts
-    4. tsx src/command-line/build-cli.ts
 
   packages/kumo-astro:
     tsc --noEmit  (type-check only — see Known Gaps)
@@ -90,7 +89,7 @@ pnpm build:all  →  pnpm -r build (every package):
 changeset publish:
   - publishes all non-private packages with unpublished versions
   - prepublishOnly hook fires per package:
-      pnpm run build (again) + pnpm run test:unit
+      pnpm run build (again) + pnpm run typecheck + pnpm run test:unit
   - creates git tags and pushes them
 ```
 
@@ -174,11 +173,11 @@ PACKAGE_NAME=@cloudflare/kumo-astro PACKAGE_PATH=packages/kumo-astro GITHUB_TOKE
 
 ## Required Secrets
 
-| Secret | Used by | How to get it |
-|---|---|---|
-| `NPM_TOKEN` | All publish flows | npm → Account Settings → Access Tokens → "Automation" type |
-| `GITHUB_TOKEN` | `release.yml`, `release-production.sh` | Auto-injected by Actions; set manually for local use |
-| `NPM_CONFIG_PROVENANCE` | `release.yml` | Set to `true` in CI env — enables npm provenance attestation |
+| Secret                  | Used by                                | How to get it                                                |
+| ----------------------- | -------------------------------------- | ------------------------------------------------------------ |
+| `NPM_TOKEN`             | All publish flows                      | npm → Account Settings → Access Tokens → "Automation" type   |
+| `GITHUB_TOKEN`          | `release.yml`, `release-production.sh` | Auto-injected by Actions; set manually for local use         |
+| `NPM_CONFIG_PROVENANCE` | `release.yml`                          | Set to `true` in CI env — enables npm provenance attestation |
 
 ---
 
@@ -210,12 +209,12 @@ This repo is a fork of the upstream Cloudflare Kumo library, used as a proof-of-
 
 Four independent layers of protection were added, so that no single change can accidentally re-enable publishing:
 
-| Layer | File | Change | Why |
-|---|---|---|---|
-| GitHub Actions — release | `.github/workflows/release.yml` | Job `if` set to `false` | Prevents `changesets/action` from running on `main` and publishing to npm |
-| GitHub Actions — preview | `.github/workflows/preview.yml` | `pkg-preview` job `if` set to `false` | Prevents `pkg-pr-new` from publishing installable PR previews |
-| npm scripts | `package.json` | `release`, `release:beta`, `release:production`, `publish:beta` replaced with `exit 1` | Prevents accidental local publishes; prints a clear error pointing here |
-| Changesets config | `.changeset/config.json` | `access` changed from `"public"` to `"restricted"` | `changeset publish` will refuse to push to npm's public registry even if the scripts above are bypassed |
+| Layer                    | File                            | Change                                                                                 | Why                                                                                                     |
+| ------------------------ | ------------------------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| GitHub Actions — release | `.github/workflows/release.yml` | Job `if` set to `false`                                                                | Prevents `changesets/action` from running on `main` and publishing to npm                               |
+| GitHub Actions — preview | `.github/workflows/preview.yml` | `pkg-preview` job `if` set to `false`                                                  | Prevents `pkg-pr-new` from publishing installable PR previews                                           |
+| npm scripts              | `package.json`                  | `release`, `release:beta`, `release:production`, `publish:beta` replaced with `exit 1` | Prevents accidental local publishes; prints a clear error pointing here                                 |
+| Changesets config        | `.changeset/config.json`        | `access` changed from `"public"` to `"restricted"`                                     | `changeset publish` will refuse to push to npm's public registry even if the scripts above are bypassed |
 
 ### What is still active
 
@@ -231,23 +230,29 @@ The following CI flows remain fully functional — they do not publish packages:
 When the package is ready for a real release:
 
 1. **`.changeset/config.json`** — change `"access"` back to `"public"`:
+
    ```json
    "access": "public"
    ```
 
 2. **`.github/workflows/release.yml`** — restore the original `if` condition on the `release` job:
+
    ```yaml
    if: ${{ github.repository_owner == 'cloudflare' }}
    ```
+
    Or, if publishing from a personal/org fork, remove the `if` condition entirely (the job will run for any push to `main`).
 
 3. **`.github/workflows/preview.yml`** — restore the original `if` condition on the `pkg-preview` job:
+
    ```yaml
    if: ${{ github.repository_owner == 'cloudflare' }}
    ```
+
    Same note as above — adjust the owner check to match your GitHub org/username.
 
 4. **`package.json`** — restore the real publish scripts:
+
    ```json
    "publish:beta": "bash ci/versioning/publish-beta.sh",
    "release": "pnpm build:all && changeset publish",

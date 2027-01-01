@@ -10,15 +10,15 @@
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
     "cf-typegen": "wrangler types",
-    "lint": "oxlint src/"
+    "lint": "vp lint src/"
   },
   "dependencies": {
     "@cloudflare/puppeteer": "^1.0.0",
     "hono": "^4.12.16"
   },
   "devDependencies": {
-    "oxlint": "catalog:",
     "typescript": "catalog:",
+    "vite-plus": "catalog:",
     "wrangler": "catalog:"
   }
 }

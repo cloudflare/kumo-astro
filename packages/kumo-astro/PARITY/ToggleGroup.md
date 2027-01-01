@@ -32,10 +32,10 @@
 
 ## Divergences
 
-| Prop | React | Astro |
-|---|---|---|
-| `value` (controlled) | ✓ | 🔴 Missing — only `defaultValue` |
-| `value` type | `string \| string[]` | string only (even for multi) | Multi-select can't take initial multi-selection |
+| Prop                 | React                | Astro                            |
+| -------------------- | -------------------- | -------------------------------- |
+| `value` (controlled) | ✓                    | 🔴 Missing — only `defaultValue` |
+| `value` type         | `string \| string[]` | string only (even for multi)     | Multi-select can't take initial multi-selection |
 
 ## Notes
 

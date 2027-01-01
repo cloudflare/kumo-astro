@@ -15,6 +15,7 @@
  * - Hover: 100% opacity (not shown in static Figma)
  */
 
+import type { ColorMode } from "./shared";
 import {
   createTextNode,
   getVariableByName,
@@ -28,7 +29,6 @@ import {
   SECTION_TITLE,
   FONT_SIZE,
   VAR_NAMES,
-  ColorMode,
 } from "./shared";
 import { logInfo } from "../logger";
 

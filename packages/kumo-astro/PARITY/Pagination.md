@@ -37,13 +37,13 @@
 
 ## Divergences
 
-| React | Astro | Verdict |
-|---|---|---|
-| `setPage` (callback) | (none — script-driven via URL or CustomEvent?) | **Different paradigm.** Verify how Astro signals page change |
-| `page`, `perPage`, `totalCount` | `page`, `pageSize`, `totalItems` | **Renamed.** Breaking |
-| `labels: PaginationLabels` | `pageSizeLabel: string` only | Astro lost most i18n surface area |
-| `text: object` | — | Astro doesn't support custom text strings |
-| — | `defaultPage`, `showPageSize`, `pageSizeOptions` | ➕ Page-size selector is Astro-only |
+| React                           | Astro                                            | Verdict                                                      |
+| ------------------------------- | ------------------------------------------------ | ------------------------------------------------------------ |
+| `setPage` (callback)            | (none — script-driven via URL or CustomEvent?)   | **Different paradigm.** Verify how Astro signals page change |
+| `page`, `perPage`, `totalCount` | `page`, `pageSize`, `totalItems`                 | **Renamed.** Breaking                                        |
+| `labels: PaginationLabels`      | `pageSizeLabel: string` only                     | Astro lost most i18n surface area                            |
+| `text: object`                  | —                                                | Astro doesn't support custom text strings                    |
+| —                               | `defaultPage`, `showPageSize`, `pageSizeOptions` | ➕ Page-size selector is Astro-only                          |
 
 ## Recommendation
 

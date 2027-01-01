@@ -10,15 +10,15 @@ Kumo provides accessible, design-system-compliant UI components built on [Base U
 
 This is a pnpm monorepo containing seven packages. Two are published libraries; the other five are private sites and development tools that support the design system.
 
-| Package | Purpose | Published |
-|---|---|---|
-| [`@cloudflare/kumo`](./packages/kumo/) | Main React component library and source of truth for components, variants, design tokens, CSS, the component registry, installable blocks, and the Kumo CLI | Yes |
-| [`@cloudflare/kumo-astro`](./packages/kumo-astro/) | Framework-independent Astro implementation of Kumo components, using vanilla JavaScript behavior modules instead of React | Yes |
-| [`@cloudflare/kumo-docs-astro`](./packages/kumo-docs-astro/) | Canonical documentation and demo site deployed at [kumo-ui.com](https://kumo-ui.com); its demo metadata feeds component-registry code generation | No |
-| [`@cloudflare/kumo-blocks`](./packages/kumo-blocks/) | Astro showcase of complete page and layout templates built from `@cloudflare/kumo-astro` | No |
-| [`@cloudflare/kumo-studio`](./packages/kumo-studio/) | AI-oriented documentation and blocks experience with actions that copy implementation prompts containing Kumo setup, token, and component guidance | No |
-| [`@cloudflare/kumo-figma`](./packages/kumo-figma/) | Figma plugin that generates the Kumo UI kit from the component registry, design tokens, and icon data | No |
-| [`@cloudflare/kumo-screenshot-worker`](./packages/kumo-screenshot-worker/) | Authenticated Cloudflare Worker that uses Browser Rendering to capture docs pages and component examples for visual regression testing | No |
+| Package                                                                    | Purpose                                                                                                                                                     | Published |
+| -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | --------- |
+| [`@cloudflare/kumo`](./packages/kumo/)                                     | Main React component library and source of truth for components, variants, design tokens, CSS, the component registry, installable blocks, and the Kumo CLI | Yes       |
+| [`@cloudflare/kumo-astro`](./packages/kumo-astro/)                         | Framework-independent Astro implementation of Kumo components, using vanilla JavaScript behavior modules instead of React                                   | Yes       |
+| [`@cloudflare/kumo-docs-astro`](./packages/kumo-docs-astro/)               | Canonical documentation and demo site deployed at [kumo-ui.com](https://kumo-ui.com); its demo metadata feeds component-registry code generation            | No        |
+| [`@cloudflare/kumo-blocks`](./packages/kumo-blocks/)                       | Astro showcase of complete page and layout templates built from `@cloudflare/kumo-astro`                                                                    | No        |
+| [`@cloudflare/kumo-studio`](./packages/kumo-studio/)                       | AI-oriented documentation and blocks experience with actions that copy implementation prompts containing Kumo setup, token, and component guidance          | No        |
+| [`@cloudflare/kumo-figma`](./packages/kumo-figma/)                         | Figma plugin that generates the Kumo UI kit from the component registry, design tokens, and icon data                                                       | No        |
+| [`@cloudflare/kumo-screenshot-worker`](./packages/kumo-screenshot-worker/) | Authenticated Cloudflare Worker that uses Browser Rendering to capture docs pages and component examples for visual regression testing                      | No        |
 
 ### Package Roles
 
@@ -199,15 +199,15 @@ pnpm dev   # Start docs site at localhost:4321
 
 #### Working in each package
 
-| Package | What to run |
-|---|---|
-| `packages/kumo` | `pnpm --filter @cloudflare/kumo build` — build the library; `pnpm --filter @cloudflare/kumo test` — unit tests; `pnpm --filter @cloudflare/kumo new:component` — scaffold a new component |
-| `packages/kumo-astro` | `pnpm --filter @cloudflare/kumo-astro test` — Playwright tests; `pnpm --filter @cloudflare/kumo-astro typecheck` — validate Astro components |
-| `packages/kumo-docs-astro` | `pnpm dev` from repo root (or `pnpm --filter @cloudflare/kumo-docs-astro dev`) — canonical docs site at localhost:4321 |
-| `packages/kumo-blocks` | `pnpm --filter @cloudflare/kumo-blocks dev` — block showcase; `pnpm --filter @cloudflare/kumo-blocks build` — static build |
-| `packages/kumo-studio` | `pnpm --filter @cloudflare/kumo-studio dev` — AI-oriented docs and blocks experience |
-| `packages/kumo-figma` | `pnpm --filter @cloudflare/kumo-figma build` — build the Figma plugin |
-| `packages/kumo-screenshot-worker` | `pnpm --filter @cloudflare/kumo-screenshot-worker dev` — run the screenshot Worker locally; requires an `API_KEY` in `.dev.vars` |
+| Package                           | What to run                                                                                                                                                                               |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/kumo`                   | `pnpm --filter @cloudflare/kumo build` — build the library; `pnpm --filter @cloudflare/kumo test` — unit tests; `pnpm --filter @cloudflare/kumo new:component` — scaffold a new component |
+| `packages/kumo-astro`             | `pnpm --filter @cloudflare/kumo-astro test` — Playwright tests; `pnpm --filter @cloudflare/kumo-astro typecheck` — validate Astro components                                              |
+| `packages/kumo-docs-astro`        | `pnpm dev` from repo root (or `pnpm --filter @cloudflare/kumo-docs-astro dev`) — canonical docs site at localhost:4321                                                                    |
+| `packages/kumo-blocks`            | `pnpm --filter @cloudflare/kumo-blocks dev` — block showcase; `pnpm --filter @cloudflare/kumo-blocks build` — static build                                                                |
+| `packages/kumo-studio`            | `pnpm --filter @cloudflare/kumo-studio dev` — AI-oriented docs and blocks experience                                                                                                      |
+| `packages/kumo-figma`             | `pnpm --filter @cloudflare/kumo-figma build` — build the Figma plugin                                                                                                                     |
+| `packages/kumo-screenshot-worker` | `pnpm --filter @cloudflare/kumo-screenshot-worker dev` — run the screenshot Worker locally; requires an `API_KEY` in `.dev.vars`                                                          |
 
 **Build order matters.** The packages depend on each other in sequence:
 
@@ -221,7 +221,7 @@ pnpm dev   # Start docs site at localhost:4321
 #### Common commands
 
 ```bash
-pnpm lint
+pnpm check                            # Format, lint and types
 pnpm typecheck
 pnpm --filter @cloudflare/kumo test   # Run kumo unit tests
 pnpm test:astro                       # Run kumo-astro Playwright tests
@@ -234,16 +234,16 @@ The docs site (`packages/kumo-docs-astro`) has two separate deployment targets, 
 
 #### Original kumo-docs (account: `design-engineering`)
 
-| Script | Command | What it does |
-|---|---|---|
+| Script                     | Command                                          | What it does                                                                                            |
+| -------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------- |
 | `deploy:kumo-docs-preview` | `bash ci/versioning/deploy-kumo-docs-preview.sh` | Uploads a new Worker version without making it live; produces a per-version preview URL for PR comments |
-| `deploy:kumo-docs-staging` | `bash ci/versioning/deploy-kumo-docs-staging.sh` | Deploys live to the `kumo-docs-staging` Worker (`staging.kumo-ui.com`) |
+| `deploy:kumo-docs-staging` | `bash ci/versioning/deploy-kumo-docs-staging.sh` | Deploys live to the `kumo-docs-staging` Worker (`staging.kumo-ui.com`)                                  |
 
 #### Astro docs (account: `2f3dc21d...`, separate CF account)
 
-| Script | Command | What it does |
-|---|---|---|
-| `deploy:kumo-docs-astro-preview` | `bash ci/versioning/deploy-kumo-docs-astro-preview.sh` | Same as above but targets the `astro-staging` wrangler env on the new account |
+| Script                           | Command                                                | What it does                                                                                    |
+| -------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `deploy:kumo-docs-astro-preview` | `bash ci/versioning/deploy-kumo-docs-astro-preview.sh` | Same as above but targets the `astro-staging` wrangler env on the new account                   |
 | `deploy:kumo-docs-astro-staging` | `bash ci/versioning/deploy-kumo-docs-astro-staging.sh` | Deploys live to the `kumo-docs-astro` Worker on the new account (workers.dev, no custom domain) |
 
 To run locally, export credentials first:
@@ -278,17 +278,17 @@ If you don't need per-PR preview URLs in GitHub comments, the staging scripts �
 
 Five workflows run on every pull request:
 
-| Workflow | Trigger | What it does |
-|---|---|---|
-| `pullrequest.yml` | `pull_request`, push to `opencode/**` | Changeset validation, build, lint, typecheck, unit tests (kumo + kumo-astro Playwright) |
-| `preview.yml` | `pull_request`, push to `opencode/**` | `pkg-pr-new` installable preview for both packages, docs site preview deploy, visual regression |
-| `preview-deploy.yml` | `workflow_run` (after Preview) | Fork-safe docs deploy — uses secrets unavailable to fork PRs |
-| `release.yml` | push to `main` | Changesets version PR or npm publish for both packages |
-| `reviewer.yml` | PR review comment `/review` | AI code review via `ask-bonk` |
+| Workflow             | Trigger                               | What it does                                                                                    |
+| -------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `pullrequest.yml`    | `pull_request`, push to `opencode/**` | Changeset validation, build, lint, typecheck, unit tests (kumo + kumo-astro Playwright)         |
+| `preview.yml`        | `pull_request`, push to `opencode/**` | `pkg-pr-new` installable preview for both packages, docs site preview deploy, visual regression |
+| `preview-deploy.yml` | `workflow_run` (after Preview)        | Fork-safe docs deploy — uses secrets unavailable to fork PRs                                    |
+| `release.yml`        | push to `main`                        | Changesets version PR or npm publish for both packages                                          |
+| `reviewer.yml`       | PR review comment `/review`           | AI code review via `ask-bonk`                                                                   |
 
 #### Changesets
 
-Both `@cloudflare/kumo` and `@cloudflare/kumo-astro` require a changeset on every PR that modifies their source. The pre-push hook (`lefthook`) and CI enforce this automatically.
+Both `@cloudflare/kumo` and `@cloudflare/kumo-astro` require a changeset on every PR that modifies their source. The pre-push hook (`.vite-hooks/pre-push`) and CI enforce this automatically.
 
 ```bash
 pnpm changeset   # follow prompts — select the package(s) you changed
@@ -321,7 +321,7 @@ pnpm build
   1. sync:maybe          → Syncs design tokens to Figma REST API (only if FIGMA_TOKEN set)
   2. build:data          → Generates theme-data.json, loader-data.json, phosphor-icons.json,
                            figma-variables.json into src/generated/
-  3. build:plugin        → esbuild bundles src/code.ts → src/code.js (IIFE, ES2017)
+  3. build:plugin        → vp pack bundles src/code.ts → src/code.js (IIFE, ES2017)
 ```
 
 **Token sync** (`scripts/sync-tokens-to-figma.ts`) pushes design tokens into a Figma Variables collection via the REST API. Configure in `packages/kumo-figma/scripts/.env`:
@@ -371,27 +371,27 @@ The `packages/kumo-screenshot-worker` package is a Cloudflare Worker that provid
 
 **Setup — Worker secrets (`wrangler secret put`):**
 
-| Secret | What it's for | How to get it |
-|---|---|---|
+| Secret    | What it's for                                    | How to get it                              |
+| --------- | ------------------------------------------------ | ------------------------------------------ |
 | `API_KEY` | Authenticates all calls to the screenshot Worker | `openssl rand -hex 32` — generate yourself |
 
 For local dev, copy `.dev.vars.example` → `.dev.vars` inside `packages/kumo-screenshot-worker/` and set the key there.
 
 **Setup — GitHub Actions secrets (repo Settings → Secrets → Actions):**
 
-| Secret | What it's for | How to get it |
-|---|---|---|
-| `SCREENSHOT_API_KEY` | Same value as `API_KEY` above — injected into CI to call the Worker | Copy the same string you put in the Worker |
-| `CLOUDFLARE_API_TOKEN` | `wrangler` auth for deploying the docs preview (required for the "after" URL) | Cloudflare dashboard → My Profile → API Tokens → "Edit Cloudflare Workers" template |
-| `CLOUDFLARE_ACCOUNT_ID` | Tells wrangler which account to target | Cloudflare dashboard → right sidebar "Account ID" |
-| `GITHUB_TOKEN` | Posts/updates the VR report as a PR comment | Auto-injected by Actions — no setup needed |
+| Secret                  | What it's for                                                                 | How to get it                                                                       |
+| ----------------------- | ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `SCREENSHOT_API_KEY`    | Same value as `API_KEY` above — injected into CI to call the Worker           | Copy the same string you put in the Worker                                          |
+| `CLOUDFLARE_API_TOKEN`  | `wrangler` auth for deploying the docs preview (required for the "after" URL) | Cloudflare dashboard → My Profile → API Tokens → "Edit Cloudflare Workers" template |
+| `CLOUDFLARE_ACCOUNT_ID` | Tells wrangler which account to target                                        | Cloudflare dashboard → right sidebar "Account ID"                                   |
+| `GITHUB_TOKEN`          | Posts/updates the VR report as a PR comment                                   | Auto-injected by Actions — no setup needed                                          |
 
 **Setup — Cloudflare infrastructure:**
 
-| Resource | What it's for | How to provision |
-|---|---|---|
-| Browser Rendering binding (`BROWSER`) | Puppeteer connects to this for headless Chromium | Cloudflare dashboard → Worker → Settings → enable Browser Rendering |
-| R2 bucket (`kumo-visual-regression`) | Stores before/after/diff PNGs; serves them in PR comments | `wrangler r2 bucket create kumo-visual-regression` |
+| Resource                              | What it's for                                             | How to provision                                                    |
+| ------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------- |
+| Browser Rendering binding (`BROWSER`) | Puppeteer connects to this for headless Chromium          | Cloudflare dashboard → Worker → Settings → enable Browser Rendering |
+| R2 bucket (`kumo-visual-regression`)  | Stores before/after/diff PNGs; serves them in PR comments | `wrangler r2 bucket create kumo-visual-regression`                  |
 
 > **Note:** `API_KEY` and `SCREENSHOT_API_KEY` are the same secret stored in two places. If you rotate one, rotate both.
 

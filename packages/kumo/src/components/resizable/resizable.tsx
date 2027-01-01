@@ -3,8 +3,14 @@ import { cn } from "../../utils/cn";
 
 export const KUMO_RESIZABLE_VARIANTS = {
   direction: {
-    horizontal: { classes: "flex-row", description: "Panels split horizontally (side by side)" },
-    vertical: { classes: "flex-col", description: "Panels split vertically (stacked)" },
+    horizontal: {
+      classes: "flex-row",
+      description: "Panels split horizontally (side by side)",
+    },
+    vertical: {
+      classes: "flex-col",
+      description: "Panels split vertically (stacked)",
+    },
   },
   handleVariant: {
     default: {
@@ -23,8 +29,10 @@ export const KUMO_RESIZABLE_DEFAULT_VARIANTS = {
   handleVariant: "default",
 } as const;
 
-export type KumoResizableDirection = keyof typeof KUMO_RESIZABLE_VARIANTS.direction;
-export type KumoResizableHandleVariant = keyof typeof KUMO_RESIZABLE_VARIANTS.handleVariant;
+export type KumoResizableDirection =
+  keyof typeof KUMO_RESIZABLE_VARIANTS.direction;
+export type KumoResizableHandleVariant =
+  keyof typeof KUMO_RESIZABLE_VARIANTS.handleVariant;
 
 interface ResizableContextValue {
   direction: KumoResizableDirection;
@@ -53,7 +61,8 @@ export interface ResizableProps extends React.HTMLAttributes<HTMLDivElement> {
 const ResizableRoot = React.forwardRef<HTMLDivElement, ResizableProps>(
   ({ direction = "horizontal", className, children, ...props }, ref) => {
     const internalRef = useRef<HTMLDivElement>(null);
-    const containerRef = (ref as React.RefObject<HTMLDivElement | null>) ?? internalRef;
+    const containerRef =
+      (ref as React.RefObject<HTMLDivElement | null>) ?? internalRef;
 
     return (
       <ResizableContext.Provider value={{ direction, containerRef }}>
@@ -87,7 +96,10 @@ export interface ResizablePanelProps extends React.HTMLAttributes<HTMLDivElement
 }
 
 const ResizablePanel = React.forwardRef<HTMLDivElement, ResizablePanelProps>(
-  ({ defaultSize = 50, minSize = 10, className, children, style, ...props }, ref) => {
+  (
+    { defaultSize = 50, minSize = 10, className, children, style, ...props },
+    ref,
+  ) => {
     const { direction } = useContext(ResizableContext);
 
     return (
@@ -163,8 +175,11 @@ const ResizableHandle = React.forwardRef<HTMLDivElement, ResizableHandleProps>(
           if (!container || !prevPanel || !nextPanel) return;
 
           const delta =
-            (isHorizontal ? moveEvent.clientX : moveEvent.clientY) - startPos.current;
-          const totalSize = isHorizontal ? container.offsetWidth : container.offsetHeight;
+            (isHorizontal ? moveEvent.clientX : moveEvent.clientY) -
+            startPos.current;
+          const totalSize = isHorizontal
+            ? container.offsetWidth
+            : container.offsetHeight;
 
           const newPrevSize = Math.max(
             10,
@@ -192,14 +207,20 @@ const ResizableHandle = React.forwardRef<HTMLDivElement, ResizableHandleProps>(
     );
 
     return (
+      // oxlint-disable-next-line jsx-a11y-js/no-noninteractive-element-interactions -- a window splitter is an interactive separator
       <div
         ref={(node) => {
-          (handleRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
+          (handleRef as React.MutableRefObject<HTMLDivElement | null>).current =
+            node;
           if (typeof ref === "function") ref(node);
-          else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
+          else if (ref)
+            (ref as React.MutableRefObject<HTMLDivElement | null>).current =
+              node;
         }}
+        // oxlint-disable-next-line jsx-a11y/prefer-tag-over-role -- an `<hr>` cannot contain the handle
         role="separator"
         aria-orientation={isHorizontal ? "vertical" : "horizontal"}
+        // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a window splitter is a focusable separator
         tabIndex={0}
         data-panel-handle=""
         className={cn(
@@ -219,12 +240,15 @@ const ResizableHandle = React.forwardRef<HTMLDivElement, ResizableHandleProps>(
           <div
             className={cn(
               "z-10 flex items-center justify-center rounded-full bg-kumo-line",
-              isHorizontal ? "h-6 w-3 flex-col gap-0.5" : "h-3 w-6 flex-row gap-0.5",
+              isHorizontal
+                ? "h-6 w-3 flex-col gap-0.5"
+                : "h-3 w-6 flex-row gap-0.5",
             )}
           >
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
+                // oxlint-disable-next-line kumo/no-primitive-colors -- FIXME: `kumo-subtle` is only a text token, so the dots have no color
                 className={cn(
                   "rounded-full bg-kumo-subtle/60",
                   isHorizontal ? "h-0.5 w-1" : "h-1 w-0.5",

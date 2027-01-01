@@ -42,7 +42,10 @@ test.describe("Badge", () => {
   });
 
   test("renders primary badge with correct text", async ({ page }) => {
-    const badge = section(page, "badge").locator("span").filter({ hasText: "Primary" }).first();
+    const badge = section(page, "badge")
+      .locator("span")
+      .filter({ hasText: "Primary" })
+      .first();
     await expect(badge).toBeVisible();
   });
 
@@ -67,7 +70,9 @@ test.describe("Text", () => {
   });
 
   test("renders mono text in a span", async ({ page }) => {
-    const mono = section(page, "text").locator("span").filter({ hasText: /console\.log/ });
+    const mono = section(page, "text")
+      .locator("span")
+      .filter({ hasText: /console\.log/ });
     await expect(mono).toBeVisible();
   });
 });
@@ -80,7 +85,9 @@ test.describe("Label", () => {
   });
 
   test("label with showOptional includes (optional) text", async ({ page }) => {
-    const optionalLabel = section(page, "label").locator("label", { hasText: "(optional)" });
+    const optionalLabel = section(page, "label").locator("label", {
+      hasText: "(optional)",
+    });
     await expect(optionalLabel).toBeVisible();
   });
 
@@ -108,7 +115,9 @@ test.describe("Empty", () => {
   test.beforeEach(({ page }) => page.goto("/"));
 
   test("renders title heading", async ({ page }) => {
-    const heading = section(page, "empty").getByRole("heading", { name: "No results found" });
+    const heading = section(page, "empty").getByRole("heading", {
+      name: "No results found",
+    });
     await expect(heading).toBeVisible();
   });
 
@@ -118,9 +127,13 @@ test.describe("Empty", () => {
   });
 
   test("renders command line with copy button", async ({ page }) => {
-    const cmd = section(page, "empty").locator("span").filter({ hasText: "@cloudflare/kumo" });
+    const cmd = section(page, "empty")
+      .locator("span")
+      .filter({ hasText: "@cloudflare/kumo" });
     await expect(cmd).toBeVisible();
-    const copyBtn = section(page, "empty").locator("button[aria-label='Copy command']");
+    const copyBtn = section(page, "empty").locator(
+      "button[aria-label='Copy command']",
+    );
     await expect(copyBtn).toBeVisible();
   });
 });
@@ -143,13 +156,24 @@ test.describe("LayerCard", () => {
   test.beforeEach(({ page }) => page.goto("/"));
 
   test("renders simple card", async ({ page }) => {
-    const card = section(page, "layer-card").locator("div").filter({ hasText: "Simple surface" }).first();
+    const card = section(page, "layer-card")
+      .locator("div")
+      .filter({ hasText: "Simple surface" })
+      .first();
     await expect(card).toBeVisible();
   });
 
-  test("renders layered card with secondary and primary sections", async ({ page }) => {
-    const secondary = section(page, "layer-card").locator("div").filter({ hasText: "Next Steps" }).first();
-    const primary = section(page, "layer-card").locator("div").filter({ hasText: "Get started" }).first();
+  test("renders layered card with secondary and primary sections", async ({
+    page,
+  }) => {
+    const secondary = section(page, "layer-card")
+      .locator("div")
+      .filter({ hasText: "Next Steps" })
+      .first();
+    const primary = section(page, "layer-card")
+      .locator("div")
+      .filter({ hasText: "Get started" })
+      .first();
     await expect(secondary).toBeVisible();
     await expect(primary).toBeVisible();
   });
@@ -164,7 +188,9 @@ test.describe("CloudflareLogo", () => {
   });
 
   test("logos have accessible aria-label", async ({ page }) => {
-    const first = section(page, "cloudflare-logo").locator("svg[role='img']").first();
+    const first = section(page, "cloudflare-logo")
+      .locator("svg[role='img']")
+      .first();
     await expect(first).toHaveAttribute("aria-label", "Cloudflare logo");
   });
 });
@@ -183,22 +209,30 @@ test.describe("Button", () => {
   });
 
   test("primary button is visible", async ({ page }) => {
-    const btn = section(page, "button").locator("button", { hasText: "Primary" });
+    const btn = section(page, "button").locator("button", {
+      hasText: "Primary",
+    });
     await expect(btn).toBeVisible();
   });
 
   test("disabled button has disabled attribute", async ({ page }) => {
-    const btn = section(page, "button").locator("button", { hasText: "Disabled" });
+    const btn = section(page, "button").locator("button", {
+      hasText: "Disabled",
+    });
     await expect(btn).toBeDisabled();
   });
 
   test("loading button is disabled", async ({ page }) => {
-    const btn = section(page, "button").locator("button", { hasText: "Loading" });
+    const btn = section(page, "button").locator("button", {
+      hasText: "Loading",
+    });
     await expect(btn).toBeDisabled();
   });
 
   test("square icon button has aria-label", async ({ page }) => {
-    const btn = section(page, "button").locator("button[aria-label='Square icon button']");
+    const btn = section(page, "button").locator(
+      "button[aria-label='Square icon button']",
+    );
     await expect(btn).toBeVisible();
   });
 });
@@ -212,7 +246,9 @@ test.describe("LinkButton", () => {
   });
 
   test("external link has target=_blank and rel=noopener", async ({ page }) => {
-    const external = section(page, "link-button").locator("a", { hasText: "External" });
+    const external = section(page, "link-button").locator("a", {
+      hasText: "External",
+    });
     await expect(external).toHaveAttribute("target", "_blank");
     await expect(external).toHaveAttribute("rel", "noopener noreferrer");
   });
@@ -255,19 +291,28 @@ test.describe("Banner", () => {
   });
 
   test("informational banner has correct title", async ({ page }) => {
-    const banner = section(page, "banner").locator("[role='alert']").filter({ hasText: "Informational" }).first();
+    const banner = section(page, "banner")
+      .locator("[role='alert']")
+      .filter({ hasText: "Informational" })
+      .first();
     await expect(banner).toBeVisible();
   });
 
   test("dismissible banner has dismiss button", async ({ page }) => {
-    const dismissBtn = section(page, "banner").locator("button[aria-label='Dismiss']");
+    const dismissBtn = section(page, "banner").locator(
+      "button[aria-label='Dismiss']",
+    );
     await expect(dismissBtn).toBeVisible();
   });
 
   test("dismissible banner hides when dismissed", async ({ page }) => {
     const bannerSection = section(page, "banner");
-    const dismissibleBanner = bannerSection.locator("[role='alert']").filter({ hasText: "Dismissible banner" });
-    const dismissBtn = dismissibleBanner.locator("button[aria-label='Dismiss']");
+    const dismissibleBanner = bannerSection
+      .locator("[role='alert']")
+      .filter({ hasText: "Dismissible banner" });
+    const dismissBtn = dismissibleBanner.locator(
+      "button[aria-label='Dismiss']",
+    );
 
     await expect(dismissibleBanner).toBeVisible();
     await dismissBtn.click();
@@ -284,7 +329,9 @@ test.describe("Meter", () => {
   });
 
   test("meter shows label text", async ({ page }) => {
-    const label = section(page, "meter").locator("span").filter({ hasText: "Storage used" });
+    const label = section(page, "meter")
+      .locator("span")
+      .filter({ hasText: "Storage used" });
     await expect(label).toBeVisible();
   });
 
@@ -301,7 +348,9 @@ test.describe("Breadcrumbs", () => {
   test.beforeEach(({ page }) => page.goto("/"));
 
   test("renders nav with aria-label=breadcrumb", async ({ page }) => {
-    const nav = section(page, "breadcrumbs").locator("nav[aria-label='breadcrumb']");
+    const nav = section(page, "breadcrumbs").locator(
+      "nav[aria-label='breadcrumb']",
+    );
     await expect(nav).toBeVisible();
   });
 
@@ -311,12 +360,16 @@ test.describe("Breadcrumbs", () => {
   });
 
   test("current page has aria-current=page", async ({ page }) => {
-    const current = section(page, "breadcrumbs").locator("[aria-current='page']");
+    const current = section(page, "breadcrumbs").locator(
+      "[aria-current='page']",
+    );
     await expect(current).toContainText("Current Page");
   });
 
   test("separators are aria-hidden", async ({ page }) => {
-    const separators = section(page, "breadcrumbs").locator("[aria-hidden='true']");
+    const separators = section(page, "breadcrumbs").locator(
+      "[aria-hidden='true']",
+    );
     await expect(separators).toHaveCount(2);
   });
 });
@@ -325,12 +378,16 @@ test.describe("TableOfContents", () => {
   test.beforeEach(({ page }) => page.goto("/"));
 
   test("renders nav with aria-label", async ({ page }) => {
-    const nav = section(page, "table-of-contents").locator("nav[aria-label='Table of contents']");
+    const nav = section(page, "table-of-contents").locator(
+      "nav[aria-label='Table of contents']",
+    );
     await expect(nav).toBeVisible();
   });
 
   test("renders title", async ({ page }) => {
-    const title = section(page, "table-of-contents").locator("p").filter({ hasText: "On this page" });
+    const title = section(page, "table-of-contents")
+      .locator("p")
+      .filter({ hasText: "On this page" });
     await expect(title).toBeVisible();
   });
 
@@ -340,7 +397,9 @@ test.describe("TableOfContents", () => {
   });
 
   test("active item has aria-current=true", async ({ page }) => {
-    const active = section(page, "table-of-contents").locator("[aria-current='true']");
+    const active = section(page, "table-of-contents").locator(
+      "[aria-current='true']",
+    );
     await expect(active).toContainText("Introduction");
   });
 });
@@ -367,7 +426,9 @@ test.describe("Table", () => {
   });
 
   test("first row contains correct worker name", async ({ page }) => {
-    const firstCell = section(page, "table").locator("tbody tr:first-child td").first();
+    const firstCell = section(page, "table")
+      .locator("tbody tr:first-child td")
+      .first();
     await expect(firstCell).toContainText("worker-a");
   });
 
@@ -392,25 +453,37 @@ test.describe("Switch", () => {
   });
 
   test("unchecked switch has aria-checked=false", async ({ page }) => {
-    const first = section(page, "switch").locator("button[role='switch']").first();
+    const first = section(page, "switch")
+      .locator("button[role='switch']")
+      .first();
     await expect(first).toHaveAttribute("aria-checked", "false");
   });
 
   test("defaultChecked switch has aria-checked=true", async ({ page }) => {
     // Second switch has defaultChecked={true}
-    const second = section(page, "switch").locator("button[role='switch']").nth(1);
+    const second = section(page, "switch")
+      .locator("button[role='switch']")
+      .nth(1);
     await expect(second).toHaveAttribute("aria-checked", "true");
   });
 
-  test("clicking unchecked switch toggles aria-checked to true", async ({ page }) => {
-    const first = section(page, "switch").locator("button[role='switch']").first();
+  test("clicking unchecked switch toggles aria-checked to true", async ({
+    page,
+  }) => {
+    const first = section(page, "switch")
+      .locator("button[role='switch']")
+      .first();
     await expect(first).toHaveAttribute("aria-checked", "false");
     await first.click();
     await expect(first).toHaveAttribute("aria-checked", "true");
   });
 
-  test("clicking checked switch toggles aria-checked to false", async ({ page }) => {
-    const second = section(page, "switch").locator("button[role='switch']").nth(1);
+  test("clicking checked switch toggles aria-checked to false", async ({
+    page,
+  }) => {
+    const second = section(page, "switch")
+      .locator("button[role='switch']")
+      .nth(1);
     await expect(second).toHaveAttribute("aria-checked", "true");
     await second.click();
     await expect(second).toHaveAttribute("aria-checked", "false");
@@ -418,8 +491,12 @@ test.describe("Switch", () => {
 
   test("disabled switches have disabled attribute", async ({ page }) => {
     // Third switch is disabled off, fourth is disabled on
-    const disabledOff = section(page, "switch").locator("button[role='switch']").nth(2);
-    const disabledOn = section(page, "switch").locator("button[role='switch']").nth(3);
+    const disabledOff = section(page, "switch")
+      .locator("button[role='switch']")
+      .nth(2);
+    const disabledOn = section(page, "switch")
+      .locator("button[role='switch']")
+      .nth(3);
     await expect(disabledOff).toBeDisabled();
     await expect(disabledOn).toBeDisabled();
   });
@@ -437,22 +514,30 @@ test.describe("Checkbox", () => {
   test.beforeEach(({ page }) => page.goto("/"));
 
   test("renders 5 checkboxes", async ({ page }) => {
-    const checkboxes = section(page, "checkbox").locator("input[type='checkbox']");
+    const checkboxes = section(page, "checkbox").locator(
+      "input[type='checkbox']",
+    );
     await expect(checkboxes).toHaveCount(5);
   });
 
   test("first checkbox is unchecked by default", async ({ page }) => {
-    const first = section(page, "checkbox").locator("input[type='checkbox']").first();
+    const first = section(page, "checkbox")
+      .locator("input[type='checkbox']")
+      .first();
     await expect(first).not.toBeChecked();
   });
 
   test("'Remember me' checkbox starts checked", async ({ page }) => {
-    const remember = section(page, "checkbox").locator("input[name='remember']");
+    const remember = section(page, "checkbox").locator(
+      "input[name='remember']",
+    );
     await expect(remember).toBeChecked();
   });
 
   test("disabled checkbox has disabled attribute", async ({ page }) => {
-    const disabled = section(page, "checkbox").locator("input[name='disabled-check']");
+    const disabled = section(page, "checkbox").locator(
+      "input[name='disabled-check']",
+    );
     await expect(disabled).toBeDisabled();
   });
 
@@ -464,14 +549,18 @@ test.describe("Checkbox", () => {
   });
 
   test("clicking checked checkbox unchecks it", async ({ page }) => {
-    const remember = section(page, "checkbox").locator("input[name='remember']");
+    const remember = section(page, "checkbox").locator(
+      "input[name='remember']",
+    );
     await expect(remember).toBeChecked();
     await remember.click();
     await expect(remember).not.toBeChecked();
   });
 
   test("all checkboxes are visible", async ({ page }) => {
-    const checkboxes = section(page, "checkbox").locator("input[type='checkbox']");
+    const checkboxes = section(page, "checkbox").locator(
+      "input[type='checkbox']",
+    );
     const count = await checkboxes.count();
     for (let i = 0; i < count; i++) {
       await expect(checkboxes.nth(i)).toBeVisible();
@@ -483,24 +572,34 @@ test.describe("Collapsible", () => {
   test.beforeEach(({ page }) => page.goto("/"));
 
   test("renders collapsible triggers", async ({ page }) => {
-    const triggers = section(page, "collapsible").locator("[data-kumo-collapsible-trigger]");
+    const triggers = section(page, "collapsible").locator(
+      "[data-kumo-collapsible-trigger]",
+    );
     await expect(triggers).toHaveCount(2);
   });
 
   test("first trigger is visible and starts collapsed", async ({ page }) => {
-    const trigger = section(page, "collapsible").locator("[data-kumo-collapsible-trigger]").first();
+    const trigger = section(page, "collapsible")
+      .locator("[data-kumo-collapsible-trigger]")
+      .first();
     await expect(trigger).toBeVisible();
     await expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 
   test("first panel starts hidden", async ({ page }) => {
-    const panel = section(page, "collapsible").locator("[data-kumo-collapsible-panel]").first();
+    const panel = section(page, "collapsible")
+      .locator("[data-kumo-collapsible-panel]")
+      .first();
     await expect(panel).toBeHidden();
   });
 
   test("clicking first trigger makes panel visible", async ({ page }) => {
-    const trigger = section(page, "collapsible").locator("[data-kumo-collapsible-trigger]").first();
-    const panel = section(page, "collapsible").locator("[data-kumo-collapsible-panel]").first();
+    const trigger = section(page, "collapsible")
+      .locator("[data-kumo-collapsible-trigger]")
+      .first();
+    const panel = section(page, "collapsible")
+      .locator("[data-kumo-collapsible-panel]")
+      .first();
 
     await trigger.click();
     await expect(panel).toBeVisible();
@@ -508,8 +607,12 @@ test.describe("Collapsible", () => {
   });
 
   test("clicking open trigger collapses panel again", async ({ page }) => {
-    const trigger = section(page, "collapsible").locator("[data-kumo-collapsible-trigger]").first();
-    const panel = section(page, "collapsible").locator("[data-kumo-collapsible-panel]").first();
+    const trigger = section(page, "collapsible")
+      .locator("[data-kumo-collapsible-trigger]")
+      .first();
+    const panel = section(page, "collapsible")
+      .locator("[data-kumo-collapsible-panel]")
+      .first();
 
     await trigger.click();
     await expect(panel).toBeVisible();
@@ -519,14 +622,20 @@ test.describe("Collapsible", () => {
   });
 
   test("second collapsible starts open (defaultOpen)", async ({ page }) => {
-    const trigger = section(page, "collapsible").locator("[data-kumo-collapsible-trigger]").nth(1);
-    const panel = section(page, "collapsible").locator("[data-kumo-collapsible-panel]").nth(1);
+    const trigger = section(page, "collapsible")
+      .locator("[data-kumo-collapsible-trigger]")
+      .nth(1);
+    const panel = section(page, "collapsible")
+      .locator("[data-kumo-collapsible-panel]")
+      .nth(1);
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
     await expect(panel).toBeVisible();
   });
 
   test("first trigger contains correct text", async ({ page }) => {
-    const trigger = section(page, "collapsible").locator("[data-kumo-collapsible-trigger]").first();
+    const trigger = section(page, "collapsible")
+      .locator("[data-kumo-collapsible-trigger]")
+      .first();
     await expect(trigger).toContainText("What is Kumo?");
   });
 });
@@ -540,24 +649,35 @@ test.describe("RadioGroup", () => {
   });
 
   test("first fieldset has correct legend text", async ({ page }) => {
-    const legend = section(page, "radio-group").locator("fieldset").first().locator("legend");
+    const legend = section(page, "radio-group")
+      .locator("fieldset")
+      .first()
+      .locator("legend");
     await expect(legend).toContainText("Notification preference");
   });
 
   test("first radio group has 3 radio inputs", async ({ page }) => {
-    const radios = section(page, "radio-group").locator("fieldset").first().locator("input[type='radio']");
+    const radios = section(page, "radio-group")
+      .locator("fieldset")
+      .first()
+      .locator("input[type='radio']");
     await expect(radios).toHaveCount(3);
   });
 
   test("notification radios have correct values", async ({ page }) => {
-    const firstFieldset = section(page, "radio-group").locator("fieldset").first();
+    const firstFieldset = section(page, "radio-group")
+      .locator("fieldset")
+      .first();
     await expect(firstFieldset.locator("input[value='email']")).toBeVisible();
     await expect(firstFieldset.locator("input[value='sms']")).toBeVisible();
     await expect(firstFieldset.locator("input[value='push']")).toBeVisible();
   });
 
   test("no notification radio is pre-selected by default", async ({ page }) => {
-    const radios = section(page, "radio-group").locator("fieldset").first().locator("input[type='radio']");
+    const radios = section(page, "radio-group")
+      .locator("fieldset")
+      .first()
+      .locator("input[type='radio']");
     const count = await radios.count();
     for (let i = 0; i < count; i++) {
       await expect(radios.nth(i)).not.toBeChecked();
@@ -565,13 +685,20 @@ test.describe("RadioGroup", () => {
   });
 
   test("clicking a radio selects it", async ({ page }) => {
-    const emailRadio = section(page, "radio-group").locator("fieldset").first().locator("input[value='email']");
+    const emailRadio = section(page, "radio-group")
+      .locator("fieldset")
+      .first()
+      .locator("input[value='email']");
     await emailRadio.click();
     await expect(emailRadio).toBeChecked();
   });
 
-  test("selecting a radio deselects others in the same group", async ({ page }) => {
-    const firstFieldset = section(page, "radio-group").locator("fieldset").first();
+  test("selecting a radio deselects others in the same group", async ({
+    page,
+  }) => {
+    const firstFieldset = section(page, "radio-group")
+      .locator("fieldset")
+      .first();
     const emailRadio = firstFieldset.locator("input[value='email']");
     const smsRadio = firstFieldset.locator("input[value='sms']");
 
@@ -584,17 +711,26 @@ test.describe("RadioGroup", () => {
   });
 
   test("card appearance radio group has 2 radios", async ({ page }) => {
-    const radios = section(page, "radio-group").locator("fieldset").nth(1).locator("input[type='radio']");
+    const radios = section(page, "radio-group")
+      .locator("fieldset")
+      .nth(1)
+      .locator("input[type='radio']");
     await expect(radios).toHaveCount(2);
   });
 
   test("'Free' plan radio is pre-checked", async ({ page }) => {
-    const freeRadio = section(page, "radio-group").locator("fieldset").nth(1).locator("input[value='free']");
+    const freeRadio = section(page, "radio-group")
+      .locator("fieldset")
+      .nth(1)
+      .locator("input[value='free']");
     await expect(freeRadio).toBeChecked();
   });
 
   test("second fieldset has correct legend text", async ({ page }) => {
-    const legend = section(page, "radio-group").locator("fieldset").nth(1).locator("legend");
+    const legend = section(page, "radio-group")
+      .locator("fieldset")
+      .nth(1)
+      .locator("legend");
     await expect(legend).toContainText("Plan");
   });
 });

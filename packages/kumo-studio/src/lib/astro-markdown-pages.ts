@@ -1,7 +1,6 @@
 import type { AstroIntegration } from "astro";
-import { readFile, writeFile } from "fs/promises";
+import { glob, readFile, writeFile } from "fs/promises";
 import path, { join } from "path";
-import { glob } from "fs/promises";
 import { htmlToMarkdown } from "./html-to-markdown.js";
 
 /**

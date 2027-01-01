@@ -81,7 +81,11 @@ export function createPopoverAnchor(
   }
 
   async function updatePosition(): Promise<void> {
-    const { x, y, placement: actualPlacement } = await computePosition(referenceEl, floatingEl, {
+    const {
+      x,
+      y,
+      placement: actualPlacement,
+    } = await computePosition(referenceEl, floatingEl, {
       placement: options.placement ?? "bottom",
       middleware: buildMiddleware(),
     });

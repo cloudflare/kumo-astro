@@ -6,6 +6,7 @@
 ## React API
 
 Same shape as `Input` plus:
+
 - `size`, `variant`, `label`, `labelTooltip`, `description`, `error` (Field integration)
 - All standard HTML input attributes (`alt`, `autoComplete`, `checked`, `disabled`, `height`, `list`, `name`, `placeholder`, `readOnly`, `required`, `width`, etc.)
 
@@ -16,6 +17,7 @@ Not implemented. A password-style input with a show/hide toggle.
 ## Recommendation
 
 Should be a small component:
+
 1. Copy `Input.astro` as a starting point.
 2. Default `type="password"`.
 3. Add a `<button>` inside the field that toggles `type` between `password` and `text` via inline script.

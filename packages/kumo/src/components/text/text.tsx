@@ -128,8 +128,16 @@ export function textVariants({
   size = KUMO_TEXT_DEFAULT_VARIANTS.size,
 }: KumoTextVariantsProps = {}) {
   return cn(
-    resolveVariant(KUMO_TEXT_VARIANTS.variant, variant, KUMO_TEXT_DEFAULT_VARIANTS.variant).classes,
-    resolveVariant(KUMO_TEXT_VARIANTS.size, size, KUMO_TEXT_DEFAULT_VARIANTS.size).classes,
+    resolveVariant(
+      KUMO_TEXT_VARIANTS.variant,
+      variant,
+      KUMO_TEXT_DEFAULT_VARIANTS.variant,
+    ).classes,
+    resolveVariant(
+      KUMO_TEXT_VARIANTS.size,
+      size,
+      KUMO_TEXT_DEFAULT_VARIANTS.size,
+    ).classes,
   );
 }
 
@@ -301,6 +309,7 @@ function _Text<Variant extends TextVariant = "body">(
   // Heading variants no longer auto-select h1/h2/h3 to avoid coupling visual
   // presentation to semantic HTML. Use the `as` prop to set the appropriate
   // heading level for your document outline (e.g., as="h2").
+  // oxlint-disable-next-line react-hooks/rules-of-hooks -- `_Text` is a component; it is wrapped by `forwardRef`
   const Component = useMemo(() => {
     if (as) return as;
     if (["mono", "mono-secondary"].includes(variant)) return "span";
@@ -317,8 +326,18 @@ function _Text<Variant extends TextVariant = "body">(
       ref={ref as React.RefCallback<HTMLElement>}
       className={cn(
         "text-kumo-default",
-        resolveVariant(KUMO_TEXT_VARIANTS.variant, variant, KUMO_TEXT_DEFAULT_VARIANTS.variant).classes,
-        isCopy ? resolveVariant(KUMO_TEXT_VARIANTS.size, size, KUMO_TEXT_DEFAULT_VARIANTS.size).classes : "",
+        resolveVariant(
+          KUMO_TEXT_VARIANTS.variant,
+          variant,
+          KUMO_TEXT_DEFAULT_VARIANTS.variant,
+        ).classes,
+        isCopy
+          ? resolveVariant(
+              KUMO_TEXT_VARIANTS.size,
+              size,
+              KUMO_TEXT_DEFAULT_VARIANTS.size,
+            ).classes
+          : "",
         isCopy && bold ? "font-medium" : "",
         // Monospace fonts need to be 1pt smaller than body text to optically match
         isMono &&

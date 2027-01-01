@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { render, screen } from "@testing-library/react";
 import { Card, KUMO_CARD_VARIANTS, KUMO_CARD_DEFAULT_VARIANTS } from "./card";
 
@@ -27,12 +27,16 @@ describe("Card", () => {
 
   it("applies elevated variant classes", () => {
     const { container } = render(<Card variant="elevated">x</Card>);
-    expect((container.firstChild as HTMLElement).className).toContain("bg-kumo-elevated");
+    expect((container.firstChild as HTMLElement).className).toContain(
+      "bg-kumo-elevated",
+    );
   });
 
   it("applies ghost variant classes", () => {
     const { container } = render(<Card variant="ghost">x</Card>);
-    expect((container.firstChild as HTMLElement).className).toContain("bg-transparent");
+    expect((container.firstChild as HTMLElement).className).toContain(
+      "bg-transparent",
+    );
   });
 
   it("exports KUMO_CARD_VARIANTS with variant axis", () => {

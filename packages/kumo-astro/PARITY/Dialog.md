@@ -19,6 +19,7 @@ React composes `Dialog`, `Dialog.Trigger`, `Dialog.Title`, `Dialog.Description`,
 ## Astro API
 
 7 separate files:
+
 - `Dialog.astro` — `{ size, class }` (sizing wrapper)
 - `DialogRoot.astro` — `{ id, role: "dialog" | "alertdialog", class }` (the state container + script)
 - `DialogTrigger.astro`, `DialogClose.astro`, `DialogTitle.astro`, `DialogDescription.astro`, `DialogBackdrop.astro`
@@ -27,12 +28,12 @@ React composes `Dialog`, `Dialog.Trigger`, `Dialog.Title`, `Dialog.Description`,
 
 ## Divergences
 
-| Concern | Notes |
-|---|---|
-| Compound API | Astro uses separate `*.astro` files vs React's dot-namespace. Functionally equivalent but consumer import lists are noisier |
-| `container` prop | React allows portaling to a custom element. Astro uses the `portal` behavior — verify equivalent `container` / `target` prop is exposed |
-| `role="alertdialog"` | Astro `DialogRoot` exposes this; React does too (via Base UI). ✅ matches |
-| `size` | Same enum (`base/sm/lg/xl`) via `KumoDialogSize` ✅ |
+| Concern              | Notes                                                                                                                                   |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Compound API         | Astro uses separate `*.astro` files vs React's dot-namespace. Functionally equivalent but consumer import lists are noisier             |
+| `container` prop     | React allows portaling to a custom element. Astro uses the `portal` behavior — verify equivalent `container` / `target` prop is exposed |
+| `role="alertdialog"` | Astro `DialogRoot` exposes this; React does too (via Base UI). ✅ matches                                                               |
+| `size`               | Same enum (`base/sm/lg/xl`) via `KumoDialogSize` ✅                                                                                     |
 
 ## Behavior parity
 

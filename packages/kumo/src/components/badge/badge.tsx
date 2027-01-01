@@ -103,7 +103,11 @@ export function badgeVariants({
     // Base styles (exported as KUMO_BADGE_BASE_STYLES for Figma plugin)
     KUMO_BADGE_BASE_STYLES,
     // Apply variant styles from KUMO_BADGE_VARIANTS (fallback to primary if variant not found)
-    resolveVariant(KUMO_BADGE_VARIANTS.variant, variant, KUMO_BADGE_DEFAULT_VARIANTS.variant).classes,
+    resolveVariant(
+      KUMO_BADGE_VARIANTS.variant,
+      variant,
+      KUMO_BADGE_DEFAULT_VARIANTS.variant,
+    ).classes,
   );
 }
 

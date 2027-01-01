@@ -406,7 +406,10 @@ const SidebarRoot = forwardRef<HTMLElement, SidebarRootProps>(
       return (
         <DialogBase.Root open={openMobile} onOpenChange={setOpenMobile}>
           <DialogBase.Portal>
-            <DialogBase.Backdrop data-sidebar-backdrop="" className="fixed inset-0 bg-black/50 transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0" />
+            <DialogBase.Backdrop
+              data-sidebar-backdrop=""
+              className="fixed inset-0 bg-black/50 transition-opacity duration-200 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0"
+            />
             <DialogBase.Popup
               data-sidebar-popup=""
               className={cn(

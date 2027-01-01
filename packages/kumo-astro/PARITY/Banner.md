@@ -33,14 +33,14 @@
 
 ## Divergences
 
-| Prop | React | Astro | Notes |
-|---|---|---|---|
-| `icon` | `ReactNode` | — | **Gap.** Astro source comment mentions `<svg slot="icon">` — verify this is actually wired |
-| `description` | `ReactNode` | `string` | Astro narrowed to string; loses ability to embed inline links/markup |
-| `action` | `ReactNode` | — | **Gap.** No action slot |
-| `text` | `string` | — | **Gap.** Free-text alternative to `description` |
-| `dismissible` | — | `boolean` | ➕ Astro addition (with `id` for dismiss-script targeting) |
-| variants | `default/alert/error` | `KumoBannerVariant` | Should match — verify `KUMO_BANNER_VARIANTS` includes all three |
+| Prop          | React                 | Astro               | Notes                                                                                      |
+| ------------- | --------------------- | ------------------- | ------------------------------------------------------------------------------------------ |
+| `icon`        | `ReactNode`           | —                   | **Gap.** Astro source comment mentions `<svg slot="icon">` — verify this is actually wired |
+| `description` | `ReactNode`           | `string`            | Astro narrowed to string; loses ability to embed inline links/markup                       |
+| `action`      | `ReactNode`           | —                   | **Gap.** No action slot                                                                    |
+| `text`        | `string`              | —                   | **Gap.** Free-text alternative to `description`                                            |
+| `dismissible` | —                     | `boolean`           | ➕ Astro addition (with `id` for dismiss-script targeting)                                 |
+| variants      | `default/alert/error` | `KumoBannerVariant` | Should match — verify `KUMO_BANNER_VARIANTS` includes all three                            |
 
 ## Recommendation
 

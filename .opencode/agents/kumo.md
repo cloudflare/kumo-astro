@@ -23,12 +23,12 @@ The registry at `packages/kumo/ai/component-registry.json` is the source of trut
 
 Use only semantic tokens. Raw Tailwind colors fail lint.
 
-| Do                                      | Do Not                             |
-| --------------------------------------- | ---------------------------------- |
-| `bg-kumo-base`, `bg-kumo-elevated`      | `bg-gray-100`, `bg-slate-50`       |
-| `text-kumo-default`, `text-kumo-subtle` | `text-gray-900`, `text-gray-500`   |
-| `border-kumo-line`, `ring-kumo-hairline`    | `border-gray-200`, `ring-blue-500` |
-| `bg-kumo-brand`, `bg-kumo-danger`       | `bg-orange-500`, `bg-red-500`      |
+| Do                                       | Do Not                             |
+| ---------------------------------------- | ---------------------------------- |
+| `bg-kumo-base`, `bg-kumo-elevated`       | `bg-gray-100`, `bg-slate-50`       |
+| `text-kumo-default`, `text-kumo-subtle`  | `text-gray-900`, `text-gray-500`   |
+| `border-kumo-line`, `ring-kumo-hairline` | `border-gray-200`, `ring-blue-500` |
+| `bg-kumo-brand`, `bg-kumo-danger`        | `bg-orange-500`, `bg-red-500`      |
 
 Allowed exceptions: `bg-white`, `bg-black`, `text-white`, `text-black`, `transparent`.
 
@@ -117,7 +117,8 @@ The packages have cross-dependencies. Order matters:
 ```bash
 # Development
 pnpm dev                                    # Docs dev server (localhost:4321)
-pnpm lint                                   # oxlint + custom rules
+pnpm check                                  # Format, lint and types (vp check)
+pnpm lint                                   # vp lint (Oxlint) + custom rules
 pnpm typecheck                              # TypeScript check all packages
 
 # Component library
@@ -178,7 +179,7 @@ All constants must come from `shared.ts`. Hardcoded values fail drift detection.
 
 ## Custom Lint Rules
 
-The repo uses oxlint with 5 custom JS rules in `lint/` (shared) and `packages/kumo/lint/` (adds `no-deprecated-props`).
+The repo uses Oxlint (`vp lint`) with 5 custom JS rules in `packages/kumo/lint/`, configured in the root `vite.config.ts`.
 
 Key rules:
 

@@ -7,6 +7,7 @@ These three `.astro` components have no entry in `packages/kumo/ai/component-reg
 **File:** `LinkButton.astro`
 
 **Props:**
+
 ```ts
 {
   href: string;                          // required
@@ -29,6 +30,7 @@ These three `.astro` components have no entry in `packages/kumo/ai/component-reg
 **File:** `RefreshButton.astro`
 
 **Props:**
+
 ```ts
 {
   "aria-label"?: string;
@@ -52,6 +54,7 @@ These three `.astro` components have no entry in `packages/kumo/ai/component-reg
 **File:** `SkeletonLine.astro`
 
 **Props:**
+
 ```ts
 {
   class?: string;
@@ -68,6 +71,7 @@ These three `.astro` components have no entry in `packages/kumo/ai/component-reg
 **Rationale:** Loading skeleton with randomized width and shimmer animation. Useful for placeholder UI during data fetches.
 
 **Action item:** No React equivalent exists. React typically uses Suspense or library-specific skeletons. Either:
+
 1. Port to React for parity (likely small).
 2. Leave as Astro-only and note in docs that React consumers should use their own skeleton solution.
 

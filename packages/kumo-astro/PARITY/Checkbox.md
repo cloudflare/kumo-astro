@@ -26,13 +26,13 @@ Has `variant`, `checked`, `defaultChecked`, `disabled`, `label`, `name`, `value`
 
 ## Divergences
 
-| Prop | React | Astro |
-|---|---|---|
-| `indeterminate` | ✓ | **🔴 Missing** |
-| `labelTooltip` | ✓ | **🔴 Missing** (Tooltip deferred to Phase 4) |
-| `label` | `ReactNode` | `string` (narrower) |
-| `defaultChecked` | — | ➕ Astro addition (React uses Base UI controlled pattern instead) |
-| `value` | — | ➕ Form-submission value |
+| Prop             | React       | Astro                                                             |
+| ---------------- | ----------- | ----------------------------------------------------------------- |
+| `indeterminate`  | ✓           | **🔴 Missing**                                                    |
+| `labelTooltip`   | ✓           | **🔴 Missing** (Tooltip deferred to Phase 4)                      |
+| `label`          | `ReactNode` | `string` (narrower)                                               |
+| `defaultChecked` | —           | ➕ Astro addition (React uses Base UI controlled pattern instead) |
+| `value`          | —           | ➕ Form-submission value                                          |
 
 ## Recommendation
 

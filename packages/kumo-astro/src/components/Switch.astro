@@ -66,10 +66,12 @@ const squircleRadius =
 // Track colors — static class strings for Tailwind JIT compatibility.
 // Mirrors React Switch including `dark:` variants (the kumo `dark` variant is
 // triggered by `data-mode="dark"` on an ancestor, not OS prefers-color-scheme).
+/* oxlint-disable kumo/no-tailwind-dark-variant -- mirrors the React Switch track and thumb colors */
 const trackColorsDefault = "bg-neutral-200 dark:bg-neutral-700 ring-neutral-300 dark:ring-neutral-600";
 const trackColorsChecked = "bg-blue-500 dark:bg-blue-600 ring-blue-600 dark:ring-blue-500";
 const trackColorsNeutralDefault = "bg-neutral-150 dark:bg-kumo-base ring-kumo-hairline";
 const trackColorsNeutralChecked = "bg-neutral-500 dark:bg-kumo-base ring-neutral-600 dark:ring-neutral-700";
+/* oxlint-enable kumo/no-tailwind-dark-variant */
 
 const initialTrackColors = isNeutral
   ? initialChecked
@@ -79,10 +81,12 @@ const initialTrackColors = isNeutral
     ? trackColorsChecked
     : trackColorsDefault;
 
+/* oxlint-disable kumo/no-tailwind-dark-variant -- mirrors the React Switch track and thumb colors */
 const thumbColorsDefault = "bg-kumo-base dark:bg-neutral-850";
 const thumbColorsChecked = "bg-kumo-base dark:bg-blue-300";
 const thumbColorsNeutralDefault = "bg-kumo-base dark:bg-neutral-850";
 const thumbColorsNeutralChecked = "bg-kumo-base dark:bg-neutral-400";
+/* oxlint-enable kumo/no-tailwind-dark-variant */
 
 const initialThumbColors = isNeutral
   ? initialChecked
@@ -195,6 +199,7 @@ const inputId = `${uid}-input`;
 
   const TRACK_COLORS = {
     default: {
+      /* oxlint-disable kumo/no-tailwind-dark-variant -- mirrors the React Switch track and thumb colors */
       unchecked: "bg-neutral-200 dark:bg-neutral-700 ring-neutral-300 dark:ring-neutral-600",
       checked: "bg-blue-500 dark:bg-blue-600 ring-blue-600 dark:ring-blue-500",
     },
@@ -212,6 +217,7 @@ const inputId = `${uid}-input`;
     neutral: {
       unchecked: "bg-kumo-base dark:bg-neutral-850",
       checked: "bg-kumo-base dark:bg-neutral-400",
+      /* oxlint-enable kumo/no-tailwind-dark-variant */
     },
   } as const;
 

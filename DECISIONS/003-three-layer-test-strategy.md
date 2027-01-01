@@ -23,11 +23,11 @@ Testing Astro components is meaningfully different from testing React components
 
 Use three complementary layers, each catching a distinct class of failure:
 
-| Layer | Tool | When it runs | What it catches |
-|---|---|---|---|
-| 1 — Build validation | `astro build` (smoke fixture) | On demand / CI | Build-time import errors, missing exports, Astro compilation failures |
-| 2 — Type checking | `astro check` | On demand / CI pre-test | Invalid prop types, wrong slot usage, TypeScript errors in frontmatter |
-| 3 — Browser tests | Playwright | On demand / CI | Rendered HTML structure, accessible attributes, JS behavior, no runtime errors |
+| Layer                | Tool                          | When it runs            | What it catches                                                                |
+| -------------------- | ----------------------------- | ----------------------- | ------------------------------------------------------------------------------ |
+| 1 — Build validation | `astro build` (smoke fixture) | On demand / CI          | Build-time import errors, missing exports, Astro compilation failures          |
+| 2 — Type checking    | `astro check`                 | On demand / CI pre-test | Invalid prop types, wrong slot usage, TypeScript errors in frontmatter         |
+| 3 — Browser tests    | Playwright                    | On demand / CI          | Rendered HTML structure, accessible attributes, JS behavior, no runtime errors |
 
 Vitest is reserved for the vanilla-TS behavior modules in `src/lib/behaviors/` (Phase 3+), which have no Astro dependency and can run in `happy-dom`.
 
@@ -41,6 +41,7 @@ Vitest is reserved for the vanilla-TS behavior modules in `src/lib/behaviors/` (
 The smoke fixture (`tests/smoke/src/pages/index.astro`) imports every Phase 1 and Phase 2 component. A build failure here is binary: it either succeeds or surfaces a specific error with a file and line number.
 
 **What it uniquely catches:**
+
 - A component importing a symbol that doesn't exist in `@cloudflare/kumo` (caught by Rollup, not TS)
 - A CSS `@import` with a wrong relative path
 - An Astro compilation error that TS misses (e.g. invalid template syntax)
@@ -53,17 +54,20 @@ The smoke fixture (`tests/smoke/src/pages/index.astro`) imports every Phase 1 an
 **Implementation:** `astro check --root tests/smoke`
 
 `astro check` compiles `.astro` files through the Astro language server and reports TypeScript diagnostic errors. It validates:
+
 - Every prop passed to a component against its `Props` interface
 - Slot names and slot content types
 - TypeScript types in frontmatter `---` blocks
 
 **What it uniquely catches:**
+
 - Passing a wrong variant value: `<Badge variant="invalid" />` → TS error
 - Missing a required prop: `<Meter />` (missing required `label`) → TS error
 - Mistyped prop name: `<Button varaint="primary" />` → TS error on unknown prop
 - Type errors in frontmatter logic (e.g. wrong argument to a variant function)
 
 **What it does not catch:**
+
 - Runtime behavior (JS errors, wrong HTML structure)
 - CSS class application
 
@@ -77,6 +81,7 @@ The smoke fixture (`tests/smoke/src/pages/index.astro`) imports every Phase 1 an
 Playwright starts `astro dev` against the smoke fixture and runs assertions in a real Chromium browser. Each component section is wrapped in `<section data-testid="...">` for stable targeting.
 
 **What it uniquely catches:**
+
 - Components that compile but render wrong HTML (e.g. wrong element type, missing wrapper)
 - Missing or wrong accessible attributes (`aria-label`, `aria-current`, `role`, `for`)
 - Interactive `<script>` blocks that throw at runtime (page JS errors are collected and asserted to be empty)

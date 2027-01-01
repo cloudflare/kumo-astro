@@ -8,25 +8,28 @@ import Button from "@cloudflare/kumo-astro/components/button";
 import Link from "@cloudflare/kumo-astro/components/link";
 import CloudflareLogo from "@cloudflare/kumo-astro/components/cloudflare-logo";
 
+// Oxlint ends the frontmatter at the first run of three dashes, even in a string.
+const fence = "-".repeat(3);
+
 const installCode = `npm install @cloudflare/kumo-astro`;
 
-const usageCode = `---
+const usageCode = `${fence}
 // src/layouts/Layout.astro
 import Button from "@cloudflare/kumo-astro/components/button";
 import Link from "@cloudflare/kumo-astro/components/link";
 import CloudflareLogo from "@cloudflare/kumo-astro/components/cloudflare-logo";
 // ... see full source below
----
+${fence}
 
 <nav class="bg-kumo-base border-b border-kumo-hairline h-12 px-6 flex items-center justify-between">
   <!-- nav content here -->
 </nav>`;
 
-const sourceCode = `---
+const sourceCode = `${fence}
 import Button from "@cloudflare/kumo-astro/components/button";
 import Link from "@cloudflare/kumo-astro/components/link";
 import CloudflareLogo from "@cloudflare/kumo-astro/components/cloudflare-logo";
----
+${fence}
 
 <nav class="bg-kumo-base border-b border-kumo-hairline h-12 px-6 flex items-center justify-between">
   <div class="flex items-center gap-6">
@@ -48,10 +51,10 @@ import CloudflareLogo from "@cloudflare/kumo-astro/components/cloudflare-logo";
   Page content goes here
 </div>`;
 
-const activeStateCode = `---
+const activeStateCode = `${fence}
 import Button from "@cloudflare/kumo-astro/components/button";
 import CloudflareLogo from "@cloudflare/kumo-astro/components/cloudflare-logo";
----
+${fence}
 
 <nav class="bg-kumo-base border-b border-kumo-hairline h-12 px-6 flex items-center justify-between">
   <div class="flex items-center gap-6">
@@ -77,10 +80,10 @@ import CloudflareLogo from "@cloudflare/kumo-astro/components/cloudflare-logo";
   Page content goes here
 </div>`;
 
-const breadcrumbCode = `---
+const breadcrumbCode = `${fence}
 import Button from "@cloudflare/kumo-astro/components/button";
 import CloudflareLogo from "@cloudflare/kumo-astro/components/cloudflare-logo";
----
+${fence}
 
 <!-- Primary nav -->
 <nav class="bg-kumo-base border-b border-kumo-hairline h-12 px-6 flex items-center justify-between">

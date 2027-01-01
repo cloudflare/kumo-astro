@@ -1,15 +1,14 @@
 import { useState } from "react";
-import { Button, DropdownMenu } from "@cloudflare/kumo";
+import { Button, DropdownMenu, cn } from "@cloudflare/kumo";
 import {
   CopySimpleIcon,
   LinkSimpleIcon,
   FileMdIcon,
   CaretDownIcon,
   CheckIcon,
+  OpenAiLogo,
 } from "@phosphor-icons/react";
-import { OpenAiLogo } from "@phosphor-icons/react";
 import { ClaudeIcon } from "./icons/ClaudeIcon";
-import { cn } from "@cloudflare/kumo";
 
 interface CopyPageButtonProps {
   align?: "start" | "center" | "end";

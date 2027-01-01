@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "vite-plus/test";
 import { render } from "@testing-library/react";
 import {
   ScrollArea,
@@ -50,6 +50,8 @@ describe("ScrollArea", () => {
 
   it("merges custom className", () => {
     const { container } = render(<ScrollArea className="my-class" />);
-    expect((container.firstChild as HTMLElement).className).toContain("my-class");
+    expect((container.firstChild as HTMLElement).className).toContain(
+      "my-class",
+    );
   });
 });

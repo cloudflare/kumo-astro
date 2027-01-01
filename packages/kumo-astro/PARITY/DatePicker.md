@@ -6,15 +6,18 @@
 ## React API
 
 ### DatePicker
+
 ```ts
 {
   className: string;
   children: ReactNode;
 }
 ```
+
 (Thin wrapper — most behavior is in Base UI internals.)
 
 ### DateRangePicker
+
 ```ts
 {
   size?: "sm" | "base" | "lg";       // default: "base"

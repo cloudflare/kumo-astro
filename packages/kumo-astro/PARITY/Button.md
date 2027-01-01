@@ -28,11 +28,11 @@
 
 Matches except:
 
-| Prop | Status | Notes |
-|---|---|---|
-| `icon` | 🔴 Missing | React has dedicated `icon` slot — Astro relies on user putting icon in default slot |
-| `title` | ⚠️ Accepted but ignored | Source comment: _"When set, wraps the button in a Tooltip — deferred to Phase 4. Currently ignored."_ |
-| `name`, `value`, `lang`, `id` | ✅ via `[key: string]: unknown` | Pass-through |
+| Prop                          | Status                          | Notes                                                                                                 |
+| ----------------------------- | ------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `icon`                        | 🔴 Missing                      | React has dedicated `icon` slot — Astro relies on user putting icon in default slot                   |
+| `title`                       | ⚠️ Accepted but ignored         | Source comment: _"When set, wraps the button in a Tooltip — deferred to Phase 4. Currently ignored."_ |
+| `name`, `value`, `lang`, `id` | ✅ via `[key: string]: unknown` | Pass-through                                                                                          |
 
 ## Recommendation
 

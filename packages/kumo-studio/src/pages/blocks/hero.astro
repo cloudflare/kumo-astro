@@ -9,25 +9,28 @@ import Button from "@cloudflare/kumo-astro/components/button";
 import Link from "@cloudflare/kumo-astro/components/link";
 import CloudflareLogo from "@cloudflare/kumo-astro/components/cloudflare-logo";
 
+// Oxlint ends the frontmatter at the first run of three dashes, even in a string.
+const fence = "-".repeat(3);
+
 const installCode = `npm install @cloudflare/kumo-astro`;
 
-const usageCode = `---
+const usageCode = `${fence}
 // src/pages/index.astro
 import Badge from "@cloudflare/kumo-astro/components/badge";
 import Button from "@cloudflare/kumo-astro/components/button";
 // ... see full source below
----
+${fence}
 
 <section class="bg-kumo-canvas min-h-screen flex items-center justify-center p-8">
   <!-- hero content here -->
 </section>`;
 
-const sourceCode = `---
+const sourceCode = `${fence}
 import Badge from "@cloudflare/kumo-astro/components/badge";
 import Button from "@cloudflare/kumo-astro/components/button";
 import Link from "@cloudflare/kumo-astro/components/link";
 import CloudflareLogo from "@cloudflare/kumo-astro/components/cloudflare-logo";
----
+${fence}
 
 <section class="bg-kumo-canvas min-h-screen flex items-center justify-center p-8">
   <div class="max-w-3xl mx-auto text-center space-y-6">
@@ -60,11 +63,11 @@ import CloudflareLogo from "@cloudflare/kumo-astro/components/cloudflare-logo";
   </div>
 </section>`;
 
-const splitHeroCode = `---
+const splitHeroCode = `${fence}
 import Badge from "@cloudflare/kumo-astro/components/badge";
 import Button from "@cloudflare/kumo-astro/components/button";
 import Link from "@cloudflare/kumo-astro/components/link";
----
+${fence}
 
 <section class="bg-kumo-canvas min-h-screen flex items-center p-8 lg:p-16">
   <div class="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -117,9 +120,9 @@ import Link from "@cloudflare/kumo-astro/components/link";
   </div>
 </section>`;
 
-const minimalHeroCode = `---
+const minimalHeroCode = `${fence}
 import Button from "@cloudflare/kumo-astro/components/button";
----
+${fence}
 
 <section class="bg-kumo-canvas min-h-screen flex items-center justify-center p-8">
   <div class="max-w-2xl mx-auto text-center space-y-8">

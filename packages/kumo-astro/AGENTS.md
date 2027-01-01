@@ -34,14 +34,14 @@ kumo-astro/
 
 ## OPEN QUESTIONS RESOLVED
 
-| Question | Decision | Rationale |
-|---|---|---|
-| `LinkProvider` replacement | Drop it — use plain `<a>` | Astro handles routing natively; abstraction adds no value |
-| Icon strategy | `@phosphor-icons/web` (SVG strings) | `@phosphor-icons/react` won't render in `.astro` without React |
-| Package layout | Option B — `kumo-astro` depends on `@cloudflare/kumo` via workspace | Faster to start; refactor to Option A (shared `kumo-styles` pkg) later |
-| `CommandPalette` | Deferred to React island for v1 | 865 lines, 14 sub-components — too complex for v1 vanilla-JS port |
-| Browser support | Native `<dialog>` + `popover` attribute acceptable | Simplifies Phase 4 significantly; modern baseline |
-| Timeline/parallelization | Phase 3 behavior modules run parallel with Phase 4 component conversion | Single engineer pace |
+| Question                   | Decision                                                                | Rationale                                                              |
+| -------------------------- | ----------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `LinkProvider` replacement | Drop it — use plain `<a>`                                               | Astro handles routing natively; abstraction adds no value              |
+| Icon strategy              | `@phosphor-icons/web` (SVG strings)                                     | `@phosphor-icons/react` won't render in `.astro` without React         |
+| Package layout             | Option B — `kumo-astro` depends on `@cloudflare/kumo` via workspace     | Faster to start; refactor to Option A (shared `kumo-styles` pkg) later |
+| `CommandPalette`           | Deferred to React island for v1                                         | 865 lines, 14 sub-components — too complex for v1 vanilla-JS port      |
+| Browser support            | Native `<dialog>` + `popover` attribute acceptable                      | Simplifies Phase 4 significantly; modern baseline                      |
+| Timeline/parallelization   | Phase 3 behavior modules run parallel with Phase 4 component conversion | Single engineer pace                                                   |
 
 ## COMPONENT CONVERSION PATTERN
 
@@ -62,14 +62,20 @@ interface Props {
   class?: string;
   [key: string]: unknown;
 }
-const { variant = KUMO_BADGE_DEFAULT_VARIANTS.variant, class: className, ...rest } = Astro.props;
+const {
+  variant = KUMO_BADGE_DEFAULT_VARIANTS.variant,
+  class: className,
+  ...rest
+} = Astro.props;
 ---
+
 <span class={cn(badgeVariants({ variant }), className)} {...rest}>
   <slot />
 </span>
 ```
 
 Key differences from React:
+
 - `children` → `<slot />`
 - `className` → `class` (Astro uses HTML attribute name)
 - `forwardRef` not needed — Astro renders static HTML
@@ -79,6 +85,7 @@ Key differences from React:
 ## STYLING CONVENTIONS
 
 Same rules as `@cloudflare/kumo` (enforced by root lint):
+
 - **ONLY semantic tokens**: `bg-kumo-base`, `text-kumo-default`, etc.
 - **NEVER raw Tailwind colors**: `bg-blue-500` → fails lint
 - **NEVER `dark:` variant**: tokens auto-adapt via `light-dark()`
@@ -86,15 +93,16 @@ Same rules as `@cloudflare/kumo` (enforced by root lint):
 
 ## TEST STRATEGY
 
-| Layer | Tool | What it covers |
-|---|---|---|
-| TypeScript types | `astro check` (`pnpm typecheck`) | Frontmatter types, slot types, Props interfaces |
-| Behavior modules | Vitest + happy-dom | Unit tests for focus-trap, roving-tabindex, etc. |
-| Component rendering | Playwright | Smoke tests: renders without JS errors, correct HTML |
-| Accessibility | Playwright + axe-core | Phase 4+ components get a11y assertions |
-| Visual regression | Screenshot comparison | Baselines per component (Phase 1+) |
+| Layer               | Tool                             | What it covers                                       |
+| ------------------- | -------------------------------- | ---------------------------------------------------- |
+| TypeScript types    | `astro check` (`pnpm typecheck`) | Frontmatter types, slot types, Props interfaces      |
+| Behavior modules    | Vitest + happy-dom               | Unit tests for focus-trap, roving-tabindex, etc.     |
+| Component rendering | Playwright                       | Smoke tests: renders without JS errors, correct HTML |
+| Accessibility       | Playwright + axe-core            | Phase 4+ components get a11y assertions              |
+| Visual regression   | Screenshot comparison            | Baselines per component (Phase 1+)                   |
 
 Run tests:
+
 ```bash
 pnpm --filter @cloudflare/kumo-astro test          # Playwright
 pnpm --filter @cloudflare/kumo-astro typecheck     # astro check
@@ -113,18 +121,18 @@ This avoids duplicating variant logic. The React components themselves are NOT i
 
 ## ANTI-PATTERNS
 
-| Pattern | Why | Instead |
-|---|---|---|
-| Importing React components in `.astro` | Requires `client:*` directives | Only import variant functions and types |
-| `className` prop on `.astro` components | Astro convention is `class` | Accept `class` and spread via `{...rest}` |
-| `<style>` blocks with raw Tailwind colors | Breaks theming | Use semantic tokens only |
-| Editing copied CSS files manually | Auto-generated in `kumo`; copy on each kumo release | Update via `pnpm --filter kumo-astro copy:styles` script |
+| Pattern                                   | Why                                                 | Instead                                                  |
+| ----------------------------------------- | --------------------------------------------------- | -------------------------------------------------------- |
+| Importing React components in `.astro`    | Requires `client:*` directives                      | Only import variant functions and types                  |
+| `className` prop on `.astro` components   | Astro convention is `class`                         | Accept `class` and spread via `{...rest}`                |
+| `<style>` blocks with raw Tailwind colors | Breaks theming                                      | Use semantic tokens only                                 |
+| Editing copied CSS files manually         | Auto-generated in `kumo`; copy on each kumo release | Update via `pnpm --filter kumo-astro copy:styles` script |
 
 ## COMMANDS
 
 ```bash
 pnpm --filter @cloudflare/kumo-astro build        # TypeScript compile (utils + behaviors)
 pnpm --filter @cloudflare/kumo-astro typecheck    # astro check (validates .astro files)
-pnpm --filter @cloudflare/kumo-astro lint         # oxlint
+pnpm --filter @cloudflare/kumo-astro lint         # vp lint (Oxlint)
 pnpm --filter @cloudflare/kumo-astro test         # Playwright smoke + a11y tests
 ```

@@ -1,5 +1,5 @@
-import { describe, it, expect } from "vitest";
-import { existsSync } from "fs";
+import { describe, it, expect } from "vite-plus/test";
+import { existsSync, readdirSync } from "fs";
 import { join, dirname } from "path";
 import { fileURLToPath } from "url";
 import { readFileSync } from "fs";
@@ -9,6 +9,18 @@ const __dirname = dirname(__filename);
 
 const packageJsonPath = join(__dirname, "../../package.json");
 const packageJson = JSON.parse(readFileSync(packageJsonPath, "utf-8"));
+
+// Rolldown writes no source map for files that only re-export a chunk, because
+// they have no code to map. The chunk has its own map.
+function isReExport(file: string): boolean {
+  const code = readFileSync(file, "utf-8")
+    .replace('"use client";', "")
+    .replace(
+      /(?:import|export)\s*(?:\{[^}]*\}|[\w$]+\s+from)(?:\s*from)?(?:\s*"[^"]+")?;?/g,
+      "",
+    );
+  return code.trim() === "";
+}
 
 // Check if the main entry point exists (not just dist/ which may contain prebuild artifacts)
 // The prebuild script creates dist/color/ but the full build creates dist/index.js
@@ -232,9 +244,10 @@ describe.skipIf(!isBuilt)("Export Path Validation (Post-Build)", () => {
       const missingMaps: string[] = [];
       for (const exportKey of primitiveExports) {
         const primitiveName = exportKey.replace("./primitives/", "");
-        const mapPath = join(primitivesDir, `${primitiveName}.js.map`);
+        const jsPath = join(primitivesDir, `${primitiveName}.js`);
+        const mapPath = `${jsPath}.map`;
 
-        if (!existsSync(mapPath)) {
+        if (!isReExport(jsPath) && !existsSync(mapPath)) {
           missingMaps.push(`${primitiveName}.js.map`);
         }
       }
@@ -245,6 +258,16 @@ describe.skipIf(!isBuilt)("Export Path Validation (Post-Build)", () => {
           `\n⚠️  ${missingMaps.length} primitive source maps missing`,
         );
       }
+
+      const chunksDir = join(__dirname, "../../dist/chunks");
+      const chunksWithoutMap = readdirSync(chunksDir).filter(
+        (file) =>
+          file.endsWith(".js") &&
+          !file.startsWith("rolldown-runtime-") &&
+          !isReExport(join(chunksDir, file)) &&
+          !existsSync(join(chunksDir, `${file}.map`)),
+      );
+      expect(chunksWithoutMap).toEqual([]);
 
       // We expect source maps in production builds
       expect(missingMaps.length).toBeLessThan(primitiveExports.length / 2);
@@ -275,7 +298,7 @@ describe.skipIf(!isBuilt)("Export Path Validation (Post-Build)", () => {
       if (hasPreserveModules) {
         // With preserveModules, build output is flattened
         // JS: dist/components/button.js
-        // Types: dist/src/components/button/index.d.ts (from vite-plugin-dts)
+        // Types: dist/src/components/button/index.d.ts (from vp pack)
 
         const exports = packageJson.exports;
         const mismatches: string[] = [];
@@ -323,7 +346,7 @@ describe.skipIf(!isBuilt)("Export Path Validation (Post-Build)", () => {
 
         if (mismatches.length > 0) {
           console.error(
-            "\n❌ Export paths do not match vite build configuration:",
+            "\n❌ Export paths do not match the vp pack configuration:",
           );
           mismatches.forEach((msg) => console.error(`   ${msg}`));
         }

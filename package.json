@@ -8,16 +8,20 @@
     "pnpm": ">=10.21.0"
   },
   "scripts": {
-    "build": "pnpm --filter @cloudflare/kumo-docs-astro build",
-    "codegen": "pnpm --filter @cloudflare/kumo-docs-astro codegen:demos && pnpm --filter @cloudflare/kumo codegen",
-    "build:all": "pnpm -r build",
+    "build": "vp run build:docs",
+    "codegen": "vp run @cloudflare/kumo#codegen",
+    "build:all": "vp run --filter './packages/*' build",
+    "check": "vp run build:kumo && vp run gen:figma-data && vp check",
+    "check:fix": "vp run build:kumo && vp run gen:figma-data && vp check --fix",
     "changeset": "tsx ci/scripts/ensure-changeset-config.ts && changeset",
     "clean": "pnpm -r exec rm -rf dist build .astro .wrangler node_modules",
-    "dev": "pnpm codegen && pnpm --filter @cloudflare/kumo-docs-astro dev",
-    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md,css}\"",
-    "lint": "pnpm --filter @cloudflare/kumo lint && oxlint --config .oxlintrc.json packages/*/src",
+    "dev": "vp run codegen && vp run @cloudflare/kumo-docs-astro#dev",
+    "format": "vp fmt --write",
+    "format:check": "vp fmt --check",
+    "lint": "vp run build:kumo && vp run gen:figma-data && vp lint",
     "lockfile-check": "pnpm install --no-frozen-lockfile && git diff --exit-code pnpm-lock.yaml",
-    "preview": "pnpm --filter @cloudflare/kumo-docs-astro preview",
+    "prepare": "vp config --no-agent || exit 0",
+    "preview": "vp run @cloudflare/kumo-docs-astro#preview",
     "publish:beta": "echo 'ERROR: Publishing is disabled in this fork. See DOCS/PUBLISH.md.' && exit 1",
     "deploy:kumo-docs-preview": "bash ci/versioning/deploy-kumo-docs-preview.sh",
     "deploy:kumo-docs-staging": "bash ci/versioning/deploy-kumo-docs-staging.sh",
@@ -28,32 +32,30 @@
     "release:beta": "echo 'ERROR: Publishing is disabled in this fork. See DOCS/PUBLISH.md.' && exit 1",
     "release:production": "echo 'ERROR: Publishing is disabled in this fork. See DOCS/PUBLISH.md.' && exit 1",
     "kumo": "node packages/kumo/dist/command-line/cli.js",
-    "test": "pnpm --filter @cloudflare/kumo test",
-    "test:watch": "pnpm --filter @cloudflare/kumo test:watch",
-    "test:astro": "pnpm --filter @cloudflare/kumo-astro test",
+    "test": "vp run @cloudflare/kumo#test",
+    "test:watch": "vp run @cloudflare/kumo#test:watch",
+    "test:astro": "vp run @cloudflare/kumo-astro#test",
     "visual-review:local": "tsx ci/visual-regression/run-local-visual-review.ts",
-    "typecheck": "pnpm -r typecheck",
+    "typecheck": "vp run build:kumo && vp run --filter './packages/*' typecheck",
     "version": "changeset version",
     "version:beta": "./ci/versioning/version-beta.sh"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
-      "lefthook",
       "workerd"
     ]
   },
   "devDependencies": {
     "@changesets/cli": "2.29.7",
+    "@cloudflare/oxlint-config": "catalog:",
     "@octokit/rest": "22.0.1",
     "@types/node": "catalog:",
     "@types/pngjs": "^6.0.5",
-    "lefthook": "2.0.12",
-    "oxlint": "catalog:",
+    "eslint-plugin-jsx-a11y": "catalog:",
     "pixelmatch": "^7.1.0",
     "pngjs": "^7.0.0",
-    "prettier": "3.6.2",
-    "prettier-plugin-tailwindcss": "0.7.1",
     "tsx": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
   }
 }

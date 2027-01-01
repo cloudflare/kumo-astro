@@ -5,7 +5,10 @@ export const KUMO_SCROLL_AREA_VARIANTS = {
   orientation: {
     vertical: { classes: "", description: "Vertical scrollbar only" },
     horizontal: { classes: "", description: "Horizontal scrollbar only" },
-    both: { classes: "", description: "Both vertical and horizontal scrollbars" },
+    both: {
+      classes: "",
+      description: "Both vertical and horizontal scrollbars",
+    },
   },
   scrollbarSize: {
     thin: { classes: "scrollbar-thin", description: "Thin (2px) scrollbar" },
@@ -18,8 +21,10 @@ export const KUMO_SCROLL_AREA_DEFAULT_VARIANTS = {
   scrollbarSize: "base",
 } as const;
 
-export type KumoScrollAreaOrientation = keyof typeof KUMO_SCROLL_AREA_VARIANTS.orientation;
-export type KumoScrollAreaScrollbarSize = keyof typeof KUMO_SCROLL_AREA_VARIANTS.scrollbarSize;
+export type KumoScrollAreaOrientation =
+  keyof typeof KUMO_SCROLL_AREA_VARIANTS.orientation;
+export type KumoScrollAreaScrollbarSize =
+  keyof typeof KUMO_SCROLL_AREA_VARIANTS.scrollbarSize;
 
 export interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {
   /**
@@ -54,11 +59,23 @@ export interface ScrollAreaProps extends React.HTMLAttributes<HTMLDivElement> {
  */
 export const ScrollArea = React.forwardRef<HTMLDivElement, ScrollAreaProps>(
   (
-    { orientation = "vertical", maxHeight, maxWidth, className, children, style, ...props },
+    {
+      orientation = "vertical",
+      maxHeight,
+      maxWidth,
+      className,
+      children,
+      style,
+      ...props
+    },
     ref,
   ) => {
-    const overflowX = orientation === "horizontal" || orientation === "both" ? "auto" : "hidden";
-    const overflowY = orientation === "vertical" || orientation === "both" ? "auto" : "hidden";
+    const overflowX =
+      orientation === "horizontal" || orientation === "both"
+        ? "auto"
+        : "hidden";
+    const overflowY =
+      orientation === "vertical" || orientation === "both" ? "auto" : "hidden";
 
     return (
       <div

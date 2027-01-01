@@ -438,7 +438,7 @@
   "scripts": {
     "build": "tsc --noEmit",
     "typecheck": "astro check --root tests/smoke",
-    "lint": "oxlint --config .oxlintrc.json src/",
+    "lint": "vp lint src/",
     "test": "playwright test",
     "test:build": "astro build --root tests/smoke"
   },
@@ -465,10 +465,10 @@
     "@tailwindcss/vite": "catalog:",
     "@types/node": "catalog:",
     "astro": "^5.18.1",
-    "oxlint": "catalog:",
     "playwright": "^1.59.1",
     "tailwindcss": "catalog:",
     "tsx": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vite-plus": "catalog:"
   }
 }

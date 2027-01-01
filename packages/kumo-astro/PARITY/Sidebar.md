@@ -30,12 +30,14 @@ Not implemented. Likely the **highest-impact missing component** — sidebars ar
 ## Recommendation
 
 Higher complexity:
+
 - Three variants (`sidebar`/`floating`/`inset`) each with distinct layout.
 - Three `collapsible` modes including offcanvas (mobile drawer).
 - Optional resize with width persistence.
 - Likely needs `focus-trap` when offcanvas-open on mobile.
 
 Behavior modules to use:
+
 - `focus-trap` for mobile/offcanvas state
 - `escape-stack` for offcanvas dismiss
 - Custom drag handler for resize (similar to `Resizable`)

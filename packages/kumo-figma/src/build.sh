@@ -28,11 +28,6 @@ echo "📖 Generating loader data..."
 npx tsx build-loader-data.ts 2>/dev/null || echo "⚠️  Loader data generation skipped (may already exist)"
 
 cd "$FIGMA_PKG_DIR"
-pnpm exec esbuild "$SCRIPT_DIR/code.ts" \
-  --bundle \
-  --outfile="$SCRIPT_DIR/code.js" \
-  --format=iife \
-  --target=es2017 \
-  --log-level=info
+pnpm run build:plugin
 
 echo "✅ Build complete: $SCRIPT_DIR/code.js"
